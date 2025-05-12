@@ -1,0 +1,125 @@
+body {
+  font-family: Arial, sans-serif;
+  overflow: hidden;
+}
+
+.status-container {
+  display: flex;
+  justify-content: space-around;
+  margin-top: 30px;
+  padding-top: 16px;
+}
+
+#greetingContainer {
+  position: absolute;
+  left: 35px;
+  top: 6px;
+  font-size: 9px;
+  font-family: "Lucida Sans", sans-serif;
+  font-weight: bold;
+  color: rgb(0, 0, 0);
+  text-shadow: -1px -1px 0 white, 1px -1px 0 white, -1px 1px 0 white,
+    1px 1px 0 white;
+}
+
+.gameBody {
+  position: absolute;
+  right: 35px;
+  top: 16px;
+  font-size: 20px;
+  font-family: "Lucida Sans", "Lucida Sans Regular", "Lucida Grande",
+    "Lucida Sans Unicode", Geneva, Verdana, sans-serif;
+  font-weight: bold;
+  color: black;
+  text-shadow: -1px -1px 0 white, 1px -1px 0 white, -1px 1px 0 white,
+    1px 1px 0 white;
+}
+
+.status-bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 200px;
+  height: 25px;
+  background-color: lightgray;
+  outline: 1px solid black;
+  border-radius: 7px;
+  overflow: hidden;
+  font-weight: bold;
+  color: rgb(255, 255, 255);
+}
+
+.progress {
+  position: absolute;
+  height: 100%;
+  background-color: rgb(90, 173, 90);
+  width: 50%;
+  left: 0;
+  transition: width 0.5s;
+}
+
+.status-bar-text {
+  position: absolute;
+  width: 100%;
+  text-align: center;
+  z-index: 2;
+  text-shadow: -1px -1px 0 black, 1px -1px 0 black, -1px 1px 0 black,
+    1px 1px 0 black;
+}
+
+.money-bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 200px;
+  height: 25px;
+  background-color: lightgray;
+  outline: 1px solid black;
+  border-radius: 7px;
+  overflow: hidden;
+  font-weight: bold;
+  color: rgb(255, 255, 255);
+}
+
+#dayDisplay {
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 9px;
+  font-weight: bold;
+  color: black;
+  text-shadow: -1px -1px 0 white, 1px -1px 0 white, -1px 1px 0 white,
+    1px 1px 0 white;
+  text-align: center;
+  width: max-content;
+}
+
+.tooltip {
+  display: none;
+  position: absolute;
+  background-color: rgba(137, 240, 224, 0.5);
+  color: white;
+  padding: 6px;
+  border-radius: 5px;
+  font-size: 12px;
+  white-space: nowrap;
+  text-shadow: -1px -1px 0 black, 1px -1px 0 black, -1px 1px 0 black,
+    1px 1px 0 black;
+}
+
+#player-avatar {
+  width: 80px;
+  z-index: 1000;
+}
+
+#player-name {
+  font-weight: bold;
+  font-family: "Press Start 2P", cursive;
+  font-size: 12px;
+  color: white;
+  text-shadow: 1px 1px 2px black;
+  z-index: 1000;
+}
