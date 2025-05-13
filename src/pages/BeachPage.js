@@ -1,11 +1,12 @@
 import React from "react";
-import StatusBar from "./StatusBar";
+import StatusBar from "../UI/StatusBar";
 import { useGameStatus } from "../utils/script";
-import "./statusbar.css";
+import { getGameActivities } from "../utils/script";
+import "../styles/styleLayout.css";
 
 const BeachPage = () => {
   const { status, setStatus } = useGameStatus();
-  const activities = getBeachActivities((changes) =>
+  const activities = getGameActivities((changes) =>
     setStatus((prev) => ({
       ...prev,
       ...Object.keys(changes).reduce((acc, key) => {
@@ -15,8 +16,16 @@ const BeachPage = () => {
     }))
   );
 
+  const getTimeClass = (timeStr) => {
+    const [hours] = timeStr.split(":").map(Number);
+    if (hours >= 6 && hours < 12) return "morning";
+    if (hours >= 12 && hours < 16) return "afternoon";
+    if (hours >= 16 && hours < 18) return "evening";
+    return "night";
+  };
+
   return (
-    <div className="beach-container">
+    <div className={getTimeClass(status.time)}>
       <StatusBar />
 
       <section>

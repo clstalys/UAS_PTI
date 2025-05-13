@@ -79,29 +79,34 @@ export function useGameStatus() {
     }));
   };
 
-  export function getBeachActivities(changeStatus) {
-    return {
-        playSand: () => changeStatus({ happiness: 10, hygiene: -10 }),
-        sunbathe: () => changeStatus({ energy: 10, hygiene: -5 }),
-        sightseeing: () => changeStatus({ happiness: 10 }),
-        buyDrink: () => changeStatus({ hunger: 3, money: -3000 }),
-        buyFood: () => changeStatus({ hunger: 5, money: -5000 }),
-        swim: () =>
-        changeStatus({ money: -25000, hygiene: -5, energy: -30, happiness: 10 }),
-        sleep: () => changeStatus({ energy: 20 }),
-        bath: () => changeStatus({ hygiene: 10 }),
-    };
-  };
+  return { status, activities };
+}
 
-  export function getMountainActivities(changeStatus) {
+export function getGameActivities(changeStatus) {
     return {
-      camping: () => changeStatus({ happiness: 10, hygiene: -10, money: -25000 }),
+      // Pantai
+      playSand: () => changeStatus({ happiness: 10, hygiene: -10 }),
+      sunbathe: () => changeStatus({ energy: 10, hygiene: -5 }),
+      sightseeing: () => changeStatus({ happiness: 10 }),
+      buyDrink: () => changeStatus({ hunger: 3, money: -3000 }),
+      buyFood: () => changeStatus({ hunger: 5, money: -5000 }),
+      swim: () =>
+        changeStatus({
+          money: -25000,
+          hygiene: -5,
+          energy: -30,
+          happiness: 10,
+        }),
+      sleep: () => changeStatus({ energy: 20 }),
+      bath: () => changeStatus({ hygiene: 10 }),
+
+      // Gunung
+      camping: () =>
+        changeStatus({ happiness: 10, hygiene: -10, money: -25000 }),
       climbMountain: () => changeStatus({ energy: -20, hygiene: -10 }),
-      collectFlora: () => changeStatus({ happiness: 5, hygiene: -10, energy: -5 }),
+      collectFlora: () =>
+        changeStatus({ happiness: 5, hygiene: -10, energy: -5 }),
       enjoyNature: () => changeStatus({ happiness: 10 }),
       meditate: () => changeStatus({ happiness: 5, energy: 15 }),
     };
   }
-  
-  return { status, activities };
-}
