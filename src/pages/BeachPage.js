@@ -1,39 +1,39 @@
-import React, { useEffect } from "react";
-import { useNavigate } from "react-router-dom";
-import "../styles/styleLayout.css";
+import React from "react";
+import StatusBar from "./StatusBar";
+import script from "../utils/script";
+import "./statusbar.css";
 
 const BeachPage = () => {
-  const navigate = useNavigate();
-
-  const handleExit = () => {
-    saveBeforeExit();
-    navigate("/layout");
-  };
-
-  useEffect(() => {
-    window.addMoney = () => console.log("Add Money");
-  }, []);
+  const { activities } = useGameStatus();
 
   return (
-    <div className="morning">
-      {" "}
-      <div className="status-container">
-        <div className="status-bar">
-          <div className="progress" id="hunger-bar"></div>
-          <span className="status-bar-text" id="hunger-text">
-            Kenyang: 50%
-          </span>
-        </div>
-        {/* Status bar lainnya... */}
+    <div className="beach-container">
+      {/* Status bar di atas */}
+      <StatusBar />
 
-        <button id="collectTrash" onClick={() => window.addMoney()}>
-          ⓘ Membersihkan Sampah
-        </button>
+      <section>
+        <h3>Pasir</h3>
+        <button onClick={activities.playSand}>Bermain Pasir</button>
+        <button onClick={activities.sunbathe}>Berjemur</button>
+        <button onClick={activities.sightseeing}>Berwisata</button>
+      </section>
 
-        <button id="exit" onClick={handleExit}>
-          Kembali
-        </button>
-      </div>
+      <section>
+        <h3>Toko</h3>
+        <button onClick={activities.buyDrink}>Beli Minuman</button>
+        <button onClick={activities.buyFood}>Beli Makanan</button>
+      </section>
+
+      <section>
+        <h3>Laut</h3>
+        <button onClick={activities.swim}>Berenang</button>
+      </section>
+
+      <section>
+        <h3>Hotel</h3>
+        <button onClick={activities.sleep}>Tidur</button>
+        <button onClick={activities.bath}>Mandi</button>
+      </section>
     </div>
   );
 };

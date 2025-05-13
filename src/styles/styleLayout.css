@@ -5,9 +5,13 @@ body {
 
 .status-container {
   display: flex;
-  justify-content: space-around;
-  margin-top: 30px;
-  padding-top: 16px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 12px;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 12px;
+  max-width: 300px;
 }
 
 #greetingContainer {
