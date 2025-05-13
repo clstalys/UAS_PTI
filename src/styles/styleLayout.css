@@ -127,3 +127,49 @@ body {
   text-shadow: 1px 1px 2px black;
   z-index: 1000;
 }
+
+.morning {
+  background: linear-gradient(rgba(255, 217, 0, 0.3), rgba(255, 217, 0, 0.3)),
+    url("Gambar Pendukung/pantaii.jpg") !important;
+  background-size: cover !important;
+  background-repeat: no-repeat !important;
+  background-position: center center !important;
+  background-blend-mode: multiply !important;
+  height: 100vh !important;
+}
+
+/* Siang (12:00 - 15:59) */
+.afternoon {
+  background: linear-gradient(
+      rgba(137, 207, 235, 0.3),
+      rgba(137, 207, 235, 0.3)
+    ),
+    url("Gambar Pendukung/pantaii.jpg") !important;
+  background-size: cover !important;
+  background-repeat: no-repeat !important;
+  background-position: center center !important;
+  background-blend-mode: multiply !important;
+  height: 100vh !important;
+}
+
+/* Sore (16:00 - 17:59) */
+.evening {
+  background: linear-gradient(rgba(255, 140, 0, 0.3), rgba(255, 140, 0, 0.3)),
+    url("Gambar Pendukung/pantaii.jpg") !important;
+  background-size: cover !important;
+  background-repeat: no-repeat !important;
+  background-position: center center !important;
+  background-blend-mode: multiply !important;
+  height: 100vh !important;
+}
+
+/* Malam (18:00 - 05:59) */
+.night {
+  background: linear-gradient(rgba(44, 62, 80, 0.5), rgba(44, 62, 80, 0.5)),
+    url("Gambar Pendukung/pantaii.jpg") !important;
+  background-size: cover !important;
+  background-repeat: no-repeat !important;
+  background-position: center center !important;
+  background-blend-mode: multiply !important;
+  height: 100vh !important;
+}

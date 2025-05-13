@@ -1,14 +1,22 @@
 import React from "react";
 import StatusBar from "./StatusBar";
-import script from "../utils/script";
+import { useGameStatus } from "../utils/script";
 import "./statusbar.css";
 
 const BeachPage = () => {
-  const { activities } = useGameStatus();
+  const { status, setStatus } = useGameStatus();
+  const activities = getBeachActivities((changes) =>
+    setStatus((prev) => ({
+      ...prev,
+      ...Object.keys(changes).reduce((acc, key) => {
+        acc[key] = Math.max(0, prev[key] + changes[key]);
+        return acc;
+      }, {}),
+    }))
+  );
 
   return (
     <div className="beach-container">
-      {/* Status bar di atas */}
       <StatusBar />
 
       <section>
