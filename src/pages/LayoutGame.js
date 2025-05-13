@@ -1,10 +1,10 @@
 import React from "react";
 import StatusBar from "../UI/StatusBar";
-import script from "../utils/script";
-import "./styleLayout.css";
+import { useGameStatus } from "../utils/script";
+import "../styles/styleLayout.css";
 
 const LayoutGame = () => {
-  const { status } = script();
+  const { status } = useGameStatus();
 
   const moveAvatar = (dir) => {
     console.log("Pindahkan avatar ke:", dir);
