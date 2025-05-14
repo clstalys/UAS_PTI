@@ -6,12 +6,11 @@ const GameOverPage = () => {
   const navigate = useNavigate();
 
   const restartGame = () => {
-    // Reset logic bisa kamu tambahkan di sini
-    navigate("/game"); // ganti dengan route halaman game utama
+    navigate("/game");
   };
 
   const exitGame = () => {
-    navigate("/"); // misalnya balik ke halaman utama
+    navigate("/");
   };
 
   return (
