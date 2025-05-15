@@ -299,3 +299,205 @@ body {
   text-shadow: 1px 1px 2px black;
   z-index: 1000;
 }
+
+/* ucup menjelajah */
+body {
+  margin: 0;
+  padding: 0;
+  background: url("Gambar Pendukung/start background.png") no-repeat center
+    center fixed;
+  background-size: cover;
+  font-family: "Press Start 2P", cursive;
+  overflow: hidden;
+}
+
+.page-title {
+  position: absolute;
+  top: 65px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 40px;
+  color: yellow;
+  text-shadow: 2px 2px 4px #292421;
+  z-index: 10;
+  text-align: center;
+}
+
+.container {
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+  height: 100vh;
+  padding: 0 5vw;
+  gap: 60px;
+}
+
+.left-panel {
+  flex: 0;
+  text-align: center;
+}
+
+.left-panel img {
+  width: 150px;
+  height: auto;
+  display: block;
+  margin: 0 auto 20px;
+}
+
+.right-panel {
+  flex: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 200px);
+  gap: 30px;
+  justify-content: center;
+  margin-top: 80px;
+}
+
+.right-panel img {
+  width: 200px;
+  height: auto;
+  cursor: pointer;
+  border: 6px solid transparent;
+  border-radius: 20px;
+  transition: transform 0.2s, border-color 0.2s;
+}
+
+.right-panel img:hover,
+.right-panel img.keyboard-hover {
+  transform: scale(1.05);
+  border-color: yellow;
+}
+
+.input-wrapper {
+  margin-top: 20px;
+}
+
+.input-name-button {
+  padding: 12px 18px;
+  font-size: 12px;
+  border: 2px solid #ca8e82;
+  border-radius: 10px;
+  outline: none;
+  font-family: "Press Start 2P", cursive;
+  color: #292421;
+  width: 220px;
+}
+
+.submit-btn {
+  display: block;
+  padding: 12px 20px;
+  margin: 12px auto 0;
+  font-size: 12px;
+  background-color: #bae0da;
+  color: #292421;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-family: "Press Start 2P", cursive;
+}
+
+.submit-btn:hover {
+  background-color: #7a958f;
+  color: white;
+}
+
+/*Avatar Selection */
+body {
+  margin: 0;
+  padding: 0;
+  background: url("Gambar Pendukung/start background.png") no-repeat center
+    center fixed;
+  background-size: cover;
+  font-family: "Press Start 2P", cursive;
+  overflow: hidden;
+}
+
+.page-title {
+  position: absolute;
+  top: 65px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 40px;
+  color: yellow;
+  text-shadow: 2px 2px 4px #292421;
+  z-index: 10;
+  text-align: center;
+}
+
+.container {
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+  height: 100vh;
+  padding: 0 5vw;
+  gap: 60px;
+}
+
+.left-panel {
+  flex: 0;
+  text-align: center;
+}
+
+.left-panel img {
+  width: 150px;
+  height: auto;
+  display: block;
+  margin: 0 auto 20px;
+}
+
+.right-panel {
+  flex: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 200px);
+  gap: 30px;
+  justify-content: center;
+  margin-top: 80px;
+}
+
+.right-panel img {
+  width: 200px;
+  height: auto;
+  cursor: pointer;
+  border: 6px solid transparent;
+  border-radius: 20px;
+  transition: transform 0.2s, border-color 0.2s;
+}
+
+.right-panel img:hover,
+.right-panel img.keyboard-hover {
+  transform: scale(1.05);
+  border-color: yellow;
+}
+
+.input-wrapper {
+  margin-top: 20px;
+}
+
+.input-name-button {
+  padding: 12px 18px;
+  font-size: 12px;
+  border: 2px solid #ca8e82;
+  border-radius: 10px;
+  outline: none;
+  font-family: "Press Start 2P", cursive;
+  color: #292421;
+  width: 220px;
+}
+
+.submit-btn {
+  display: block;
+  padding: 12px 20px;
+  margin: 12px auto 0;
+  font-size: 12px;
+  background-color: #bae0da;
+  color: #292421;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-family: "Press Start 2P", cursive;
+}
+
+.submit-btn:hover {
+  background-color: #7a958f;
+  color: white;
+}
