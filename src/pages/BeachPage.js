@@ -34,33 +34,36 @@ const BeachPage = () => {
         backgroundAttachment: "fixed",
         minHeight: "100vh",
         padding: "20px",
+        position: "relative",
       }}
     >
       <StatusBar />
 
-      <section>
-        <h3>Area Pasir</h3>
-        <button onClick={activities.playSand}>Bermain Pasir</button>
-        <button onClick={activities.sunbathe}>Berjemur</button>
-        <button onClick={activities.sightseeing}>Berwisata</button>
-      </section>
+      <div className="container">
+        <div className="area" id="pasir">
+          <h3>Area Pasir</h3>
+          <button onClick={activities.playSand}>Bermain Pasir</button>
+          <button onClick={activities.sunbathe}>Berjemur</button>
+          <button onClick={activities.sightseeing}>Berwisata</button>
+        </div>
 
-      <section>
-        <h3 className="section-vm">Vending Machine</h3>
-        <button onClick={activities.buyDrink}>Beli Minuman</button>
-        <button onClick={activities.buyFood}>Beli Makanan</button>
-      </section>
+        <div className="area" id="vending-machine">
+          <h3>Vending Machine</h3>
+          <button onClick={activities.buyDrink}>Beli Minuman</button>
+          <button onClick={activities.buyFood}>Beli Makanan</button>
+        </div>
 
-      <section>
-        <h3 className="section-laut">Area Laut</h3>
-        <button onClick={activities.swim}>Berenang</button>
-      </section>
+        <div className="area" id="laut">
+          <h3>Area Laut</h3>
+          <button onClick={activities.swim}>Berenang</button>
+        </div>
 
-      <section>
-        <h3 className="section-hotel">Hotel</h3>
-        <button onClick={activities.sleep}>Tidur</button>
-        <button onClick={activities.bath}>Mandi</button>
-      </section>
+        <div className="area" id="hotel">
+          <h3>Hotel</h3>
+          <button onClick={activities.sleep}>Tidur</button>
+          <button onClick={activities.bath}>Mandi</button>
+        </div>
+      </div>
     </div>
   );
 };
