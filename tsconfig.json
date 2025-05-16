@@ -1,17 +1,13 @@
 {
-    "include": [
-        "./src/**/*"
-    ],
-    "compilerOptions": {
-        "strict": true,
-        "esModuleInterop": true,
-        "lib": [
-            "dom",
-            "es2015"
-        ],
-        "allowJs": true, 
-        "checkJs": false, 
-        "outDir": "dist",
-        "jsx": "react-jsx"
-    }
+  "include": ["src"],
+  "compilerOptions": {
+    "strict": true,
+    "esModuleInterop": true,
+    "lib": ["dom", "es2015"],
+    "jsx": "react-jsx",
+    "allowJs": true,
+    "checkJs": false,
+    "outDir": "./build",     
+    "noEmit": false             
+  }
 }

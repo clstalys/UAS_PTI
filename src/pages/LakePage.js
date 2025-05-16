@@ -1,5 +1,5 @@
 import React, { useEffect } from "react";
-import "./styleLayout.css";
+import "../styles/styleLayout.css";
 
 const LakePage = () => {
   useEffect(() => {

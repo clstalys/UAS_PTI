@@ -1,6 +1,6 @@
 import React from "react";
-import useGameStatus  from "../utils/script";
-import "./styleLayout.css";
+import { useGameStatus } from "../utils/script";
+import "../styles/styleLayout.css";
 
 const StatusBar = () => {
   const { status } = useGameStatus();
@@ -33,7 +33,7 @@ const StatusBar = () => {
       </div>
       <div className="status-bar time-bar">
         <span className="status-bar-text">
-           {status.day} - {status.time}
+          {status.day} - {status.time}
         </span>
       </div>
     </div>

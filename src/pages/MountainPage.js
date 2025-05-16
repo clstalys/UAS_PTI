@@ -1,5 +1,5 @@
 import React from "react";
-import StatusBar from "../UI/StatusBar";
+import StatusBar from "../UI/statusBar";
 import { useGameStatus } from "../utils/script";
 import { getGameActivities } from "../utils/script";
 import "../styles/styleLayout.css";

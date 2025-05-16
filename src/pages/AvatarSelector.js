@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import "./styleLayout.css";
+import "../styles/styleLayout.css";
 
 const avatars = [
   {
@@ -14,18 +14,6 @@ const avatars = [
   {
     preview: "Gambar Pendukung/gambar9.png",
     character: "Gambar Pendukung/karakter9.png",
-  },
-  {
-    preview: "Gambar Pendukung/gambar10.png",
-    character: "Gambar Pendukung/karakter10.png",
-  },
-  {
-    preview: "Gambar Pendukung/gambar11.png",
-    character: "Gambar Pendukung/karakter11.png",
-  },
-  {
-    preview: "Gambar Pendukung/gambar12.png",
-    character: "Gambar Pendukung/karakter12.png",
   },
 ];
 

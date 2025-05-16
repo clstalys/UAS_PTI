@@ -129,8 +129,7 @@ body {
 }
 
 .morning {
-  background: linear-gradient(rgba(255, 217, 0, 0.3), rgba(255, 217, 0, 0.3)),
-    url("Gambar Pendukung/pantaii.jpg") !important;
+  background: linear-gradient(rgba(255, 217, 0, 0.3), rgba(255, 217, 0, 0.3));
   background-size: cover !important;
   background-repeat: no-repeat !important;
   background-position: center center !important;
@@ -141,10 +140,9 @@ body {
 /* Siang (12:00 - 15:59) */
 .afternoon {
   background: linear-gradient(
-      rgba(137, 207, 235, 0.3),
-      rgba(137, 207, 235, 0.3)
-    ),
-    url("Gambar Pendukung/pantaii.jpg") !important;
+    rgba(137, 207, 235, 0.3),
+    rgba(137, 207, 235, 0.3)
+  );
   background-size: cover !important;
   background-repeat: no-repeat !important;
   background-position: center center !important;
@@ -154,8 +152,7 @@ body {
 
 /* Sore (16:00 - 17:59) */
 .evening {
-  background: linear-gradient(rgba(255, 140, 0, 0.3), rgba(255, 140, 0, 0.3)),
-    url("Gambar Pendukung/pantaii.jpg") !important;
+  background: linear-gradient(rgba(255, 140, 0, 0.3), rgba(255, 140, 0, 0.3));
   background-size: cover !important;
   background-repeat: no-repeat !important;
   background-position: center center !important;
@@ -165,8 +162,7 @@ body {
 
 /* Malam (18:00 - 05:59) */
 .night {
-  background: linear-gradient(rgba(44, 62, 80, 0.5), rgba(44, 62, 80, 0.5)),
-    url("Gambar Pendukung/pantaii.jpg") !important;
+  background: linear-gradient(rgba(44, 62, 80, 0.5), rgba(44, 62, 80, 0.5));
   background-size: cover !important;
   background-repeat: no-repeat !important;
   background-position: center center !important;
@@ -304,8 +300,6 @@ body {
 body {
   margin: 0;
   padding: 0;
-  background: url("Gambar Pendukung/start background.png") no-repeat center
-    center fixed;
   background-size: cover;
   font-family: "Press Start 2P", cursive;
   overflow: hidden;
@@ -405,8 +399,6 @@ body {
 body {
   margin: 0;
   padding: 0;
-  background: url("Gambar Pendukung/start background.png") no-repeat center
-    center fixed;
   background-size: cover;
   font-family: "Press Start 2P", cursive;
   overflow: hidden;

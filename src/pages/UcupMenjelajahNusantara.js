@@ -1,6 +1,6 @@
 import React from "react";
 import { useNavigate } from "react-router-dom";
-import "./styleLayout.css";
+import "../styles/styleLayout.css";
 const UcupMenjelajahNusantara = () => {
   const navigate = useNavigate();
 
@@ -9,6 +9,7 @@ const UcupMenjelajahNusantara = () => {
   };
 
   return (
+
     <div id="game-container">
       <h1 id="title">
         Ucup Menjelajah <span>Nusantara</span>
