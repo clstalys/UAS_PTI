@@ -39,25 +39,25 @@ const BeachPage = () => {
       <StatusBar />
 
       <section>
-        <h3>Pasir</h3>
+        <h3>Area Pasir</h3>
         <button onClick={activities.playSand}>Bermain Pasir</button>
         <button onClick={activities.sunbathe}>Berjemur</button>
         <button onClick={activities.sightseeing}>Berwisata</button>
       </section>
 
       <section>
-        <h3>Toko</h3>
+        <h3 className="section-vm">Vending Machine</h3>
         <button onClick={activities.buyDrink}>Beli Minuman</button>
         <button onClick={activities.buyFood}>Beli Makanan</button>
       </section>
 
       <section>
-        <h3>Laut</h3>
+        <h3 className="section-laut">Area Laut</h3>
         <button onClick={activities.swim}>Berenang</button>
       </section>
 
       <section>
-        <h3>Hotel</h3>
+        <h3 className="section-hotel">Hotel</h3>
         <button onClick={activities.sleep}>Tidur</button>
         <button onClick={activities.bath}>Mandi</button>
       </section>
