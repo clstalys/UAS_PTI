@@ -1,6 +1,8 @@
 import React from "react";
 import { useNavigate } from "react-router-dom";
+import backgroundImage from "../components/start_background.png";
 import "../styles/styleLayout.css";
+
 const UcupMenjelajahNusantara = () => {
   const navigate = useNavigate();
 
@@ -9,8 +11,17 @@ const UcupMenjelajahNusantara = () => {
   };
 
   return (
-
-    <div id="game-container">
+    <div
+      id="game-container"
+      style={{
+        backgroundImage: `url(${backgroundImage})`,
+        backgroundRepeat: "no-repeat",
+        backgroundSize: "cover",
+        backgroundPosition: "center",
+        backgroundAttachment: "fixed",
+        minHeight: "100vh",
+      }}
+    >
       <h1 id="title">
         Ucup Menjelajah <span>Nusantara</span>
       </h1>
