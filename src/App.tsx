@@ -2,7 +2,7 @@ import React from "react";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 
 import UcupMenjelajahNusantara from "./pages/UcupMenjelajahNusantara";
-import Avatar from "./pages/AvatarSelector";
+import AvatarSelection from "./pages/AvatarSelection";
 import LayoutGame from "./pages/LayoutGame";
 import Homepage from "./pages/HomePage";
 import Beachpage from "./pages/BeachPage";
@@ -15,8 +15,9 @@ function App() {
   return (
     <Router>
       <Routes>
+        <Route path="/" element={<UcupMenjelajahNusantara />} />
         <Route path="/ucup" element={<UcupMenjelajahNusantara />} />
-        <Route path="/avatar" element={<Avatar />} />
+        <Route path="/avatar" element={<AvatarSelection />} />
         <Route path="/layout" element={<LayoutGame />} />
         <Route path="/home" element={<Homepage />} />
         <Route path="/beach" element={<Beachpage />} />

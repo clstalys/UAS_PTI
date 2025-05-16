@@ -296,15 +296,6 @@ body {
   z-index: 1000;
 }
 
-/* ucup menjelajah */
-body {
-  margin: 0;
-  padding: 0;
-  background-size: cover;
-  font-family: "Press Start 2P", cursive;
-  overflow: hidden;
-}
-
 .page-title {
   position: absolute;
   top: 65px;
