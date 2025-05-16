@@ -1,5 +1,12 @@
-// useGameStatus.js
 import { useEffect, useState } from "react";
+
+export function getTimeClass(timeStr) {
+  const [hours] = timeStr.split(":").map(Number);
+  if (hours >= 6 && hours < 12) return "morning";
+  if (hours >= 12 && hours < 16) return "afternoon";
+  if (hours >= 16 && hours < 18) return "evening";
+  return "night";
+}
 
 export function useGameStatus() {
   const [status, setStatus] = useState({
@@ -16,13 +23,21 @@ export function useGameStatus() {
   const [gameMinutes, setGameMinutes] = useState(0);
   const [gameHours, setGameHours] = useState(6);
   const [dayIndex, setDayIndex] = useState(1);
+  const [lastActivityTime, setLastActivityTime] = useState(Date.now());
 
-  const getTimeClass = (timeStr) => {
-    const [hours] = timeStr.split(":").map(Number);
-    if (hours >= 6 && hours < 12) return "morning";
-    if (hours >= 12 && hours < 16) return "afternoon";
-    if (hours >= 16 && hours < 18) return "evening";
-    return "night";
+  const changeStatus = (changes) => {
+    setStatus((prev) => ({
+      ...prev,
+      ...Object.keys(changes).reduce((acc, key) => {
+        const value = changes[key];
+        acc[key] = Math.max(
+          0,
+          typeof prev[key] === "number" ? prev[key] + value : prev[key]
+        );
+        return acc;
+      }, {}),
+    }));
+    setLastActivityTime(Date.now());
   };
 
   useEffect(() => {
@@ -65,26 +80,58 @@ export function useGameStatus() {
     return () => clearInterval(interval);
   }, [gameHours, dayIndex]);
 
-  const changeStatus = (changes) => {
-    setStatus((prev) => ({
-      ...prev,
-      ...Object.keys(changes).reduce((acc, key) => {
-        const value = changes[key];
-        acc[key] = Math.max(
-          0,
-          typeof prev[key] === "number" ? prev[key] + value : prev[key]
-        );
-        return acc;
-      }, {}),
-    }));
-  };
+  useEffect(() => {
+    const hungerInterval = setInterval(() => {
+      changeStatus({ hunger: -1 });
+    }, 5000);
+    return () => clearInterval(hungerInterval);
+  }, []);
 
-  return { status, changeStatus, getTimeClass };
+  useEffect(() => {
+    const energyInterval = setInterval(() => {
+      changeStatus({ energy: -1 });
+    }, 15000);
+    return () => clearInterval(energyInterval);
+  }, []);
+
+  useEffect(() => {
+    const hygieneInterval = setInterval(() => {
+      changeStatus({ hygiene: -1 });
+    }, 30000);
+    return () => clearInterval(hygieneInterval);
+  }, []);
+
+  useEffect(() => {
+    const happinessCheck = setInterval(() => {
+      setStatus((prev) => {
+        const shouldDecrease =
+          prev.hunger < 20 || prev.energy < 20 || prev.hygiene < 20;
+        return shouldDecrease
+          ? { ...prev, happiness: Math.max(0, prev.happiness - 1) }
+          : prev;
+      });
+    }, 5000);
+    return () => clearInterval(happinessCheck);
+  }, []);
+
+  useEffect(() => {
+    const idleInterval = setInterval(() => {
+      const now = Date.now();
+      const idleDuration = now - lastActivityTime;
+      if (idleDuration >= 180000) {
+        changeStatus({ happiness: -10 });
+        setLastActivityTime(now);
+      }
+    }, 180000);
+    return () => clearInterval(idleInterval);
+  }, [lastActivityTime]);
+
+  return { status, changeStatus };
 }
 
 export function getGameActivities(changeStatus) {
   return {
-    // Pantai Aktivitas
+    // Aktivitas Pantai
     playSand: () => changeStatus({ happiness: 10, hygiene: -10 }),
     sunbathe: () => changeStatus({ energy: 10, hygiene: -5 }),
     sightseeing: () => changeStatus({ happiness: 10 }),
@@ -95,7 +142,7 @@ export function getGameActivities(changeStatus) {
     sleep: () => changeStatus({ energy: 20 }),
     bath: () => changeStatus({ hygiene: 10 }),
 
-    // Gunung Aktivitas
+    // Aktivitas Gunung
     camping: () => changeStatus({ happiness: 10, hygiene: -10, money: -25000 }),
     climbMountain: () => changeStatus({ energy: -20, hygiene: -10 }),
     collectFlora: () =>
@@ -103,7 +150,7 @@ export function getGameActivities(changeStatus) {
     enjoyNature: () => changeStatus({ happiness: 10 }),
     meditate: () => changeStatus({ happiness: 5, energy: 15 }),
 
-    // Danau Aktivitas
+    // Aktivitas Danau
     picnicLake: () =>
       changeStatus({ happiness: 10, hunger: 10, hygiene: -10, money: -25000 }),
     fishingLake: () => changeStatus({ happiness: 5, energy: -10 }),
@@ -113,7 +160,7 @@ export function getGameActivities(changeStatus) {
     sleepCabin: () => changeStatus({ energy: 15 }),
     buyFishingRod: () => changeStatus({ money: -25000 }),
 
-    // Kuil Aktivitas
+    // Aktivitas Kuil
     cleanTemple: () => changeStatus({ hygiene: 10, money: 10000, energy: -10 }),
     ringBell: () => changeStatus({ energy: -2 }),
     pray: () => changeStatus({ happiness: 10, energy: 5 }),
@@ -121,7 +168,7 @@ export function getGameActivities(changeStatus) {
       changeStatus({ happiness: 5, hygiene: -5, money: -5000 }),
     drawScenery: () => changeStatus({ happiness: 5 }),
 
-    // rumah Aktivitas
+    // Aktivitas Rumah
     sleepInBedroom: () => changeStatus({ energy: 15 }),
     watchTV: () => changeStatus({ happiness: 5 }),
     playGames: () => changeStatus({ happiness: 10, energy: -5 }),

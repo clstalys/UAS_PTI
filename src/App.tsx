@@ -4,27 +4,26 @@ import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import UcupMenjelajahNusantara from "./pages/UcupMenjelajahNusantara";
 import AvatarSelection from "./pages/AvatarSelection";
 import LayoutGame from "./pages/LayoutGame";
-import Homepage from "./pages/HomePage";
-import Beachpage from "./pages/BeachPage";
-import Lakepage from "./pages/LakePage";
-import Mountainpage from "./pages/MountainPage";
-import Templepage from "./pages/TemplePage";
-import Gameoverpage from "./pages/GameoverPage";
+import HomePage from "./pages/HomePage";
+import BeachPage from "./pages/BeachPage";
+import LakePage from "./pages/LakePage";
+import MountainPage from "./pages/MountainPage";
+import TemplePage from "./pages/TemplePage";
+import GameoverPage from "./pages/GameoverPage";
 
 function App() {
   return (
     <Router>
       <Routes>
         <Route path="/" element={<UcupMenjelajahNusantara />} />
-        <Route path="/ucup" element={<UcupMenjelajahNusantara />} />
-        <Route path="/avatar" element={<AvatarSelection />} />
-        <Route path="/layout" element={<LayoutGame />} />
-        <Route path="/home" element={<Homepage />} />
-        <Route path="/beach" element={<Beachpage />} />
-        <Route path="/lake" element={<Lakepage />} />
-        <Route path="/mountain" element={<Mountainpage />} />
-        <Route path="/temple" element={<Templepage />} />
-        <Route path="/gameover" element={<Gameoverpage />} />
+        <Route path="/AvatarSelection" element={<AvatarSelection />} />
+        <Route path="/LayoutGame" element={<LayoutGame />} />
+        <Route path="/HomePage" element={<HomePage />} />
+        <Route path="/BeachPage" element={<BeachPage />} />
+        <Route path="/LakePage" element={<LakePage />} />
+        <Route path="/MountainPage" element={<MountainPage />} />
+        <Route path="/TemplePage" element={<TemplePage />} />
+        <Route path="/GameoverPage" element={<GameoverPage />} />
       </Routes>
     </Router>
   );

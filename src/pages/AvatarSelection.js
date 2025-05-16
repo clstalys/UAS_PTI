@@ -41,7 +41,7 @@ const AvatarSelection = () => {
   return (
     <div
       style={{
-        backgroundImage: `url("https://i.imgur.com/H4yYQn9.png")`,
+        backgroundImage: `url("https://i.imgur.com/0sm4UU6.jpeg")`,
         backgroundSize: "cover",
         backgroundPosition: "center",
         backgroundAttachment: "fixed",

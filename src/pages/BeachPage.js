@@ -25,7 +25,17 @@ const BeachPage = () => {
   };
 
   return (
-    <div className={getTimeClass(status.time)}>
+    <div
+      className={getTimeClass(status.time)}
+      style={{
+        backgroundImage: 'url("https://i.imgur.com/gC5vOxn.jpeg")',
+        backgroundSize: "cover",
+        backgroundPosition: "center",
+        backgroundAttachment: "fixed",
+        minHeight: "100vh",
+        padding: "20px",
+      }}
+    >
       <StatusBar />
 
       <section>

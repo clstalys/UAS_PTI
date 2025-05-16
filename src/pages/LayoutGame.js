@@ -1,30 +1,51 @@
 import React from "react";
+import { useNavigate } from "react-router-dom";
 import StatusBar from "../UI/statusBar";
-import { useGameStatus } from "../utils/script";
+import { useGameStatus, getTimeClass } from "../utils/script";
 import "../styles/styleLayout.css";
 
 const LayoutGame = () => {
   const { status } = useGameStatus();
+  const playerName = localStorage.getItem("playerName");
+  const playerCharacter = localStorage.getItem("playerCharacter");
+
+  const navigate = useNavigate();
 
   const moveAvatar = (dir) => {
     console.log("Pindahkan avatar ke:", dir);
   };
 
   return (
-    <div className={getTimeClass(status.time)}>
+    <div
+      className={`layout-container ${getTimeClass(status.time)}`}
+      style={{
+        backgroundImage: 'url("https://i.imgur.com/3CZIUgy.jpeg")',
+        backgroundSize: "cover",
+        backgroundPosition: "center",
+        backgroundAttachment: "fixed",
+        minHeight: "100vh",
+        width: "100vw",
+        overflow: "hidden",
+        position: "relative",
+      }}
+    >
       <StatusBar />
 
-      <div id="greetingContainer">
-        <h1 id="greetingText">Selamat {status.day}!</h1>
-      </div>
-
-      <div id="dayDisplay">
-        <h1>{status.day}</h1>
-      </div>
-
-      <div className="gameBody" id="timeDisplay">
-        {status.time}
-      </div>
+      {playerName && playerCharacter && (
+        <div
+          style={{
+            position: "absolute",
+            top: "46%",
+            left: "50%",
+            transform: "translate(-50%, -50%)",
+            textAlign: "center",
+            zIndex: 1000,
+          }}
+        >
+          <div id="player-name">{playerName}</div>
+          <img id="player-avatar" src={playerCharacter} alt="Avatar" />
+        </div>
+      )}
 
       <div id="joystick">
         <button onClick={() => moveAvatar("up")} className="arrow-btn up">
@@ -43,22 +64,12 @@ const LayoutGame = () => {
         </div>
       </div>
 
-      <div>
-        <button id="home" onClick={() => console.log("ke Rumah")}>
-          Rumah
-        </button>
-        <button id="beach" onClick={() => console.log("ke Pantai")}>
-          Pantai
-        </button>
-        <button id="mountain" onClick={() => console.log("ke Gunung")}>
-          Gunung
-        </button>
-        <button id="temple" onClick={() => console.log("ke Kuil")}>
-          Kuil
-        </button>
-        <button id="lake" onClick={() => console.log("ke Danau")}>
-          Danau
-        </button>
+      <div id="nav-buttons">
+        <button onClick={() => navigate("/HomePage")}>Rumah</button>
+        <button onClick={() => navigate("/BeachPage")}>Pantai</button>
+        <button onClick={() => navigate("/MountainPage")}>Gunung</button>
+        <button onClick={() => navigate("/TemplePage")}>Kuil</button>
+        <button onClick={() => navigate("/LakePage")}>Danau</button>
       </div>
     </div>
   );
