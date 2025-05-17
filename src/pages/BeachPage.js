@@ -5,9 +5,9 @@ import { getGameActivities } from "../utils/script";
 import "../styles/styleLayout.css";
 
 const BeachPage = () => {
-  const { status, setStatus } = useGameStatus();
+  const { status, changeStatus } = useGameStatus();
   const activities = getGameActivities((changes) =>
-    setStatus((prev) => ({
+    changeStatus((prev) => ({
       ...prev,
       ...Object.keys(changes).reduce((acc, key) => {
         acc[key] = Math.max(0, prev[key] + changes[key]);
