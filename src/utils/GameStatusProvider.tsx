@@ -6,7 +6,6 @@ import React, {
   ReactNode,
 } from "react";
 
-// Tipe data untuk status game
 type GameStatus = {
   hunger: number;
   happiness: number;
@@ -17,18 +16,15 @@ type GameStatus = {
   day: string;
 };
 
-// Tipe data konteks
 type GameStatusContextType = {
   status: GameStatus;
   changeStatus: (changes: Partial<GameStatus>) => void;
 };
 
-// Inisialisasi konteks
 const GameStatusContext = createContext<GameStatusContextType | undefined>(
   undefined
 );
 
-// Tipe props anak
 type Props = {
   children: ReactNode;
 };
@@ -58,9 +54,13 @@ export const GameStatusProvider = ({ children }: Props) => {
         const current = prev[key];
         const delta = changes[key];
 
-        // Update hanya untuk field number
         if (typeof current === "number" && typeof delta === "number") {
-          (updatedStatus as any)[key] = Math.max(0, current + delta);
+          const result = current + delta;
+
+          (updatedStatus as any)[key] =
+            key === "money"
+              ? Math.max(0, result)
+              : Math.min(100, Math.max(0, result));
         }
       });
 
@@ -73,7 +73,6 @@ export const GameStatusProvider = ({ children }: Props) => {
     setLastActivityTime(Date.now());
   };
 
-  // Auto waktu dan hari
   useEffect(() => {
     const interval = setInterval(() => {
       setGameMinutes((prevMinutes) => {
@@ -110,7 +109,6 @@ export const GameStatusProvider = ({ children }: Props) => {
     return () => clearInterval(interval);
   }, [gameHours, dayIndex]);
 
-  // Auto decay (hunger, energy, hygiene, etc)
   useEffect(() => {
     const hungerInterval = setInterval(() => {
       changeStatus({ hunger: -1 });
@@ -164,7 +162,6 @@ export const GameStatusProvider = ({ children }: Props) => {
   );
 };
 
-// Hook untuk digunakan
 export const useGameStatus = (): GameStatusContextType => {
   const context = useContext(GameStatusContext);
   if (!context) {
