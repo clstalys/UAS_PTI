@@ -8,21 +8,44 @@ export function getTimeClass(timeStr) {
   return "night";
 }
 
-export function getGameActivities(changeStatus) {
+export function getGameActivities(changeStatus, status) {
   return {
     // Aktivitas Pantai
     playSand: () => changeStatus({ happiness: 10, hygiene: -10 }),
     sunbathe: () => changeStatus({ energy: 10, hygiene: -5 }),
     sightseeing: () => changeStatus({ happiness: 10 }),
-    buyDrink: () => changeStatus({ hunger: 3, money: -3000 }),
-    buyFood: () => changeStatus({ hunger: 5, money: -5000 }),
-    swim: () =>
-      changeStatus({ money: -25000, hygiene: -5, energy: -30, happiness: 10 }),
+    buyDrink: () => {
+      if (status.money < 3000) {
+        alert("Uang kamu tidak cukup untuk beli minuman!");
+        return;
+      }
+      changeStatus({ hunger: 3, money: -3000 });
+    },
+    buyFood: () => {
+      if (status.money < 5000) {
+        alert("Uang kamu tidak cukup untuk beli makanan!");
+        return;
+      }
+      changeStatus({ hunger: 5, money: -5000 });
+    },
+    swim: () => {
+      if (status.money < 25000) {
+        alert("Uang kamu tidak cukup untuk berenang!");
+        return;
+      }
+      changeStatus({ money: -25000, hygiene: -5, energy: -30, happiness: 10 });
+    },
     sleep: () => changeStatus({ energy: 20 }),
     bath: () => changeStatus({ hygiene: 10 }),
 
     // Aktivitas Gunung
-    camping: () => changeStatus({ happiness: 10, hygiene: -10, money: -25000 }),
+    camping: () => {
+      if (status.money < 25000) {
+        alert("Uang kamu tidak cukup untuk camping!");
+        return;
+      }
+      changeStatus({ money: -25000, happiness: 10, hygiene: -10 });
+    },
     climbMountain: () => changeStatus({ energy: -20, hygiene: -10 }),
     collectFlora: () =>
       changeStatus({ happiness: 5, hygiene: -10, energy: -5 }),

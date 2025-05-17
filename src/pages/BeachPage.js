@@ -6,7 +6,7 @@ import "../styles/styleLayout.css";
 
 const BeachPage = () => {
   const { status, changeStatus } = useGameStatus();
-  const activities = getGameActivities(changeStatus);
+  const activities = getGameActivities(changeStatus, status);
 
   const getTimeClass = (timeStr) => {
     const [hours] = timeStr.split(":").map(Number);
