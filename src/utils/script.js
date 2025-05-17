@@ -69,11 +69,11 @@ export function getGameActivities(changeStatus, status) {
       applyOverTime(
         changeStatus,
         { hygiene: -5, energy: -30, happiness: 10 },
-        10
+        15
       );
     },
     sleep: () => {
-      applyOverTime(changeStatus, { energy: 20 }, 5);
+      applyOverTime(changeStatus, { energy: 20 }, 10);
     },
     bath: () => {
       applyOverTime(changeStatus, { hygiene: 10 }, 5);
