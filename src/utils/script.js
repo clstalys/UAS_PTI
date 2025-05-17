@@ -8,35 +8,76 @@ export function getTimeClass(timeStr) {
   return "night";
 }
 
+export function applyOverTime(changeStatus, totalChanges, durationInSeconds) {
+  const interval = 1000;
+  const steps = durationInSeconds;
+  let currentStep = 0;
+
+  const perTickChanges = {};
+
+  for (const key in totalChanges) {
+    const total = totalChanges[key];
+    if (typeof total === "number") {
+      perTickChanges[key] = total / steps;
+    }
+  }
+
+  const intervalId = setInterval(() => {
+    changeStatus(perTickChanges);
+    currentStep++;
+
+    if (currentStep >= steps) {
+      clearInterval(intervalId);
+    }
+  }, interval);
+}
+
 export function getGameActivities(changeStatus, status) {
   return {
     // Aktivitas Pantai
-    playSand: () => changeStatus({ happiness: 10, hygiene: -10 }),
-    sunbathe: () => changeStatus({ energy: 10, hygiene: -5 }),
-    sightseeing: () => changeStatus({ happiness: 10 }),
+    playSand: () => {
+      applyOverTime(changeStatus, { happiness: 10, hygiene: -10 }, 5);
+    },
+    sunbathe: () => {
+      applyOverTime(changeStatus, { energy: 10, hygiene: -5 }, 5);
+    },
+    sightseeing: () => {
+      applyOverTime(changeStatus, { happiness: 10 }, 5);
+    },
     buyDrink: () => {
       if (status.money < 3000) {
         alert("Uang kamu tidak cukup untuk beli minuman!");
         return;
       }
-      changeStatus({ hunger: 3, money: -3000 });
+      changeStatus({ money: -3000 });
+      applyOverTime(changeStatus, { hunger: 3 }, 3);
     },
     buyFood: () => {
       if (status.money < 5000) {
         alert("Uang kamu tidak cukup untuk beli makanan!");
         return;
       }
-      changeStatus({ hunger: 5, money: -5000 });
+      changeStatus({ money: -5000 });
+      applyOverTime(changeStatus, { hunger: 5 }, 5);
     },
     swim: () => {
       if (status.money < 25000) {
         alert("Uang kamu tidak cukup untuk berenang!");
         return;
       }
-      changeStatus({ money: -25000, hygiene: -5, energy: -30, happiness: 10 });
+      changeStatus({ money: -25000 });
+      applyOverTime(
+        changeStatus,
+        { hygiene: -5, energy: -30, happiness: 10 },
+        10
+      );
     },
-    sleep: () => changeStatus({ energy: 20 }),
-    bath: () => changeStatus({ hygiene: 10 }),
+    sleep: () => {
+      applyOverTime(changeStatus, { energy: 20 }, 5);
+    },
+    bath: () => {
+      applyOverTime(changeStatus, { hygiene: 10 }, 5);
+    },
 
     // Aktivitas Gunung
     camping: () => {
@@ -44,13 +85,25 @@ export function getGameActivities(changeStatus, status) {
         alert("Uang kamu tidak cukup untuk camping!");
         return;
       }
-      changeStatus({ money: -25000, happiness: 10, hygiene: -10 });
+      changeStatus({ money: -25000 });
+      applyOverTime(changeStatus, { happiness: 10, hygiene: -10 }, 10);
     },
-    climbMountain: () => changeStatus({ energy: -20, hygiene: -10 }),
-    collectFlora: () =>
-      changeStatus({ happiness: 5, hygiene: -10, energy: -5 }),
-    enjoyNature: () => changeStatus({ happiness: 10 }),
-    meditate: () => changeStatus({ happiness: 5, energy: 15 }),
+    climbMountain: () => {
+      applyOverTime(changeStatus, { energy: -20, hygiene: -10 }, 10);
+    },
+    collectFlora: () => {
+      applyOverTime(
+        changeStatus,
+        { happiness: 5, hygiene: -10, energy: -5 },
+        5
+      );
+    },
+    enjoyNature: () => {
+      applyOverTime(changeStatus, { happiness: 10 }, 5);
+    },
+    meditate: () => {
+      applyOverTime(changeStatus, { happiness: 5, energy: 15 }, 5);
+    },
 
     // Aktivitas Danau
     picnicLake: () =>
