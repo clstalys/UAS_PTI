@@ -1,7 +1,8 @@
 import React from "react";
 import { useNavigate } from "react-router-dom";
 import StatusBar from "../UI/statusBar";
-import { useGameStatus, getTimeClass } from "../utils/script";
+import { getTimeClass } from "../utils/script";
+import { useGameStatus } from "../utils/GameStatusProvider";
 import "../styles/styleLayout.css";
 
 const LayoutGame = () => {

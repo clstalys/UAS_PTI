@@ -1,9 +1,40 @@
-import { createContext, useContext, useState, useEffect } from "react";
+import React, {
+  createContext,
+  useContext,
+  useState,
+  useEffect,
+  ReactNode,
+} from "react";
 
-const GameStatusContext = createContext();
+// Tipe data untuk status game
+type GameStatus = {
+  hunger: number;
+  happiness: number;
+  energy: number;
+  hygiene: number;
+  money: number;
+  time: string;
+  day: string;
+};
 
-export const GameStatusProvider = ({ children }) => {
-  const [status, setStatus] = useState({
+// Tipe data konteks
+type GameStatusContextType = {
+  status: GameStatus;
+  changeStatus: (changes: Partial<GameStatus>) => void;
+};
+
+// Inisialisasi konteks
+const GameStatusContext = createContext<GameStatusContextType | undefined>(
+  undefined
+);
+
+// Tipe props anak
+type Props = {
+  children: ReactNode;
+};
+
+export const GameStatusProvider = ({ children }: Props) => {
+  const [status, setStatus] = useState<GameStatus>({
     hunger: 50,
     happiness: 50,
     energy: 50,
@@ -19,19 +50,30 @@ export const GameStatusProvider = ({ children }) => {
   const [dayIndex, setDayIndex] = useState(1);
   const [lastActivityTime, setLastActivityTime] = useState(Date.now());
 
-  const changeStatus = (changes) => {
-    setStatus((prev) => ({
-      ...prev,
-      ...Object.keys(changes).reduce((acc, key) => {
-        const value = changes[key];
-        acc[key] = Math.max(0, prev[key] + value);
-        return acc;
-      }, {}),
-    }));
+  const changeStatus = (changes: Partial<GameStatus>) => {
+    setStatus((prev) => {
+      const updatedStatus: Partial<GameStatus> = {};
+
+      (Object.keys(changes) as (keyof GameStatus)[]).forEach((key) => {
+        const current = prev[key];
+        const delta = changes[key];
+
+        // Update hanya untuk field number
+        if (typeof current === "number" && typeof delta === "number") {
+          (updatedStatus as any)[key] = Math.max(0, current + delta);
+        }
+      });
+
+      return {
+        ...prev,
+        ...updatedStatus,
+      };
+    });
+
     setLastActivityTime(Date.now());
   };
 
-  // TIME & DAY progression
+  // Auto waktu dan hari
   useEffect(() => {
     const interval = setInterval(() => {
       setGameMinutes((prevMinutes) => {
@@ -43,7 +85,6 @@ export const GameStatusProvider = ({ children }) => {
           minutes = 0;
           hours += 1;
         }
-
         if (hours >= 24) {
           hours = 0;
           newDayIndex = (dayIndex + 1) % 7;
@@ -52,12 +93,9 @@ export const GameStatusProvider = ({ children }) => {
         setGameHours(hours);
         setDayIndex(newDayIndex);
 
-        const formattedTime =
-          (hours < 10 ? "0" : "") +
-          hours +
-          ":" +
-          (minutes < 10 ? "0" : "") +
-          minutes;
+        const formattedTime = `${hours.toString().padStart(2, "0")}:${minutes
+          .toString()
+          .padStart(2, "0")}`;
 
         setStatus((prev) => ({
           ...prev,
@@ -72,7 +110,7 @@ export const GameStatusProvider = ({ children }) => {
     return () => clearInterval(interval);
   }, [gameHours, dayIndex]);
 
-  // HUNGER -1 tiap 5 detik
+  // Auto decay (hunger, energy, hygiene, etc)
   useEffect(() => {
     const hungerInterval = setInterval(() => {
       changeStatus({ hunger: -1 });
@@ -80,7 +118,6 @@ export const GameStatusProvider = ({ children }) => {
     return () => clearInterval(hungerInterval);
   }, []);
 
-  // ENERGY -1 tiap 15 detik
   useEffect(() => {
     const energyInterval = setInterval(() => {
       changeStatus({ energy: -1 });
@@ -88,7 +125,6 @@ export const GameStatusProvider = ({ children }) => {
     return () => clearInterval(energyInterval);
   }, []);
 
-  // HYGIENE -1 tiap 30 detik
   useEffect(() => {
     const hygieneInterval = setInterval(() => {
       changeStatus({ hygiene: -1 });
@@ -96,7 +132,6 @@ export const GameStatusProvider = ({ children }) => {
     return () => clearInterval(hygieneInterval);
   }, []);
 
-  // HAPPINESS turun kalau kondisi buruk
   useEffect(() => {
     const happinessCheck = setInterval(() => {
       setStatus((prev) => {
@@ -110,7 +145,6 @@ export const GameStatusProvider = ({ children }) => {
     return () => clearInterval(happinessCheck);
   }, []);
 
-  // HAPPINESS -10 kalau idle > 3 menit
   useEffect(() => {
     const idleInterval = setInterval(() => {
       const now = Date.now();
@@ -130,4 +164,11 @@ export const GameStatusProvider = ({ children }) => {
   );
 };
 
-export const useGameStatus = () => useContext(GameStatusContext);
+// Hook untuk digunakan
+export const useGameStatus = (): GameStatusContextType => {
+  const context = useContext(GameStatusContext);
+  if (!context) {
+    throw new Error("useGameStatus must be used within a GameStatusProvider");
+  }
+  return context;
+};
