@@ -235,11 +235,17 @@ body,
   top: 65px;
   left: 50%;
   transform: translateX(-50%);
-  font-size: 40px;
+  font-size: 60px;
   color: yellow;
-  text-shadow: 2px 2px 4px #292421;
+  text-shadow: 3px 3px 5px #292421;
   z-index: 10;
   text-align: center;
+  line-height: 1.4;
+}
+
+.page-title span {
+  display: block;
+  margin-top: 24px;
 }
 
 .container {
@@ -367,5 +373,4 @@ body,
 }
 
 #kamar {
-  
 }
