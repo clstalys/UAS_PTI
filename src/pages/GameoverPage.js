@@ -28,7 +28,7 @@ const GameOverPage = () => {
     <div
       className={getTimeClass(status.time)}
       style={{
-        backgroundImage: 'url("")',
+        backgroundImage: 'url("https://i.imgur.com/4XcFXA5.png")',
         backgroundSize: "cover",
         backgroundPosition: "center",
         backgroundAttachment: "fixed",
