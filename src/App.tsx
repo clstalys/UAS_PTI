@@ -1,6 +1,6 @@
 import React from "react";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
-import { useGameStatus } from "./utils/GameStatusProvider";
+import { GameStatusProvider, useGameStatus } from "./utils/GameStatusProvider";
 
 import UcupMenjelajahNusantara from "./pages/UcupMenjelajahNusantara";
 import AvatarSelection from "./pages/AvatarSelection";
@@ -14,7 +14,7 @@ import GameoverPage from "./pages/GameoverPage";
 
 function App() {
   return (
-    <useGameStatus>
+    <GameStatusProvider>
       <Router>
         <Routes>
           <Route path="/" element={<UcupMenjelajahNusantara />} />
@@ -28,7 +28,7 @@ function App() {
           <Route path="/GameoverPage" element={<GameoverPage />} />
         </Routes>
       </Router>
-    </useGameStatus>
+    </GameStatusProvider>
   );
 }
 
