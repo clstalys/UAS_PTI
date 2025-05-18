@@ -1,20 +1,12 @@
 import React from "react";
 import StatusBar from "../UI/statusBar";
-import { useGameStatus } from "../utils/script";
+import { useGameStatus } from "../contexts/GameStatusContext";
 import { getGameActivities } from "../utils/script";
 import "../styles/styleLayout.css";
 
 const BeachPage = () => {
-  const { status, setStatus } = useGameStatus();
-  const activities = getGameActivities((changes) =>
-    setStatus((prev) => ({
-      ...prev,
-      ...Object.keys(changes).reduce((acc, key) => {
-        acc[key] = Math.max(0, prev[key] + changes[key]);
-        return acc;
-      }, {}),
-    }))
-  );
+  const { status, changeStatus } = useGameStatus();
+  const activities = getGameActivities((changes) => changeStatus(changes));
 
   const getTimeClass = (timeStr) => {
     const [hours] = timeStr.split(":").map(Number);
