@@ -1,20 +1,12 @@
 import React from "react";
 import StatusBar from "../UI/statusBar";
-import { useGameStatus } from "../utils/script";
+import { useGameStatus } from "../utils/GameStatusProvider";
 import { getGameActivities } from "../utils/script";
 import "../styles/styleLayout.css";
 
 const MountainPage = () => {
-  const { status, setStatus } = useGameStatus();
-  const activities = getGameActivities((changes) =>
-    setStatus((prev) => ({
-      ...prev,
-      ...Object.keys(changes).reduce((acc, key) => {
-        acc[key] = Math.max(0, prev[key] + changes[key]);
-        return acc;
-      }, {}),
-    }))
-  );
+  const { status, changeStatus } = useGameStatus();
+  const activities = getGameActivities(changeStatus, status);
 
   const getTimeClass = (timeStr) => {
     const [hours] = timeStr.split(":").map(Number);

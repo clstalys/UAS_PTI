@@ -1,5 +1,5 @@
 import React from "react";
-import { useGameStatus } from "../utils/script";
+import { useGameStatus } from "../utils/GameStatusProvider";
 import "../styles/styleLayout.css";
 
 const StatusBar = () => {

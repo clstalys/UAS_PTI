@@ -8,147 +8,102 @@ export function getTimeClass(timeStr) {
   return "night";
 }
 
-export function useGameStatus() {
-  const [status, setStatus] = useState({
-    hunger: 50,
-    happiness: 50,
-    energy: 50,
-    hygiene: 50,
-    money: 150000,
-    time: "06:00",
-    day: "Senin",
-  });
+export function applyOverTime(changeStatus, totalChanges, durationInSeconds) {
+  const interval = 1000;
+  const steps = durationInSeconds;
+  let currentStep = 0;
 
-  const days = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
-  const [gameMinutes, setGameMinutes] = useState(0);
-  const [gameHours, setGameHours] = useState(6);
-  const [dayIndex, setDayIndex] = useState(1);
-  const [lastActivityTime, setLastActivityTime] = useState(Date.now());
+  const perTickChanges = {};
 
-  const changeStatus = (changes) => {
-    setStatus((prev) => ({
-      ...prev,
-      ...Object.keys(changes).reduce((acc, key) => {
-        const value = changes[key];
-        acc[key] = Math.max(
-          0,
-          typeof prev[key] === "number" ? prev[key] + value : prev[key]
-        );
-        return acc;
-      }, {}),
-    }));
-    setLastActivityTime(Date.now());
-  };
+  for (const key in totalChanges) {
+    const total = totalChanges[key];
+    if (typeof total === "number") {
+      perTickChanges[key] = total / steps;
+    }
+  }
 
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setGameMinutes((prevMinutes) => {
-        let minutes = prevMinutes + 1;
-        let hours = gameHours;
-        let newDayIndex = dayIndex;
+  const intervalId = setInterval(() => {
+    changeStatus(perTickChanges);
+    currentStep++;
 
-        if (minutes >= 60) {
-          minutes = 0;
-          hours += 1;
-        }
-
-        if (hours >= 24) {
-          hours = 0;
-          newDayIndex = (dayIndex + 1) % 7;
-        }
-
-        setGameHours(hours);
-        setDayIndex(newDayIndex);
-
-        const formattedTime =
-          (hours < 10 ? "0" : "") +
-          hours +
-          ":" +
-          (minutes < 10 ? "0" : "") +
-          minutes;
-
-        setStatus((prev) => ({
-          ...prev,
-          time: formattedTime,
-          day: days[newDayIndex],
-        }));
-
-        return minutes;
-      });
-    }, 1000);
-
-    return () => clearInterval(interval);
-  }, [gameHours, dayIndex]);
-
-  useEffect(() => {
-    const hungerInterval = setInterval(() => {
-      changeStatus({ hunger: -1 });
-    }, 5000);
-    return () => clearInterval(hungerInterval);
-  }, []);
-
-  useEffect(() => {
-    const energyInterval = setInterval(() => {
-      changeStatus({ energy: -1 });
-    }, 15000);
-    return () => clearInterval(energyInterval);
-  }, []);
-
-  useEffect(() => {
-    const hygieneInterval = setInterval(() => {
-      changeStatus({ hygiene: -1 });
-    }, 30000);
-    return () => clearInterval(hygieneInterval);
-  }, []);
-
-  useEffect(() => {
-    const happinessCheck = setInterval(() => {
-      setStatus((prev) => {
-        const shouldDecrease =
-          prev.hunger < 20 || prev.energy < 20 || prev.hygiene < 20;
-        return shouldDecrease
-          ? { ...prev, happiness: Math.max(0, prev.happiness - 1) }
-          : prev;
-      });
-    }, 5000);
-    return () => clearInterval(happinessCheck);
-  }, []);
-
-  useEffect(() => {
-    const idleInterval = setInterval(() => {
-      const now = Date.now();
-      const idleDuration = now - lastActivityTime;
-      if (idleDuration >= 180000) {
-        changeStatus({ happiness: -10 });
-        setLastActivityTime(now);
-      }
-    }, 180000);
-    return () => clearInterval(idleInterval);
-  }, [lastActivityTime]);
-
-  return { status, changeStatus };
+    if (currentStep >= steps) {
+      clearInterval(intervalId);
+    }
+  }, interval);
 }
 
-export function getGameActivities(changeStatus) {
+export function getGameActivities(changeStatus, status) {
   return {
     // Aktivitas Pantai
-    playSand: () => changeStatus({ happiness: 10, hygiene: -10 }),
-    sunbathe: () => changeStatus({ energy: 10, hygiene: -5 }),
-    sightseeing: () => changeStatus({ happiness: 10 }),
-    buyDrink: () => changeStatus({ hunger: 3, money: -3000 }),
-    buyFood: () => changeStatus({ hunger: 5, money: -5000 }),
-    swim: () =>
-      changeStatus({ money: -25000, hygiene: -5, energy: -30, happiness: 10 }),
-    sleep: () => changeStatus({ energy: 20 }),
-    bath: () => changeStatus({ hygiene: 10 }),
+    playSand: () => {
+      applyOverTime(changeStatus, { happiness: 10, hygiene: -10 }, 5);
+    },
+    sunbathe: () => {
+      applyOverTime(changeStatus, { energy: 10, hygiene: -5 }, 5);
+    },
+    sightseeing: () => {
+      applyOverTime(changeStatus, { happiness: 10 }, 5);
+    },
+    buyDrink: () => {
+      if (status.money < 3000) {
+        alert("Uang kamu tidak cukup untuk beli minuman!");
+        return;
+      }
+      changeStatus({ money: -3000 });
+      applyOverTime(changeStatus, { hunger: 3 }, 3);
+    },
+    buyFood: () => {
+      if (status.money < 5000) {
+        alert("Uang kamu tidak cukup untuk beli makanan!");
+        return;
+      }
+      changeStatus({ money: -5000 });
+      applyOverTime(changeStatus, { hunger: 5 }, 5);
+    },
+    swim: () => {
+      if (status.money < 25000) {
+        alert("Uang kamu tidak cukup untuk berenang!");
+        return;
+      }
+      changeStatus({ money: -25000 });
+      applyOverTime(
+        changeStatus,
+        { hygiene: -5, energy: -30, happiness: 10 },
+        15
+      );
+    },
+    sleep: () => {
+      applyOverTime(changeStatus, { energy: 20 }, 10);
+    },
+    bath: () => {
+      applyOverTime(changeStatus, { hygiene: 10 }, 5);
+    },
 
     // Aktivitas Gunung
-    camping: () => changeStatus({ happiness: 10, hygiene: -10, money: -25000 }),
-    climbMountain: () => changeStatus({ energy: -20, hygiene: -10 }),
-    collectFlora: () =>
-      changeStatus({ happiness: 5, hygiene: -10, energy: -5 }),
-    enjoyNature: () => changeStatus({ happiness: 10 }),
-    meditate: () => changeStatus({ happiness: 5, energy: 15 }),
+    camping: () => {
+      if (status.money < 25000) {
+        alert("Uang kamu tidak cukup untuk camping!");
+        return;
+      }
+      changeStatus({ money: -25000 });
+      applyOverTime(changeStatus, { happiness: 10, hygiene: -10 }, 10);
+    },
+    climbMountain: () => {
+      applyOverTime(changeStatus, { energy: -20, hygiene: -10 }, 10);
+    },
+    collectFlora: () => {
+      applyOverTime(
+        changeStatus,
+        { happiness: 5, hygiene: -10, energy: -5 },
+        5
+      );
+    },
+    enjoyNature: () => {
+      applyOverTime(changeStatus, { happiness: 10 }, 5);
+    },
+    meditate: () => {
+      applyOverTime(changeStatus, { happiness: 5, energy: 15 }, 5);
+    },
 
     // Aktivitas Danau
     picnicLake: () =>
