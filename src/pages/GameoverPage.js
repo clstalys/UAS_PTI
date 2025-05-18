@@ -2,7 +2,7 @@ import React from "react";
 import { useNavigate } from "react-router-dom";
 import StatusBar from "../UI/statusBar";
 import { useGameStatus } from "../utils/GameStatusProvider";
-import "../styles/styleLayout.css";
+import "../styles/gameover.css";
 
 const GameOverPage = () => {
   const { status } = useGameStatus();
