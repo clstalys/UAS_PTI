@@ -20,7 +20,7 @@ const LakePage = () => {
     <div
       className={getTimeClass(status.time)}
       style={{
-        backgroundImage: 'url("https://i.imgur.com/k1DQ04G.jpeg")', // Ganti URL sesuai background danau
+        backgroundImage: 'url("https://i.imgur.com/HyQ5uiV.jpeg")',
         backgroundSize: "cover",
         backgroundPosition: "center",
         backgroundAttachment: "fixed",
