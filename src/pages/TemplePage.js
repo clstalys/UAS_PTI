@@ -1,6 +1,6 @@
 import React from "react";
 import StatusBar from "../UI/statusBar";
-import { useGameStatus } from "../contexts/GameStatusContext";
+import { useGameStatus } from "../utils/GameStatusProvider";
 import { getGameActivities } from "../utils/script";
 import "../styles/styleLayout.css";
 
