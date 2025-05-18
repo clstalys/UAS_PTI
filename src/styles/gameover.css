@@ -1,4 +1,4 @@
-#gameOverContainer {
+#Container {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -7,7 +7,7 @@
   background-color: black;
 }
 
-#gameOverText {
+#game-over {
   font-size: 64px;
   color: red;
   text-shadow: 2px 2px 8px white;

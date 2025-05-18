@@ -1,106 +1,62 @@
-import React, { useState, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
+import React from "react";
+import StatusBar from "../UI/statusBar";
+import { useGameStatus } from "../contexts/GameStatusContext";
+import { getGameActivities } from "../utils/script";
 import "../styles/styleLayout.css";
 
-const days = ["Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu", "Minggu"];
-
 const HomePage = () => {
-  const navigate = useNavigate();
+  const { status, changeStatus } = useGameStatus();
+  const activities = getGameActivities((changes) => changeStatus(changes));
 
-  const [energy, setEnergy] = useState(50);
-  const [hygiene, setHygiene] = useState(50);
-  const [hunger, setHunger] = useState(50);
-  const [money, setMoney] = useState(150000);
-  const [gameHours, setGameHours] = useState(() =>
-    parseInt(localStorage.getItem("gameHours") || "6")
-  );
-  const [currentDayIndex, setCurrentDayIndex] = useState(() =>
-    parseInt(localStorage.getItem("currentDayIndex") || "1")
-  );
-
-  const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
-
-  const handleExit = () => {
-    saveBeforeExit();
-    navigate("/layout");
+  const getTimeClass = (timeStr) => {
+    const [hours] = timeStr.split(":").map(Number);
+    if (hours >= 6 && hours < 12) return "morning";
+    if (hours >= 12 && hours < 16) return "afternoon";
+    if (hours >= 16 && hours < 18) return "evening";
+    return "night";
   };
-
-  const sleep = () => {
-    setEnergy((prev) => clamp(prev + 10, 0, 100));
-    let hours = gameHours + 2;
-    let dayIndex = currentDayIndex;
-
-    if (hours >= 24) {
-      hours -= 24;
-      dayIndex = (dayIndex + 1) % 7;
-    }
-
-    setGameHours(hours);
-    setCurrentDayIndex(dayIndex);
-  };
-
-  const bath = () => setHygiene((prev) => clamp(prev + 10, 0, 100));
-  const eat = () => setHunger((prev) => clamp(prev + 5, 0, 100));
-  const addMoney = () => setMoney((prev) => prev + 20000);
-
-  useEffect(() => {
-    localStorage.setItem("gameHours", gameHours);
-    localStorage.setItem("currentDayIndex", currentDayIndex);
-    window.addMoney = addMoney;
-  }, [gameHours, currentDayIndex]);
 
   return (
-    <div className="morning">
-      <div className="status-container">
-        <div className="status-bar">
-          <div className="progress" style={{ width: `${hunger}%` }}></div>
-          <span className="status-bar-text">Kenyang: {hunger}%</span>
-        </div>
-        <div className="status-bar">
-          <div className="progress" style={{ width: `50%` }}></div>
-          <span className="status-bar-text">Bahagia: 50%</span>
-        </div>
-        <div className="status-bar">
-          <div className="progress" style={{ width: `${energy}%` }}></div>
-          <span className="status-bar-text">Energi: {energy}%</span>
-        </div>
-        <div className="status-bar">
-          <div className="progress" style={{ width: `${hygiene}%` }}></div>
-          <span className="status-bar-text">Kebersihan: {hygiene}%</span>
-        </div>
-        <div className="status-bar money-bar">
-          <span className="status-bar-text">
-            Uang: Rp{money.toLocaleString("id-ID")},-
-          </span>
-        </div>
-      </div>
+    <div
+      className={getTimeClass(status.time)}
+      style={{
+        backgroundImage: 'url("https://i.imgur.com/l1fDnl2.jpeg")',
+        backgroundSize: "cover",
+        backgroundPosition: "center",
+        backgroundAttachment: "fixed",
+        minHeight: "100vh",
+        padding: "20px",
+        position: "relative",
+      }}
+    >
+      <StatusBar />
 
-      <button id="cleanUp" onClick={addMoney}>
-        ⓘ Beres-beres Rumah
-      </button>
-      <button id="sleep" onClick={sleep}>
-        Tidur
-      </button>
-      <button id="bath" onClick={bath}>
-        Mandi
-      </button>
-      <button id="eat" onClick={eat}>
-        Makan
-      </button>
-      <button id="exit" onClick={handleExit}>
-        Kembali
-      </button>
+      <div className="container">
+        <div className="area" id="kamar">
+          <h3>Kamar Tidur</h3>
+          <button onClick={activities.sleepInBedroom}>Tidur</button>
+          <button onClick={activities.meTime}>"Me Time"</button>
+        </div>
 
-      <div id="greetingContainer">
-        <h1 id="greetingText">Selamat Pagi!</h1>
-      </div>
+        <div className="area" id="ruang-tamu">
+          <h3>Ruang Tamu</h3>
+          <button onClick={activities.wacthTV}>Nonton TV</button>
+          <button onClick={activities.playGames}>Main Game</button>
+          <button onClick={activities.workOut}>Olahraga</button>
+        </div>
 
-      <div id="dayDisplay">
-        <h1 id="dayDisplayFix">{days[currentDayIndex]}</h1>
-      </div>
+        <div className="area" id="kamar-mandi">
+          <h3>Kamar Mandi</h3>
+          <button onClick={activities.shower}>Mandi</button>
+          <button onClick={activities.makeUp}>Dandan</button>
+          <button onClick={activities.brushTeeth}>Sikat Gigi</button>
+        </div>
 
-      <div className="gameBody" id="timeDisplay">
-        {gameHours.toString().padStart(2, "0")}:00
+        <div className="area" id="dapur">
+          <h3>Dapur</h3>
+          <button onClick={activities.cook}>Masak dan Makan</button>
+          <button onClick={activities.cleanKitchen}>Bersih-bersih dapur</button>
+        </div>
       </div>
     </div>
   );

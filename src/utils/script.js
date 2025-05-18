@@ -170,9 +170,12 @@ export function getGameActivities(changeStatus) {
 
     // Aktivitas Rumah
     sleepInBedroom: () => changeStatus({ energy: 15 }),
+    meTime: () => changeStatus({ happiness: 5 }),
     watchTV: () => changeStatus({ happiness: 5 }),
     playGames: () => changeStatus({ happiness: 10, energy: -5 }),
+    workOut: () => changeStatus({ energy: -10, hygiene: -5, hunger: -5 }),
     shower: () => changeStatus({ hygiene: 20 }),
+    makeUp: () => changeStatus({ hygiene: 5 }),
     brushTeeth: () => changeStatus({ hygiene: 5 }),
     cook: () => changeStatus({ hunger: 15, energy: -5 }),
     cleanKitchen: () => changeStatus({ hygiene: 10, energy: -10 }),
