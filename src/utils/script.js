@@ -79,6 +79,35 @@ export function getGameActivities(changeStatus, status) {
       applyOverTime(changeStatus, { hygiene: 10 }, 5);
     },
 
+    // aktivitas rumah
+    sleepInBedroom: () => {
+      applyOverTime(changeStatus, { energy: 15 }, 10);
+    },
+    meTime: () => {
+      applyOverTime(changeStatus, { hapiness: 5 }, 5);
+    },
+    watchTV: () => {
+      applyOverTime(changeStatus, { hapiness: 5 }, 5);
+    },
+    playGames: () => {
+      applyOverTime(changeStatus, { hapiness: 10, energy: -5 }, 5);
+    },
+    workOut: () => {
+      applyOverTime(changeStatus, { energy: -10, hygiene: -5, hunger: -5 }, 5);
+    },
+    shower: () => {
+      applyOverTime(changeStatus, { hygiene: 20 }, 5);
+    },
+    brushTeeth: () => {
+      applyOverTime(changeStatus, { hygiene: 5 }, 5);
+    },
+    cook: () => {
+      applyOverTime(changeStatus, { hunger: 15, energy: -5 }, 10);
+    },
+    cleanKitchen: () => {
+      applyOverTime(changeStatus, { hygiene: 10, energy: -5 }, 5);
+    },
+
     // Aktivitas Gunung
     camping: () => {
       if (status.money < 25000) {
@@ -133,6 +162,6 @@ export function getGameActivities(changeStatus, status) {
     makeUp: () => changeStatus({ hygiene: 5 }),
     brushTeeth: () => changeStatus({ hygiene: 5 }),
     cook: () => changeStatus({ hunger: 15, energy: -5 }),
-    cleanKitchen: () => changeStatus({ hygiene: 10, energy: -10 }),
+    cleanKitchen: () => changeStatus({ hygiene: 10, energy: -5 }),
   };
 }
