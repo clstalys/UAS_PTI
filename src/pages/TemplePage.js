@@ -1,70 +1,53 @@
-import React, { useEffect } from 'react';
+import React from "react";
+import StatusBar from "../UI/statusBar";
+import { useGameStatus } from "../contexts/GameStatusContext";
+import { getGameActivities } from "../utils/script";
 import "../styles/styleLayout.css";
 
 const TemplePage = () => {
-  useEffect(() => {
-    const script = document.createElement('script');
-    script.src = 'script.js';
-    script.async = true;
-    document.body.appendChild(script);
+  const { status, changeStatus } = useGameStatus();
+  const activities = getGameActivities((changes) => changeStatus(changes));
 
-    const avatarScript = document.createElement('script');
-    avatarScript.src = 'avatarDisplay.js';
-    avatarScript.async = true;
-    document.body.appendChild(avatarScript);
-  }, []);
+  const getTimeClass = (timeStr) => {
+    const [hours] = timeStr.split(":").map(Number);
+    if (hours >= 6 && hours < 12) return "morning";
+    if (hours >= 12 && hours < 16) return "afternoon";
+    if (hours >= 16 && hours < 18) return "evening";
+    return "night";
+  };
 
   return (
-    <div>
-      <div className="status-container">
-        <div className="status-bar">
-          <div className="progress" id="hunger-bar"></div>
-          <span className="status-bar-text" id="hunger-text">Kenyang: 50%</span>
+    <div
+      className={getTimeClass(status.time)}
+      style={{
+        backgroundImage: 'url("https://i.imgur.com/lDfIqdt.jpeg")',
+        backgroundSize: "cover",
+        backgroundPosition: "center",
+        backgroundAttachment: "fixed",
+        minHeight: "100vh",
+        padding: "20px",
+        position: "relative",
+      }}
+    >
+      <StatusBar />
+
+      <div className="container">
+        <div className="area" id="halaman-depan">
+          <h3>Halaman Depan</h3>
+          <button onClick={activities.cleanTemple}>Bersihin Kuil</button>
+          <button onClick={activities.ringBell}>Bunyiin Bel</button>
         </div>
-        <div className="status-bar">
-          <div className="progress" id="happiness-bar"></div>
-          <span className="status-bar-text" id="happiness-text">Bahagia: 50%</span>
+
+        <div className="area" id="ruang-utama">
+          <h3>Ruang Utama</h3>
+          <button onClick={activities.pray}>Berdoa</button>
         </div>
-        <div className="status-bar">
-          <div className="progress" id="energy-bar"></div>
-          <span className="status-bar-text" id="energy-text">Energi: 50%</span>
+
+        <div className="area" id="taman">
+          <h3>Taman</h3>
+          <button onClick={activities.draw}>Gambar</button>
+          <button onClick={activities.enjoyScenery}>Pemandangan</button>
         </div>
-        <div className="status-bar">
-          <div className="progress" id="hygiene-bar"></div>
-          <span className="status-bar-text" id="hygiene-text">Kebersihan: 50%</span>
-        </div>
-        <div className="status-bar money-bar">
-          <span className="status-bar-text" id="money-text">Uang: Rp150.000,-</span>
-        </div>
-      </div>
-
-      <button id="takePhoto" onClick={() => window.takePhoto()}>Foto</button>
-
-      <button id="explore" onClick={() => window.explore()}>Explore</button>
-
-      <button
-        id="buySouvenir"
-        onClick={() => window.buySouvenir()}
-        onMouseOver={() => window.showTooltip('buySouvenir', 'Souvenir Kuil seharga Rp25.000,-')}
-        onMouseOut={() => window.hideTooltip('buySouvenir')}
-      >
-        ⓘ Beli Souvenir <span className="tooltip" id="tooltip-buySouvenir"></span>
-      </button>
-
-      <button id="exit">
-        <a href="layout game.html" onClick={() => window.saveBeforeExit()}>Keluar</a>
-      </button>
-
-      <div className="gameBody" id="timeDisplay"></div>
-
-      <div id="gameBody">
-        <div id="greetingContainer">
-          <h1 id="greetingText">Selamat Pagi!</h1>
-        </div>
-      </div>
-
-      <div id="dayDisplay">
-        <h1 id="dayDisplayFix">Senin</h1>
       </div>
     </div>
   );
