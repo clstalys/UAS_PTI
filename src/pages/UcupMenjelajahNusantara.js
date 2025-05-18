@@ -32,6 +32,7 @@ const UcupMenjelajahNusantara = () => {
           color: "yellow",
           textShadow: "2px 2px 4px #292421",
           marginBottom: "30px",
+          lineHeight: 1.5,
         }}
       >
         Ucup Menjelajah <br />
