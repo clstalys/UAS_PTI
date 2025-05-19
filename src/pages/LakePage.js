@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import StatusBar from "../UI/statusBar";
 import { useGameStatus } from "../utils/GameStatusProvider";
 import { getGameActivities } from "../utils/script";

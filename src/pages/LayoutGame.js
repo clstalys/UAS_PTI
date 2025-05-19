@@ -10,8 +10,6 @@ const LayoutGame = () => {
   const playerName = localStorage.getItem("playerName");
   const playerCharacter = localStorage.getItem("playerCharacter");
 
-  const navigate = useNavigate();
-
   const moveAvatar = (dir) => {
     console.log("Pindahkan avatar ke:", dir);
   };

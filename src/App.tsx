@@ -25,7 +25,7 @@ function App() {
           <Route path="/LakePage" element={<LakePage />} />
           <Route path="/MountainPage" element={<MountainPage />} />
           <Route path="/TemplePage" element={<TemplePage />} />
-          <Route path="/GameoverPage" element={<GameoverPage />} />
+          <Route path="/gameover" element={<GameoverPage />} />
         </Routes>
       </Router>
     </GameStatusProvider>

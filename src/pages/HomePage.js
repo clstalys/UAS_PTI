@@ -25,7 +25,7 @@ const HomePage = () => {
       navigate("/gameover");
     }
   }, [status, navigate]);
-  
+
   return (
     <div
       className={getTimeClass(status.time)}
@@ -44,20 +44,20 @@ const HomePage = () => {
       <div className="container">
         <div className="area" id="kamar">
           <h3>Kamar Tidur</h3>
-          <button onClick={activities.sleepInBedroom}>Tidur</button>
+          <button onClick={activities.sleep}>Tidur</button>
           <button onClick={activities.meTime}>"Me Time"</button>
         </div>
 
         <div className="area" id="ruang-tamu">
           <h3>Ruang Tamu</h3>
-          <button onClick={activities.wacthTV}>Nonton TV</button>
+          <button onClick={activities.watchTV}>Nonton TV</button>
           <button onClick={activities.playGames}>Main Game</button>
           <button onClick={activities.workOut}>Olahraga</button>
         </div>
 
         <div className="area" id="kamar-mandi">
           <h3>Kamar Mandi</h3>
-          <button onClick={activities.shower}>Mandi</button>
+          <button onClick={activities.bath}>Mandi</button>
           <button onClick={activities.makeUp}>Dandan</button>
           <button onClick={activities.brushTeeth}>Sikat Gigi</button>
         </div>

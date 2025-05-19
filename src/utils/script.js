@@ -80,23 +80,20 @@ export function getGameActivities(changeStatus, status) {
     },
 
     // aktivitas rumah
-    sleepInBedroom: () => {
-      applyOverTime(changeStatus, { energy: 15 }, 10);
-    },
     meTime: () => {
       applyOverTime(changeStatus, { hapiness: 5 }, 5);
     },
     watchTV: () => {
       applyOverTime(changeStatus, { hapiness: 5 }, 5);
     },
+    makeUp: () => {
+      applyOverTime(changeStatus, { hygiene: 5 }, 5);
+    },
     playGames: () => {
       applyOverTime(changeStatus, { hapiness: 10, energy: -5 }, 5);
     },
     workOut: () => {
       applyOverTime(changeStatus, { energy: -10, hygiene: -5, hunger: -5 }, 5);
-    },
-    shower: () => {
-      applyOverTime(changeStatus, { hygiene: 20 }, 5);
     },
     brushTeeth: () => {
       applyOverTime(changeStatus, { hygiene: 5 }, 5);
@@ -152,16 +149,5 @@ export function getGameActivities(changeStatus, status) {
       changeStatus({ happiness: 5, hygiene: -5, money: -5000 }),
     drawScenery: () => changeStatus({ happiness: 5 }),
 
-    // Aktivitas Rumah
-    sleepInBedroom: () => changeStatus({ energy: 15 }),
-    meTime: () => changeStatus({ happiness: 5 }),
-    watchTV: () => changeStatus({ happiness: 5 }),
-    playGames: () => changeStatus({ happiness: 10, energy: -5 }),
-    workOut: () => changeStatus({ energy: -10, hygiene: -5, hunger: -5 }),
-    shower: () => changeStatus({ hygiene: 20 }),
-    makeUp: () => changeStatus({ hygiene: 5 }),
-    brushTeeth: () => changeStatus({ hygiene: 5 }),
-    cook: () => changeStatus({ hunger: 15, energy: -5 }),
-    cleanKitchen: () => changeStatus({ hygiene: 10, energy: -5 }),
   };
 }

@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { useGameStatus } from "../utils/GameStatusProvider";
 import "../styles/gameover.css";
@@ -8,11 +8,11 @@ const GameOverPage = () => {
   const navigate = useNavigate();
 
   const restartGame = () => {
-    navigate("/game");
+    navigate("/");
   };
 
   const exitGame = () => {
-    navigate("/");
+    alert("Terima kasih telah bermain!");
   };
 
   const getTimeClass = (timeStr) => {
@@ -36,17 +36,15 @@ const GameOverPage = () => {
         position: "relative",
       }}
     >
-      <div className="container">
-        <div className="area" id="game-over">
-          <h1 style={{ fontSize: "3rem", color: "red" }}>GAME OVER</h1>
-          <div className="button-container">
-            <button className="btn" onClick={restartGame}>
-              Main Lagi
-            </button>
-            <button className="btn" onClick={exitGame}>
-              Keluar
-            </button>
-          </div>
+      <div id="Container">
+        <div id="game-over">GAME OVER</div>
+        <div className="button-container">
+          <button className="btn" onClick={restartGame}>
+            Main Lagi
+          </button>
+          <button className="btn" onClick={exitGame}>
+            Keluar
+          </button>
         </div>
       </div>
     </div>

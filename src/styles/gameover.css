@@ -4,33 +4,51 @@
   align-items: center;
   justify-content: center;
   height: 100vh;
-  background-color: black;
 }
 
 #game-over {
   font-size: 64px;
-  color: red;
-  text-shadow: 2px 2px 8px white;
+  color: #ca8e82;
+  text-shadow: 4px 4px 0px #f2d6ce;
   margin-bottom: 40px;
+  background-size: cover;
+  text-align: center;
+  font-family: "Press Start 2P", cursive;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  animation: blinkText 1s infinite alternate;
+}
+
+@keyframes blinkText {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.5;
+  }
 }
 
 .button-container {
   display: flex;
-  gap: 20px;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
 }
 
 .btn {
-  background-color: #1e90ff;
+  background: #ca8e82;
   color: white;
   font-size: 18px;
-  font-weight: bold;
-  padding: 10px 30px;
+  font-family: "Press Start 2P", cursive;
   border: none;
-  border-radius: 10px;
+  padding: 10px 20px;
+  margin: 10px;
+  border-radius: 5px;
   cursor: pointer;
-  transition: background-color 0.3s ease;
+  transition: 0.3s;
 }
 
 .btn:hover {
-  background-color: #0056b3;
+  background: #f2d6ce;
 }
