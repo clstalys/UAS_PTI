@@ -22,6 +22,7 @@ const HomePage = () => {
   useEffect(() => {
     const { hunger, happiness, energy, hygiene } = status;
     if (hunger <= 0 || happiness <= 0 || energy <= 0 || hygiene <= 0) {
+      alert("Karakter kamu telah mati!");
       navigate("/gameover");
     }
   }, [status, navigate]);

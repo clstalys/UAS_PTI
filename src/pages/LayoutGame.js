@@ -10,18 +10,11 @@ const LayoutGame = () => {
   const playerName = localStorage.getItem("playerName");
   const playerCharacter = localStorage.getItem("playerCharacter");
 
+  const navigate = useNavigate();
+  
   const moveAvatar = (dir) => {
     console.log("Pindahkan avatar ke:", dir);
   };
-
-  const navigate = useNavigate();
-
-  useEffect(() => {
-    const { hunger, happiness, energy, hygiene } = status;
-    if (hunger <= 0 || happiness <= 0 || energy <= 0 || hygiene <= 0) {
-      navigate("/gameover");
-    }
-  }, [status, navigate]);
 
   return (
     <div
