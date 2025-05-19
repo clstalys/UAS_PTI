@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import StatusBar from "../UI/statusBar";
 import { getTimeClass } from "../utils/script";
@@ -15,6 +15,15 @@ const LayoutGame = () => {
   const moveAvatar = (dir) => {
     console.log("Pindahkan avatar ke:", dir);
   };
+
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    const { hunger, happiness, energy, hygiene } = status;
+    if (hunger <= 0 || happiness <= 0 || energy <= 0 || hygiene <= 0) {
+      navigate("/gameover");
+    }
+  }, [status, navigate]);
 
   return (
     <div

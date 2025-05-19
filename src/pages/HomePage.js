@@ -1,8 +1,9 @@
-import React from "react";
+import React, { useEffect } from "react";
 import StatusBar from "../UI/statusBar";
 import { useGameStatus } from "../utils/GameStatusProvider";
 import { getGameActivities } from "../utils/script";
 import "../styles/styleLayout.css";
+import { useNavigate } from "react-router-dom";
 
 const HomePage = () => {
   const { status, changeStatus } = useGameStatus();
@@ -16,6 +17,15 @@ const HomePage = () => {
     return "night";
   };
 
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    const { hunger, happiness, energy, hygiene } = status;
+    if (hunger <= 0 || happiness <= 0 || energy <= 0 || hygiene <= 0) {
+      navigate("/gameover");
+    }
+  }, [status, navigate]);
+  
   return (
     <div
       className={getTimeClass(status.time)}

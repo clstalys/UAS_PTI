@@ -1,6 +1,5 @@
 import React from "react";
 import { useNavigate } from "react-router-dom";
-import StatusBar from "../UI/statusBar";
 import { useGameStatus } from "../utils/GameStatusProvider";
 import "../styles/gameover.css";
 
@@ -37,8 +36,6 @@ const GameOverPage = () => {
         position: "relative",
       }}
     >
-      <StatusBar />
-
       <div className="container">
         <div className="area" id="game-over">
           <h1 style={{ fontSize: "3rem", color: "red" }}>GAME OVER</h1>
