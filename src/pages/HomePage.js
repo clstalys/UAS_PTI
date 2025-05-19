@@ -65,7 +65,8 @@ const HomePage = () => {
 
         <div className="area" id="dapur">
           <h3>Dapur</h3>
-          <button onClick={activities.cook}>Masak dan Makan</button>
+          <button onClick={activities.cook}>Masak</button>
+          <button onClick={activities.eatBento}>Makan</button>
           <button onClick={activities.cleanKitchen}>Bersih-bersih dapur</button>
         </div>
       </div>

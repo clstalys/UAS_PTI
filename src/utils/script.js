@@ -99,7 +99,10 @@ export function getGameActivities(changeStatus, status) {
       applyOverTime(changeStatus, { hygiene: 5 }, 5);
     },
     cook: () => {
-      applyOverTime(changeStatus, { hunger: 15, energy: -5 }, 10);
+      applyOverTime(changeStatus, { energy: -5 }, 5);
+    },
+    eatBento: () => {
+      applyOverTime(changeStatus, { hunger: 15 }, 5);
     },
     cleanKitchen: () => {
       applyOverTime(changeStatus, { hygiene: 10, energy: -5 }, 5);
