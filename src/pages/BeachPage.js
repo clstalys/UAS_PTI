@@ -2,8 +2,8 @@ import React, { useEffect } from "react";
 import StatusBar from "../UI/statusBar";
 import { useGameStatus } from "../utils/GameStatusProvider";
 import { getGameActivities } from "../utils/script";
-import "../styles/styleLayout.css";
 import { useNavigate } from "react-router-dom";
+import "../styles/styleLayout.css";
 
 const BeachPage = () => {
   const { status, changeStatus } = useGameStatus();
