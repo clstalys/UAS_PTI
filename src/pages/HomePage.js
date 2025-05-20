@@ -52,7 +52,7 @@ const HomePage = () => {
 
         <div className="area" id="ruang-tamu">
           <h3>Ruang Tamu</h3>
-          <button onClick={activities.watchTV}>Nonton TV</button>
+          <button onClick={activities.watch}>Nonton</button>
           <button onClick={activities.playGames}>Main Game</button>
           <button onClick={activities.workOut}>Olahraga</button>
         </div>
@@ -71,7 +71,7 @@ const HomePage = () => {
           <button onClick={activities.cleanKitchen}>Bersih-bersih dapur</button>
         </div>
       </div>
-      
+
       <div className="nav-buttons" id="back">
         <button onClick={() => navigate("/LayoutGame")}>Keluar</button>
       </div>

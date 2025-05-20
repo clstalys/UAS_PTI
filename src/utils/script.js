@@ -83,7 +83,7 @@ export function getGameActivities(changeStatus, status) {
     meTime: () => {
       applyOverTime(changeStatus, { hapiness: 5 }, 5);
     },
-    watchTV: () => {
+    watch: () => {
       applyOverTime(changeStatus, { hapiness: 5 }, 5);
     },
     makeUp: () => {

@@ -48,6 +48,7 @@ const LakePage = () => {
           <h3>Tepi Danau</h3>
           <button onClick={activities.takePhoto}>Foto</button>
           <button onClick={activities.picnic}>Piknik</button>
+          <button onClick={activities.collectFlora}>Kumpul Flora</button>
         </div>
 
         <div className="area" id="dermaga">
