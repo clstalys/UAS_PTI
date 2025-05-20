@@ -99,19 +99,32 @@ const LayoutGame = () => {
         </div>
       )}
 
-      <div id="joystick">
-        <button onClick={() => moveAvatar("up")} className="arrow-btn up">
-          ▲
-        </button>
-        <div className="horiz-row">
+      <div
+        id="joystick"
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "center",
+          gap: "7px",
+          marginTop: "20px",
+        }}
+      >
+        <div>
+          <button onClick={() => moveAvatar("up")} className="arrow-btn">
+            ▲
+          </button>
+        </div>
+        <div style={{ display: "flex", gap: "30px" }}>
           <button onClick={() => moveAvatar("left")} className="arrow-btn">
             ◀
           </button>
-          <button onClick={() => moveAvatar("down")} className="arrow-btn">
-            ▼
-          </button>
           <button onClick={() => moveAvatar("right")} className="arrow-btn">
             ▶
+          </button>
+        </div>
+        <div>
+          <button onClick={() => moveAvatar("down")} className="arrow-btn">
+            ▼
           </button>
         </div>
       </div>
