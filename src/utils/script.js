@@ -68,15 +68,15 @@ export function getGameActivities(changeStatus, status) {
       changeStatus({ money: -25000 });
       applyOverTime(
         changeStatus,
-        { hygiene: -5, energy: -30, happiness: 10 },
-        15
+        { hygiene: -5, energy: -20, happiness: 10 },
+        10
       );
     },
     sleep: () => {
       applyOverTime(changeStatus, { energy: 20 }, 10);
     },
     bath: () => {
-      applyOverTime(changeStatus, { hygiene: 10 }, 5);
+      applyOverTime(changeStatus, { hygiene: 15 }, 5);
     },
 
     // aktivitas rumah
