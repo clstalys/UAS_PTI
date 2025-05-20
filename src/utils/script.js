@@ -134,23 +134,18 @@ export function getGameActivities(changeStatus, status) {
       applyOverTime(changeStatus, { happiness: 5, energy: 15 }, 5);
     },
 
-    // Aktivitas Danau
+    // Aktivitas Danau (main sm bebek, foto blm ada)
     picnicLake: () =>
       changeStatus({ happiness: 10, hunger: 10, hygiene: -10, money: -25000 }),
-    fishingLake: () => changeStatus({ happiness: 5, energy: -10 }),
     boatRideLake: () =>
       changeStatus({ happiness: 10, hygiene: -5, money: -10000 }),
     readBookCabin: () => changeStatus({ energy: 10, hunger: -5 }),
     sleepCabin: () => changeStatus({ energy: 15 }),
-    buyFishingRod: () => changeStatus({ money: -25000 }),
 
-    // Aktivitas Kuil
+    // Aktivitas Kuil - yang gambar itu gambar pemandangan jd ga ada func enjoyscenery.
     cleanTemple: () => changeStatus({ hygiene: 10, money: 10000, energy: -10 }),
     ringBell: () => changeStatus({ energy: -2 }),
     pray: () => changeStatus({ happiness: 10, energy: 5 }),
-    FeedTheFish: () =>
-      changeStatus({ happiness: 5, hygiene: -5, money: -5000 }),
     drawScenery: () => changeStatus({ happiness: 5 }),
-
   };
 }

@@ -201,7 +201,7 @@ body,
 .nav-buttons#back {
   position: absolute;
   bottom: 10%;
-  right: 50%;
+  right: 48%;
 }
 
 #player-avatar {
@@ -354,4 +354,34 @@ body,
 #dapur {
   top: 70%;
   left: 10%;
+}
+
+#tepi-danau {
+  bottom: 3%;
+  left: 7%;
+}
+
+#dermaga {
+  top: 55%;
+  left: 35%;
+}
+
+#kabin {
+  top: 28%;
+  right: 10%;
+}
+
+#halaman-depan {
+  top: 70%;
+  left: 40%;
+}
+
+#ruang-utama {
+  top: 35%;
+  left: 20%;
+}
+
+#taman {
+  bottom: 5%;
+  right: 10%;
 }

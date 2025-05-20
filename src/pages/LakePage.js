@@ -53,7 +53,7 @@ const LakePage = () => {
         <div className="area" id="dermaga">
           <h3>Dermaga</h3>
           <button onClick={activities.boatRide}>Naik Perahu</button>
-          <button onClick={activities.playDuck}>Main Bebek</button>
+          <button onClick={activities.playDuck}>Main bersama Bebek</button>
         </div>
 
         <div className="area" id="kabin">

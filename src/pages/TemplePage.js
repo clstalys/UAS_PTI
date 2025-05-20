@@ -46,8 +46,8 @@ const TemplePage = () => {
       <div className="container">
         <div className="area" id="halaman-depan">
           <h3>Halaman Depan</h3>
-          <button onClick={activities.cleanTemple}>Bersihin Kuil</button>
-          <button onClick={activities.ringBell}>Bunyiin Bel</button>
+          <button onClick={activities.cleanTemple}>Membersihkan Kuil</button>
+          <button onClick={activities.ringBell}>Membunyikan Bel</button>
         </div>
 
         <div className="area" id="ruang-utama">
@@ -57,8 +57,7 @@ const TemplePage = () => {
 
         <div className="area" id="taman">
           <h3>Taman</h3>
-          <button onClick={activities.draw}>Gambar</button>
-          <button onClick={activities.enjoyScenery}>Pemandangan</button>
+          <button onClick={activities.draw}>Gambar Pemandangan</button>
         </div>
       </div>
 
