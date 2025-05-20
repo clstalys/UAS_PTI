@@ -2,18 +2,18 @@ import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import "../styles/styleLayout.css";
 import startBackground from "../components/background/start.jpeg";
+import dudu from "../components/avatar/duduu.png";
 import bubu from "../components/avatar/bubu.png";
-import dudu from "../components/avatar/dudu.png";
 import quby from "../components/avatar/quby.png";
 
 const avatars = [
   {
-    preview: bubu,
-    character: bubu,
-  },
-  {
     preview: dudu,
     character: dudu,
+  },
+  {
+    preview: bubu,
+    character: bubu,
   },
   {
     preview: quby,
