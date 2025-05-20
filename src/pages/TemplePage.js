@@ -4,6 +4,7 @@ import { useGameStatus } from "../utils/GameStatusProvider";
 import { getGameActivities } from "../utils/script";
 import "../styles/styleLayout.css";
 import { useNavigate } from "react-router-dom";
+import kuil from "../components/background/kuil.jpg";
 
 const TemplePage = () => {
   const { status, changeStatus } = useGameStatus();
@@ -31,7 +32,7 @@ const TemplePage = () => {
     <div
       className={getTimeClass(status.time)}
       style={{
-        backgroundImage: 'url("https://i.imgur.com/lDfIqdt.jpeg")',
+        backgroundImage: `url(${kuil})`,
         backgroundSize: "cover",
         backgroundPosition: "center",
         backgroundAttachment: "fixed",

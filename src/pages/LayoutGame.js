@@ -4,6 +4,7 @@ import StatusBar from "../UI/statusBar";
 import { getTimeClass } from "../utils/script";
 import { useGameStatus } from "../utils/GameStatusProvider";
 import "../styles/styleLayout.css";
+import gamelayout from "../components/background/gamelayout.jpg";
 
 const LayoutGame = () => {
   const { status } = useGameStatus();
@@ -20,7 +21,7 @@ const LayoutGame = () => {
     <div
       className={`layout-container ${getTimeClass(status.time)}`}
       style={{
-        backgroundImage: 'url("https://i.imgur.com/3CZIUgy.jpeg")',
+        backgroundImage: `url(${gamelayout})`,
         backgroundSize: "cover",
         backgroundPosition: "center",
         backgroundAttachment: "fixed",

@@ -2,6 +2,7 @@ import React, { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { useGameStatus } from "../utils/GameStatusProvider";
 import "../styles/gameover.css";
+import gameover from "../components/background/gameover.png";
 
 const GameOverPage = () => {
   const { status } = useGameStatus();
@@ -27,7 +28,7 @@ const GameOverPage = () => {
     <div
       className={getTimeClass(status.time)}
       style={{
-        backgroundImage: 'url("https://i.imgur.com/4XcFXA5.png")',
+        backgroundImage: `url(${gameover})`,
         backgroundSize: "cover",
         backgroundPosition: "center",
         backgroundAttachment: "fixed",

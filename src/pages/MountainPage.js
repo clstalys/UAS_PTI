@@ -4,6 +4,7 @@ import { useGameStatus } from "../utils/GameStatusProvider";
 import { getGameActivities } from "../utils/script";
 import "../styles/styleLayout.css";
 import { useNavigate } from "react-router-dom";
+import gunung from "../components/background/gunung.png";
 
 const MountainPage = () => {
   const { status, changeStatus } = useGameStatus();
@@ -31,7 +32,7 @@ const MountainPage = () => {
     <div
       className={getTimeClass(status.time)}
       style={{
-        backgroundImage: 'url("https://i.imgur.com/99nXGfn.png")',
+        backgroundImage: `url(${gunung})`,
         backgroundSize: "cover",
         backgroundPosition: "center",
         backgroundAttachment: "fixed",

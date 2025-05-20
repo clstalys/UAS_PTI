@@ -4,6 +4,7 @@ import { useGameStatus } from "../utils/GameStatusProvider";
 import { getGameActivities } from "../utils/script";
 import "../styles/styleLayout.css";
 import { useNavigate } from "react-router-dom";
+import lake from "../components/background/lake.jpeg";
 
 const LakePage = () => {
   const { status, changeStatus } = useGameStatus();
@@ -31,7 +32,7 @@ const LakePage = () => {
     <div
       className={getTimeClass(status.time)}
       style={{
-        backgroundImage: 'url("https://i.imgur.com/HyQ5uiV.jpeg")',
+        backgroundImage: `url(${lake})`,
         backgroundSize: "cover",
         backgroundPosition: "center",
         backgroundAttachment: "fixed",

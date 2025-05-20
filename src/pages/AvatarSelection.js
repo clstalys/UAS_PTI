@@ -1,19 +1,23 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "../styles/styleLayout.css";
+import startBackground from "../components/background/start.jpeg";
+import bubu from "../components/avatar/bubu.png";
+import dudu from "../components/avatar/dudu.png";
+import quby from "../components/avatar/quby.png";
 
 const avatars = [
   {
-    preview: "https://i.imgur.com/1xbqgeu.png",
-    character: "https://i.imgur.com/1xbqgeu.png",
+    preview: bubu,
+    character: bubu,
   },
   {
-    preview: "https://i.imgur.com/q7upRMe.png",
-    character: "https://i.imgur.com/q7upRMe.png",
+    preview: dudu,
+    character: dudu,
   },
   {
-    preview: "https://i.imgur.com/bRivdi1.png",
-    character: "https://i.imgur.com/bRivdi1.png",
+    preview: quby,
+    character: quby,
   },
 ];
 
@@ -41,7 +45,7 @@ const AvatarSelection = () => {
   return (
     <div
       style={{
-        backgroundImage: `url("https://i.imgur.com/0sm4UU6.jpeg")`,
+        backgroundImage: `url(${startBackground})`,
         backgroundSize: "cover",
         backgroundPosition: "center",
         backgroundAttachment: "fixed",

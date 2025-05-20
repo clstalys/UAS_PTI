@@ -4,6 +4,7 @@ import { useGameStatus } from "../utils/GameStatusProvider";
 import { getGameActivities } from "../utils/script";
 import "../styles/styleLayout.css";
 import { useNavigate } from "react-router-dom";
+import home from "../components/background/home.jpeg";
 
 const HomePage = () => {
   const { status, changeStatus } = useGameStatus();
@@ -31,7 +32,7 @@ const HomePage = () => {
     <div
       className={getTimeClass(status.time)}
       style={{
-        backgroundImage: 'url("https://i.imgur.com/l1fDnl2.jpeg")',
+        backgroundImage: `url(${home})`,
         backgroundSize: "cover",
         backgroundPosition: "center",
         backgroundAttachment: "fixed",
