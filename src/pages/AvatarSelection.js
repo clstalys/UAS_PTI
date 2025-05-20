@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import "../styles/styleLayout.css";
 import startBackground from "../components/background/start.jpeg";
@@ -22,14 +22,14 @@ const avatars = [
 ];
 
 const AvatarSelection = () => {
-  const [selectedCharacter, setSelectedCharacter] = useState(
-    avatars[0].character
-  );
+  const [selectedIndex, setSelectedIndex] = useState(0);
   const [name, setName] = useState("");
   const navigate = useNavigate();
 
-  const handleAvatarClick = (character) => {
-    setSelectedCharacter(character);
+  const selectedCharacter = avatars[selectedIndex].character;
+
+  const handleAvatarClick = (index) => {
+    setSelectedIndex(index);
   };
 
   const handleSubmit = () => {
@@ -38,9 +38,26 @@ const AvatarSelection = () => {
       localStorage.setItem("playerCharacter", selectedCharacter);
       navigate("/LayoutGame");
     } else {
-      alert("Nama tidak boleh kosong!");
+      alert("Nama Tidak Boleh Kosong!");
     }
   };
+
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      if (e.key === "ArrowRight") {
+        setSelectedIndex((prev) => (prev + 1) % avatars.length);
+      } else if (e.key === "ArrowLeft") {
+        setSelectedIndex(
+          (prev) => (prev - 1 + avatars.length) % avatars.length
+        );
+      } else if (e.key === "Enter") {
+        handleSubmit();
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [name, selectedIndex]);
 
   return (
     <div
@@ -81,20 +98,15 @@ const AvatarSelection = () => {
             key={index}
             src={avatar.preview}
             alt={`Avatar ${index + 1}`}
-            onClick={() => handleAvatarClick(avatar.character)}
+            onClick={() => handleAvatarClick(index)}
             style={{
               width: "130px",
               height: "130px",
               borderRadius: "12px",
               cursor: "pointer",
               border:
-                selectedCharacter === avatar.character
-                  ? "4px solid #fff"
-                  : "2px solid #aaa",
-              boxShadow:
-                selectedCharacter === avatar.character
-                  ? "0 0 10px #fff"
-                  : "none",
+                selectedIndex === index ? "4px solid #fff" : "2px solid #aaa",
+              boxShadow: selectedIndex === index ? "0 0 10px #fff" : "none",
               transition: "all 0.2s ease",
             }}
           />

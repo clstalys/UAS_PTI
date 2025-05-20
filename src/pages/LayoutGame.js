@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import StatusBar from "../UI/statusBar";
 import { getTimeClass } from "../utils/script";
@@ -10,8 +10,9 @@ const LayoutGame = () => {
   const { status } = useGameStatus();
   const playerName = localStorage.getItem("playerName");
   const playerCharacter = localStorage.getItem("playerCharacter");
-
   const navigate = useNavigate();
+
+  const [position, setPosition] = useState({ top: 46, left: 50 });
 
   useEffect(() => {
     const { hunger, happiness, energy, hygiene } = status;
@@ -22,8 +23,43 @@ const LayoutGame = () => {
   }, [status, navigate]);
 
   const moveAvatar = (dir) => {
-    console.log("Pindahkan avatar ke:", dir);
+    setPosition((prev) => {
+      const moveAmount = 0.5;
+      let newTop = prev.top;
+      let newLeft = prev.left;
+
+      switch (dir) {
+        case "up":
+          newTop = Math.max(0, prev.top - moveAmount);
+          break;
+        case "down":
+          newTop = Math.min(90, prev.top + moveAmount);
+          break;
+        case "left":
+          newLeft = Math.max(0, prev.left - moveAmount);
+          break;
+        case "right":
+          newLeft = Math.min(90, prev.left + moveAmount);
+          break;
+        default:
+          break;
+      }
+
+      return { top: newTop, left: newLeft };
+    });
   };
+
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      if (e.key === "ArrowUp") moveAvatar("up");
+      else if (e.key === "ArrowDown") moveAvatar("down");
+      else if (e.key === "ArrowLeft") moveAvatar("left");
+      else if (e.key === "ArrowRight") moveAvatar("right");
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, []);
 
   return (
     <div
@@ -45,15 +81,21 @@ const LayoutGame = () => {
         <div
           style={{
             position: "absolute",
-            top: "46%",
-            left: "50%",
+            top: `${position.top}%`,
+            left: `${position.left}%`,
             transform: "translate(-50%, -50%)",
             textAlign: "center",
             zIndex: 1000,
+            transition: "top 0.1s, left 0.1s", // biar mulus
           }}
         >
           <div id="player-name">{playerName}</div>
-          <img id="player-avatar" src={playerCharacter} alt="Avatar" />
+          <img
+            id="player-avatar"
+            src={playerCharacter}
+            alt="Avatar"
+            style={{ width: "100px" }}
+          />
         </div>
       )}
 
@@ -75,11 +117,21 @@ const LayoutGame = () => {
       </div>
 
       <div className="nav-buttons">
-        <button id="btn-home" onClick={() => navigate("/HomePage")}>Rumah</button>
-        <button id="btn-beach" onClick={() => navigate("/BeachPage")}>Pantai</button>
-        <button id="btn-mountain" onClick={() => navigate("/MountainPage")}>Gunung</button>
-        <button id="btn-temple" onClick={() => navigate("/TemplePage")}>Kuil</button>
-        <button id="btn-lake" onClick={() => navigate("/LakePage")}>Danau</button>
+        <button id="btn-home" onClick={() => navigate("/HomePage")}>
+          Rumah
+        </button>
+        <button id="btn-beach" onClick={() => navigate("/BeachPage")}>
+          Pantai
+        </button>
+        <button id="btn-mountain" onClick={() => navigate("/MountainPage")}>
+          Gunung
+        </button>
+        <button id="btn-temple" onClick={() => navigate("/TemplePage")}>
+          Kuil
+        </button>
+        <button id="btn-lake" onClick={() => navigate("/LakePage")}>
+          Danau
+        </button>
       </div>
     </div>
   );

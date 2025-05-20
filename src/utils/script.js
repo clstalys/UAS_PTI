@@ -134,18 +134,61 @@ export function getGameActivities(changeStatus, status) {
       applyOverTime(changeStatus, { happiness: 5, energy: 15 }, 5);
     },
 
-    // Aktivitas Danau (main sm bebek, foto blm ada)
-    picnicLake: () =>
-      changeStatus({ happiness: 10, hunger: 10, hygiene: -10, money: -25000 }),
-    boatRideLake: () =>
-      changeStatus({ happiness: 10, hygiene: -5, money: -10000 }),
-    readBookCabin: () => changeStatus({ energy: 10, hunger: -5 }),
-    sleepCabin: () => changeStatus({ energy: 15 }),
+    //Aktivitas kuil
+    cleanTemple: () => {
+      applyOverTime(
+        changeStatus,
+        { hygiene: 10, money: 10000, energy: -10 },
+        5
+      );
+    },
+    ringBell: () => {
+      applyOverTime(changeStatus, { energy: -2 }, 2);
+    },
+    pray: () => {
+      applyOverTime(changeStatus, { happiness: 10, energy: 5 }, 5);
+    },
+    draw: () => {
+      applyOverTime(changeStatus, { happiness: 5 }, 5);
+    },
 
-    // Aktivitas Kuil - yang gambar itu gambar pemandangan jd ga ada func enjoyscenery.
-    cleanTemple: () => changeStatus({ hygiene: 10, money: 10000, energy: -10 }),
-    ringBell: () => changeStatus({ energy: -2 }),
-    pray: () => changeStatus({ happiness: 10, energy: 5 }),
-    drawScenery: () => changeStatus({ happiness: 5 }),
+    // Aktivitas Danau
+    takePhoto: () => {
+      applyOverTime(changeStatus, { happiness: 3 }, 3);
+    },
+    picnic: () => {
+      if (status.money < 25000) {
+        alert("Uang kamu tidak cukup untuk piknik!");
+        return;
+      }
+      changeStatus({ money: -25000 });
+      applyOverTime(
+        changeStatus,
+        { happiness: 10, hunger: 10, hygiene: -10 },
+        10
+      );
+    },
+    boatRide: () => {
+      if (status.money < 10000) {
+        alert("Uang kamu tidak cukup untuk naik perahu!");
+        return;
+      }
+      changeStatus({ money: -10000 });
+      applyOverTime(changeStatus, { happiness: 10, hygiene: -5 }, 5);
+    },
+    duckRide: () => {
+      if (status.money < 10000) {
+        alert("Uang kamu tidak cukup untuk main bebek!");
+        return;
+      }
+      changeStatus({ money: -10000 });
+      applyOverTime(changeStatus, { happiness: 10, hygiene: -5 }, 5);
+    },
+    readBook: () => {
+      applyOverTime(changeStatus, { energy: 10, hunger: -5 }, 5);
+    },
+    sleepCabin: () => {
+      applyOverTime(changeStatus, { energy: 15 }, 5);
+    },
   };
 }
