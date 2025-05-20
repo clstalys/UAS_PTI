@@ -56,6 +56,10 @@ const MountainPage = () => {
           <button onClick={activities.meditate}>Meditasi</button>
         </div>
       </div>
+
+      <div className="nav-buttons" id="back">
+        <button onClick={() => navigate("/LayoutGame")}>Keluar</button>
+      </div>
     </div>
   );
 };

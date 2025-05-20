@@ -67,6 +67,10 @@ const BeachPage = () => {
           <button onClick={activities.bath}>Mandi</button>
         </div>
       </div>
+
+      <div className="nav-buttons" id="back">
+        <button onClick={() => navigate("/LayoutGame")}>Keluar</button>
+      </div>
     </div>
   );
 };

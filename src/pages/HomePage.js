@@ -70,6 +70,10 @@ const HomePage = () => {
           <button onClick={activities.cleanKitchen}>Bersih-bersih dapur</button>
         </div>
       </div>
+      
+      <div className="nav-buttons" id="back">
+        <button onClick={() => navigate("/LayoutGame")}>Keluar</button>
+      </div>
     </div>
   );
 };

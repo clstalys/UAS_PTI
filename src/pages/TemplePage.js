@@ -60,6 +60,10 @@ const TemplePage = () => {
           <button onClick={activities.enjoyScenery}>Pemandangan</button>
         </div>
       </div>
+
+      <div className="nav-buttons" id="back">
+        <button onClick={() => navigate("/LayoutGame")}>Keluar</button>
+      </div>
     </div>
   );
 };

@@ -61,6 +61,10 @@ const LakePage = () => {
           <button onClick={activities.sleep}>Tidur</button>
         </div>
       </div>
+
+      <div className="nav-buttons" id="back">
+        <button onClick={() => navigate("/LayoutGame")}>Keluar</button>
+      </div>
     </div>
   );
 };

@@ -158,16 +158,7 @@ body,
   cursor: pointer;
 }
 
-#nav-buttons {
-  position: absolute;
-  bottom: 24px;
-  left: 24px;
-  display: flex;
-  gap: 10px;
-  z-index: 10;
-}
-
-#nav-buttons button {
+.nav-buttons button {
   background-color: rgba(0, 123, 255, 0.9);
   color: white;
   border: none;
@@ -175,6 +166,42 @@ body,
   border-radius: 6px;
   font-size: 10px;
   cursor: pointer;
+}
+
+#btn-home {
+  position: absolute;
+  bottom: 48%;
+  left: 7%;
+}
+
+#btn-beach {
+  position: absolute;
+  top: 20%;
+  left: 30%;
+}
+
+#btn-mountain {
+  position: absolute;
+  top: 35%;
+  right: 28%;
+}
+
+#btn-lake {
+  position: absolute;
+  bottom: 36%;
+  left: 39%;
+}
+
+#btn-temple {
+  position: absolute;
+  bottom: 18%;
+  right: 28%;
+}
+
+.nav-buttons#back {
+  position: absolute;
+  bottom: 10%;
+  right: 50%;
 }
 
 #player-avatar {

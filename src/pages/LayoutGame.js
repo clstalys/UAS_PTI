@@ -65,12 +65,12 @@ const LayoutGame = () => {
         </div>
       </div>
 
-      <div id="nav-buttons">
-        <button onClick={() => navigate("/HomePage")}>Rumah</button>
-        <button onClick={() => navigate("/BeachPage")}>Pantai</button>
-        <button onClick={() => navigate("/MountainPage")}>Gunung</button>
-        <button onClick={() => navigate("/TemplePage")}>Kuil</button>
-        <button onClick={() => navigate("/LakePage")}>Danau</button>
+      <div className="nav-buttons">
+        <button id="btn-home" onClick={() => navigate("/HomePage")}>Rumah</button>
+        <button id="btn-beach" onClick={() => navigate("/BeachPage")}>Pantai</button>
+        <button id="btn-mountain" onClick={() => navigate("/MountainPage")}>Gunung</button>
+        <button id="btn-temple" onClick={() => navigate("/TemplePage")}>Kuil</button>
+        <button id="btn-lake" onClick={() => navigate("/LakePage")}>Danau</button>
       </div>
     </div>
   );
