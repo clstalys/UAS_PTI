@@ -2,6 +2,7 @@ import React from "react";
 import ReactDOM from "react-dom/client";
 import App from "./App";
 import { GameStatusProvider } from "./utils/GameStatusProvider";
+import { ActivityBackground } from "./utils/ActivityBackground";
 
 const rootElement = document.getElementById("root");
 if (rootElement) {
@@ -9,7 +10,8 @@ if (rootElement) {
   root.render(
     <React.StrictMode>
       <GameStatusProvider>
-        <App />
+        <ActivityBackground />
+          <App />
       </GameStatusProvider>
     </React.StrictMode>
   );

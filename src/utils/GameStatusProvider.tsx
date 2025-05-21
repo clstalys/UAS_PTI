@@ -14,11 +14,15 @@ type GameStatus = {
   money: number;
   time: string;
   day: string;
+  activity?: string;
+  avatar: string;
 };
 
 type GameStatusContextType = {
   status: GameStatus;
   changeStatus: (changes: Partial<GameStatus>) => void;
+  updateActivity: (activity: string) => void;
+  updateAvatar: (avatar: string) => void;
 };
 
 const GameStatusContext = createContext<GameStatusContextType | undefined>(
@@ -38,6 +42,8 @@ export const GameStatusProvider = ({ children }: Props) => {
     money: 150000,
     time: "06:00",
     day: "Senin",
+    activity: "idle",
+    avatar: "bubu", // Default avatar
   });
 
   const days = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
@@ -71,6 +77,15 @@ export const GameStatusProvider = ({ children }: Props) => {
     });
 
     setLastActivityTime(Date.now());
+  };
+
+  const updateActivity = (activity: string) => {
+    setStatus((prev) => ({ ...prev, activity }));
+    setLastActivityTime(Date.now());
+  };
+
+  const updateAvatar = (avatar: string) => {
+    setStatus((prev) => ({ ...prev, avatar }));
   };
 
   useEffect(() => {
@@ -156,7 +171,9 @@ export const GameStatusProvider = ({ children }: Props) => {
   }, [lastActivityTime]);
 
   return (
-    <GameStatusContext.Provider value={{ status, changeStatus }}>
+    <GameStatusContext.Provider
+      value={{ status, changeStatus, updateActivity, updateAvatar }}
+    >
       {children}
     </GameStatusContext.Provider>
   );
