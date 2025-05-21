@@ -1,5 +1,3 @@
-// GameStatusProvider.tsx
-
 import React, {
   createContext,
   useContext,
@@ -25,7 +23,7 @@ type GameStatusContextType = {
   changeStatus: (changes: Partial<GameStatus>) => void;
   updateActivity: (activity: string) => void;
   updateAvatar: (avatar: string) => void;
-  fastForwardActivity: () => void; // Tambahan
+  fastForwardActivity: () => void; 
 };
 
 const GameStatusContext = createContext<GameStatusContextType | undefined>(
@@ -93,7 +91,7 @@ export const GameStatusProvider = ({ children }: Props) => {
   const fastForwardActivity = () => {
     setStatus((prev) => ({
       ...prev,
-      activity: "idle", // langsung selesaiin aktivitas
+      activity: "idle", 
     }));
     setLastActivityTime(Date.now());
   };
