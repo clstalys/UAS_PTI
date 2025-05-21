@@ -7,8 +7,8 @@ import "../styles/styleLayout.css";
 import beach from "../components/background/beach.jpeg";
 
 const BeachPage = () => {
-  const { status, changeStatus } = useGameStatus();
-  const activities = getGameActivities((changes) => changeStatus(changes));
+  const { status, changeStatus, updateActivity } = useGameStatus();
+  const activities = getGameActivities(changeStatus, status, updateActivity);
 
   const getTimeClass = (timeStr) => {
     const [hours] = timeStr.split(":").map(Number);
@@ -17,7 +17,7 @@ const BeachPage = () => {
     if (hours >= 16 && hours < 18) return "evening";
     return "night";
   };
-  
+
   const navigate = useNavigate();
 
   useEffect(() => {

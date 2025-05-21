@@ -12,14 +12,14 @@ export function applyOverTime(
   changeStatus,
   totalChanges,
   durationInSeconds,
-  activityName
+  activityName,
+  updateActivity
 ) {
   const interval = 1000;
   const steps = durationInSeconds;
   let currentStep = 0;
 
   const perTickChanges = {};
-
   for (const key in totalChanges) {
     const total = totalChanges[key];
     if (typeof total === "number") {
@@ -27,20 +27,19 @@ export function applyOverTime(
     }
   }
 
-  changeStatus({ activity: activityName });
+  updateActivity(activityName);
 
   const intervalId = setInterval(() => {
     changeStatus(perTickChanges);
     currentStep++;
-
     if (currentStep >= steps) {
       clearInterval(intervalId);
-      changeStatus({ activity: "idle" });
+      updateActivity("idle");
     }
   }, interval);
 }
 
-export function getGameActivities(changeStatus, status) {
+export function getGameActivities(changeStatus, status, updateActivity) {
   return {
     // Aktivitas Pantai
     playSand: () => {
@@ -48,14 +47,27 @@ export function getGameActivities(changeStatus, status) {
         changeStatus,
         { happiness: 10, hygiene: -10 },
         5,
-        "playsand"
+        "playsand",
+        updateActivity
       );
     },
     sunbathe: () => {
-      applyOverTime(changeStatus, { energy: 10, hygiene: -5 }, 5, "sunbathe");
+      applyOverTime(
+        changeStatus,
+        { energy: 10, hygiene: -5 },
+        5,
+        "sunbathe",
+        updateActivity
+      );
     },
     sightseeing: () => {
-      applyOverTime(changeStatus, { happiness: 10 }, 5, "sightseeing");
+      applyOverTime(
+        changeStatus,
+        { happiness: 10 },
+        5,
+        "sightseeing",
+        updateActivity
+      );
     },
     buyDrink: () => {
       if (status.money < 3000) {
@@ -63,7 +75,7 @@ export function getGameActivities(changeStatus, status) {
         return;
       }
       changeStatus({ money: -3000 });
-      applyOverTime(changeStatus, { hunger: 3 }, 3, "drink");
+      applyOverTime(changeStatus, { hunger: 3 }, 3, "drink", updateActivity);
     },
     buyFood: () => {
       if (status.money < 5000) {
@@ -71,7 +83,7 @@ export function getGameActivities(changeStatus, status) {
         return;
       }
       changeStatus({ money: -5000 });
-      applyOverTime(changeStatus, { hunger: 5 }, 5, "eat");
+      applyOverTime(changeStatus, { hunger: 5 }, 5, "eat", updateActivity);
     },
     swim: () => {
       if (status.money < 25000) {
@@ -81,50 +93,76 @@ export function getGameActivities(changeStatus, status) {
       changeStatus({ money: -25000 });
       applyOverTime(
         changeStatus,
-        { hygiene: -5, energy: -20, happiness: 10 },
+        { hygiene: -10, energy: -20, happiness: 10 },
         10,
-        "swim"
+        "swim",
+        updateActivity
       );
     },
     sleep: () => {
-      applyOverTime(changeStatus, { energy: 20 }, 10, "sleep");
+      applyOverTime(changeStatus, { energy: 20 }, 10, "sleep", updateActivity);
     },
     bath: () => {
-      applyOverTime(changeStatus, { hygiene: 15 }, 5, "bath");
+      applyOverTime(changeStatus, { hygiene: 15 }, 5, "bath", updateActivity);
     },
 
     // aktivitas rumah
     meTime: () => {
-      applyOverTime(changeStatus, { hapiness: 5 }, 5, "metime");
+      applyOverTime(
+        changeStatus,
+        { happiness: 5 },
+        5,
+        "metime",
+        updateActivity
+      );
     },
     watch: () => {
-      applyOverTime(changeStatus, { hapiness: 5 }, 5, "watch");
+      applyOverTime(changeStatus, { happiness: 5 }, 5, "watch", updateActivity);
     },
     makeUp: () => {
-      applyOverTime(changeStatus, { hygiene: 5 }, 5, "makeup");
+      applyOverTime(changeStatus, { hygiene: 5 }, 5, "makeup", updateActivity);
     },
     playGames: () => {
-      applyOverTime(changeStatus, { hapiness: 10, energy: -5 }, 5, "playGame");
+      applyOverTime(
+        changeStatus,
+        { happiness: 10, energy: -5 },
+        5,
+        "playGame",
+        updateActivity
+      );
     },
     workOut: () => {
       applyOverTime(
         changeStatus,
         { energy: -10, hygiene: -5, hunger: -5 },
         5,
-        "workout"
+        "workout",
+        updateActivity
       );
     },
     brushTeeth: () => {
-      applyOverTime(changeStatus, { hygiene: 5 }, 5, "brushteeth");
+      applyOverTime(
+        changeStatus,
+        { hygiene: 5 },
+        5,
+        "brushteeth",
+        updateActivity
+      );
     },
     cook: () => {
-      applyOverTime(changeStatus, { energy: -5 }, 5, "cook");
+      applyOverTime(changeStatus, { energy: -5 }, 5, "cook", updateActivity);
     },
     eatBento: () => {
-      applyOverTime(changeStatus, { hunger: 15 }, 5, "bento");
+      applyOverTime(changeStatus, { hunger: 15 }, 5, "bento", updateActivity);
     },
     cleanKitchen: () => {
-      applyOverTime(changeStatus, { hygiene: 10, energy: -5 }, 5, "clean");
+      applyOverTime(
+        changeStatus,
+        { hygiene: 10, energy: -5 },
+        5,
+        "clean",
+        updateActivity
+      );
     },
 
     // Aktivitas Gunung
@@ -138,7 +176,8 @@ export function getGameActivities(changeStatus, status) {
         changeStatus,
         { happiness: 10, hygiene: -10 },
         10,
-        "camping"
+        "camping",
+        updateActivity
       );
     },
     climbMountain: () => {
@@ -149,14 +188,27 @@ export function getGameActivities(changeStatus, status) {
         changeStatus,
         { happiness: 5, hygiene: -10, energy: -5 },
         5,
-        "flora1"
+        "flora1",
+        updateActivity
       );
     },
     enjoyNature: () => {
-      applyOverTime(changeStatus, { happiness: 10 }, 5, "nature");
+      applyOverTime(
+        changeStatus,
+        { happiness: 10 },
+        5,
+        "nature",
+        updateActivity
+      );
     },
     meditate: () => {
-      applyOverTime(changeStatus, { happiness: 5, energy: 15 }, 5, "meditate");
+      applyOverTime(
+        changeStatus,
+        { happiness: 5, energy: 15 },
+        5,
+        "meditate",
+        updateActivity
+      );
     },
 
     //Aktivitas kuil
@@ -165,22 +217,29 @@ export function getGameActivities(changeStatus, status) {
         changeStatus,
         { hygiene: 10, money: 10000, energy: -10 },
         5,
-        "cleanTemple"
+        "cleanTemple",
+        updateActivity
       );
     },
     ringBell: () => {
-      applyOverTime(changeStatus, { energy: -2 }, 2, "bel");
+      applyOverTime(changeStatus, { energy: -2 }, 2, "bel", updateActivity);
     },
     pray: () => {
-      applyOverTime(changeStatus, { happiness: 10, energy: 5 }, 5, "pray");
+      applyOverTime(
+        changeStatus,
+        { happiness: 10, energy: 5 },
+        5,
+        "pray",
+        updateActivity
+      );
     },
     draw: () => {
-      applyOverTime(changeStatus, { happiness: 5 }, 5, "draw");
+      applyOverTime(changeStatus, { happiness: 5 }, 5, "draw", updateActivity);
     },
 
     // Aktivitas Danau
     takePhoto: () => {
-      applyOverTime(changeStatus, { happiness: 3 }, 3, "photo");
+      applyOverTime(changeStatus, { happiness: 3 }, 3, "photo", updateActivity);
     },
     picnic: () => {
       if (status.money < 25000) {
@@ -192,7 +251,8 @@ export function getGameActivities(changeStatus, status) {
         changeStatus,
         { happiness: 10, hunger: 10, hygiene: -10 },
         10,
-        "picnic"
+        "picnic",
+        updateActivity
       );
     },
     boatRide: () => {
@@ -201,7 +261,13 @@ export function getGameActivities(changeStatus, status) {
         return;
       }
       changeStatus({ money: -10000 });
-      applyOverTime(changeStatus, { happiness: 10, hygiene: -5 }, 5, "boat");
+      applyOverTime(
+        changeStatus,
+        { happiness: 10, hygiene: -5 },
+        5,
+        "boat",
+        updateActivity
+      );
     },
     duckRide: () => {
       if (status.money < 10000) {
@@ -209,10 +275,31 @@ export function getGameActivities(changeStatus, status) {
         return;
       }
       changeStatus({ money: -10000 });
-      applyOverTime(changeStatus, { happiness: 10, hygiene: -5 }, 5, "duck");
+      applyOverTime(
+        changeStatus,
+        { happiness: 10, hygiene: -5 },
+        5,
+        "duck",
+        updateActivity
+      );
     },
     readBook: () => {
-      applyOverTime(changeStatus, { energy: 10, hunger: -5 }, 5, "book");
+      applyOverTime(
+        changeStatus,
+        { energy: 10, hunger: -5 },
+        5,
+        "book",
+        updateActivity
+      );
+    },
+    collectFlora2: () => {
+      applyOverTime(
+        changeStatus,
+        { happiness: 5, hygiene: -10, energy: -5 },
+        5,
+        "flora2",
+        updateActivity
+      );
     },
   };
 }

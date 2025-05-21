@@ -7,10 +7,15 @@ const ActivityBackground: React.FC<{ children: React.ReactNode }> = ({
   const { status } = useGameStatus();
   const { activity = "idle", avatar } = status;
 
-  const backgroundImage =
-    activity !== "idle" && avatar
-      ? `/animation/${avatar}-${activity}.gif`
-      : "none";
+  if (activity === "idle" || !avatar) {
+    return <>{children}</>;
+  }
+
+  const backgroundImage = `/animation/${avatar}-${activity}.gif`;
+
+  console.log("Avatar:", avatar);
+  console.log("Activity:", activity);
+  console.log("Expected image path:", `/animation/${avatar}-${activity}.gif`);
 
   return (
     <div
