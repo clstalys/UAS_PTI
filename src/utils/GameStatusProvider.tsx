@@ -24,6 +24,9 @@ type GameStatusContextType = {
   updateActivity: (activity: string) => void;
   updateAvatar: (avatar: string) => void;
   fastForwardActivity: () => void; 
+  inventory: { [key: string]: number };
+  addItem: (itemName: string) => void;
+  useItem: (itemName: string) => boolean;
 };
 
 const GameStatusContext = createContext<GameStatusContextType | undefined>(
@@ -53,6 +56,8 @@ export const GameStatusProvider = ({ children }: Props) => {
   const [dayIndex, setDayIndex] = useState(1);
   const [lastActivityTime, setLastActivityTime] = useState(Date.now());
 
+  const [inventory, setInventory] = useState<{ [key: string]: number }>({});
+
   const changeStatus = (changes: Partial<GameStatus>) => {
     setStatus((prev) => {
       const updatedStatus: Partial<GameStatus> = {};
@@ -77,6 +82,26 @@ export const GameStatusProvider = ({ children }: Props) => {
     });
 
     setLastActivityTime(Date.now());
+  };
+
+  const addItem = (itemName: string) => {
+    setInventory((prev) => ({
+      ...prev,
+      [itemName]: (prev[itemName] || 0) + 1,
+    }));
+  };
+
+  const useItem = (itemName: string): boolean => {
+    if ((inventory[itemName] || 0) > 0) {
+      setInventory((prev) => ({
+        ...prev,
+        [itemName]: prev[itemName] - 1,
+      }));
+      return true;
+    } else {
+      alert(`Kamu tidak punya item "${itemName}"`);
+      return false;
+    }
   };
 
   const updateActivity = (activity: string) => {
@@ -186,6 +211,9 @@ export const GameStatusProvider = ({ children }: Props) => {
         updateActivity,
         updateAvatar,
         fastForwardActivity,
+        inventory,
+        addItem,
+        useItem,
       }}
     >
       {children}
@@ -200,3 +228,4 @@ export const useGameStatus = (): GameStatusContextType => {
   }
   return context;
 };
+
