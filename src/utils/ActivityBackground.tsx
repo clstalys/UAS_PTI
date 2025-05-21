@@ -19,7 +19,6 @@ const ActivityBackground: React.FC<{ children: React.ReactNode }> = ({
       );
     }
   }
-
   return (
     <div
       className="activity-background"
@@ -28,6 +27,13 @@ const ActivityBackground: React.FC<{ children: React.ReactNode }> = ({
         backgroundSize: "cover",
         backgroundRepeat: "no-repeat",
         backgroundPosition: "center",
+        position: "fixed",
+        top: 0,
+        left: 0,
+        width: "100vw",
+        height: "100vh",
+        zIndex: -1,
+        pointerEvents: "none",
       }}
     >
       {children}
