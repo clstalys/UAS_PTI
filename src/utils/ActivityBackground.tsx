@@ -7,22 +7,15 @@ const ActivityBackground: React.FC<{ children: React.ReactNode }> = ({
   const { status } = useGameStatus();
   const { activity = "idle", avatar } = status;
 
-  let backgroundImage: string | undefined = undefined;
+  const backgroundImage =
+    activity !== "idle" && avatar
+      ? `/animation/${avatar}-${activity}.gif`
+      : "none";
 
-  if (activity !== "idle" && avatar) {
-    try {
-      backgroundImage = require(`../components/animation/${avatar}-${activity}.gif`);
-    } catch (e) {
-      console.warn(
-        `GIF tidak ditemukan untuk kombinasi: ${avatar}-${activity}`
-      );
-    }
-  }
   return (
     <div
-      className="activity-background"
       style={{
-        backgroundImage: backgroundImage ? `url(${backgroundImage})` : "none",
+        backgroundImage: `url(${backgroundImage})`,
         backgroundSize: "cover",
         backgroundRepeat: "no-repeat",
         backgroundPosition: "center",
