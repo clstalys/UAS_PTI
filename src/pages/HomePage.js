@@ -7,8 +7,8 @@ import { useNavigate } from "react-router-dom";
 import home from "../components/background/home.jpeg";
 
 const HomePage = () => {
-  const { status, changeStatus } = useGameStatus();
-  const activities = getGameActivities((changes) => changeStatus(changes));
+  const { status, changeStatus, updateActivity } = useGameStatus();
+  const activities = getGameActivities(changeStatus, status, updateActivity);
 
   const getTimeClass = (timeStr) => {
     const [hours] = timeStr.split(":").map(Number);
@@ -31,16 +31,23 @@ const HomePage = () => {
   return (
     <div
       className={getTimeClass(status.time)}
-      style={{
-        backgroundImage: `url(${home})`,
-        backgroundSize: "cover",
-        backgroundPosition: "center",
-        backgroundAttachment: "fixed",
-        minHeight: "100vh",
-        padding: "20px",
-        position: "relative",
-      }}
+      style={{ position: "relative", minHeight: "100vh", padding: "20px" }}
     >
+      <div
+        style={{
+          backgroundImage: `url(${home})`,
+          backgroundSize: "cover",
+          backgroundPosition: "center",
+          backgroundAttachment: "fixed",
+          position: "absolute",
+          top: 0,
+          left: 0,
+          width: "100%",
+          height: "100%",
+          zIndex: -2,
+        }}
+      ></div>
+
       <StatusBar />
 
       <div className="container">

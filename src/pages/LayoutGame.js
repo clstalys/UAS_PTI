@@ -63,18 +63,24 @@ const LayoutGame = () => {
 
   return (
     <div
-      className={`layout-container ${getTimeClass(status.time)}`}
-      style={{
-        backgroundImage: `url(${gamelayout})`,
-        backgroundSize: "cover",
-        backgroundPosition: "center",
-        backgroundAttachment: "fixed",
-        minHeight: "100vh",
-        width: "100vw",
-        overflow: "hidden",
-        position: "relative",
-      }}
+      className={getTimeClass(status.time)}
+      style={{ position: "relative", minHeight: "100vh", padding: "20px" }}
     >
+      <div
+        style={{
+          backgroundImage: `url(${gamelayout})`,
+          backgroundSize: "cover",
+          backgroundPosition: "center",
+          backgroundAttachment: "fixed",
+          position: "absolute",
+          top: 0,
+          left: 0,
+          width: "100%",
+          height: "100%",
+          zIndex: -2,
+        }}
+      ></div>
+
       <StatusBar />
 
       {playerName && playerCharacter && (

@@ -18,21 +18,23 @@ const ActivityBackground: React.FC<{ children: React.ReactNode }> = ({
   console.log("Expected image path:", `/animation/${avatar}-${activity}.gif`);
 
   return (
-    <div
-      style={{
-        backgroundImage: `url(${backgroundImage})`,
-        backgroundSize: "cover",
-        backgroundRepeat: "no-repeat",
-        backgroundPosition: "center",
-        position: "fixed",
-        top: 0,
-        left: 0,
-        width: "100vw",
-        height: "100vh",
-        zIndex: -1,
-        pointerEvents: "none",
-      }}
-    >
+    <div style={{ position: "relative", zIndex: 0 }}>
+      {backgroundImage && (
+        <img
+          src={backgroundImage}
+          alt={`${avatar} ${activity}`}
+          style={{
+            position: "fixed",
+            top: 0,
+            left: 0,
+            width: "100vw",
+            height: "100vh",
+            objectFit: "cover",
+            zIndex: -1,
+            pointerEvents: "none",
+          }}
+        />
+      )}
       {children}
     </div>
   );
