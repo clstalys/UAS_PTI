@@ -1,21 +1,30 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { useGameStatus } from "./GameStatusProvider";
 
 const ActivityBackground: React.FC<{ children: React.ReactNode }> = ({
   children,
 }) => {
-  const { status } = useGameStatus();
+  const { status, fastForwardActivity } = useGameStatus();
   const { activity = "idle", avatar } = status;
+
+  const [showFastForward, setShowFastForward] = useState(false);
+
+  useEffect(() => {
+    if (activity !== "idle" && avatar) {
+      const timeout = setTimeout(() => {
+        setShowFastForward(true);
+      }, 500);
+      return () => clearTimeout(timeout);
+    } else {
+      setShowFastForward(false);
+    }
+  }, [activity, avatar]);
 
   if (activity === "idle" || !avatar) {
     return <>{children}</>;
   }
 
   const backgroundImage = `/animation/${avatar}-${activity}.gif`;
-
-  console.log("Avatar:", avatar);
-  console.log("Activity:", activity);
-  console.log("Expected image path:", `/animation/${avatar}-${activity}.gif`);
 
   return (
     <div style={{ position: "relative", zIndex: 0 }}>
@@ -34,6 +43,27 @@ const ActivityBackground: React.FC<{ children: React.ReactNode }> = ({
             pointerEvents: "none",
           }}
         />
+      )}
+      {showFastForward && (
+        <button
+          onClick={fastForwardActivity}
+          style={{
+            position: "fixed",
+            bottom: "60px",
+            left: "50%",
+            transform: "translateX(-50%)",
+            zIndex: 10,
+            padding: "8px 16px",
+            backgroundColor: "#FFD700",
+            border: "none",
+            borderRadius: "8px",
+            fontWeight: "bold",
+            cursor: "pointer",
+            boxShadow: "0 2px 4px rgba(0,0,0,0.3)",
+          }}
+        >
+          Fast Forward
+        </button>
       )}
       {children}
     </div>

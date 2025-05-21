@@ -1,3 +1,5 @@
+// GameStatusProvider.tsx
+
 import React, {
   createContext,
   useContext,
@@ -23,6 +25,7 @@ type GameStatusContextType = {
   changeStatus: (changes: Partial<GameStatus>) => void;
   updateActivity: (activity: string) => void;
   updateAvatar: (avatar: string) => void;
+  fastForwardActivity: () => void; // Tambahan
 };
 
 const GameStatusContext = createContext<GameStatusContextType | undefined>(
@@ -43,7 +46,7 @@ export const GameStatusProvider = ({ children }: Props) => {
     time: "06:00",
     day: "Senin",
     activity: "idle",
-    avatar: "bubu", // Default avatar
+    avatar: "bubu",
   });
 
   const days = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
@@ -62,7 +65,6 @@ export const GameStatusProvider = ({ children }: Props) => {
 
         if (typeof current === "number" && typeof delta === "number") {
           const result = current + delta;
-
           (updatedStatus as any)[key] =
             key === "money"
               ? Math.max(0, result)
@@ -86,6 +88,14 @@ export const GameStatusProvider = ({ children }: Props) => {
 
   const updateAvatar = (avatar: string) => {
     setStatus((prev) => ({ ...prev, avatar }));
+  };
+
+  const fastForwardActivity = () => {
+    setStatus((prev) => ({
+      ...prev,
+      activity: "idle", // langsung selesaiin aktivitas
+    }));
+    setLastActivityTime(Date.now());
   };
 
   useEffect(() => {
@@ -172,7 +182,13 @@ export const GameStatusProvider = ({ children }: Props) => {
 
   return (
     <GameStatusContext.Provider
-      value={{ status, changeStatus, updateActivity, updateAvatar }}
+      value={{
+        status,
+        changeStatus,
+        updateActivity,
+        updateAvatar,
+        fastForwardActivity,
+      }}
     >
       {children}
     </GameStatusContext.Provider>
