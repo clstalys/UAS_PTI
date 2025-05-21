@@ -1,5 +1,4 @@
 import React from "react";
-import "../styles/ActivityBackground.css";
 import { useGameStatus } from "./GameStatusProvider";
 
 const ActivityBackground: React.FC<{ children: React.ReactNode }> = ({
