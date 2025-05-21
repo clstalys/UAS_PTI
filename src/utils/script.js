@@ -39,7 +39,7 @@ export function applyOverTime(
   }, interval);
 }
 
-export function getGameActivities(changeStatus, status, updateActivity) {
+export function getGameActivities(changeStatus, status, updateActivity, addItem, useItem) {
   return {
     // Aktivitas Pantai
     playSand: () => {

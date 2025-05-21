@@ -7,7 +7,7 @@ import { useNavigate } from "react-router-dom";
 import home from "../components/background/home.jpeg";
 
 const HomePage = () => {
-  const { status, changeStatus, updateActivity } = useGameStatus();
+const { status, changeStatus, updateActivity, inventory, addItem, useItem } = useGameStatus();
   const activities = getGameActivities(changeStatus, status, updateActivity);
 
   const getTimeClass = (timeStr) => {
@@ -49,6 +49,21 @@ const HomePage = () => {
       ></div>
 
       <StatusBar />
+      
+      <div className="inventory-bar" style={{ marginBottom: "20px", background: "#fff", padding: "10px", borderRadius: "10px" }}>
+        <h3>Inventory</h3>
+        {Object.keys(inventory).length === 0 ? (
+          <p>Kamu belum punya item</p>
+        ) : (
+          <ul>
+            {Object.entries(inventory).map(([item, count]) => (
+              <li key={item}>
+                {item}: {count}
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
 
       <div className="container">
         <div className="area" id="kamar">
