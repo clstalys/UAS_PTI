@@ -60,7 +60,7 @@ const LakePage = () => {
         <div className="area" id="kabin">
           <h3>Kabin</h3>
           <button onClick={activities.readBook}>Baca Buku</button>
-          <button onClick={activities.sleepCabin}>Tidur</button>
+          <button onClick={activities.sleep}>Tidur</button>
         </div>
       </div>
 

@@ -10,8 +10,9 @@ if (rootElement) {
   root.render(
     <React.StrictMode>
       <GameStatusProvider>
-        <ActivityBackground />
+        <ActivityBackground>
           <App />
+        </ActivityBackground>
       </GameStatusProvider>
     </React.StrictMode>
   );

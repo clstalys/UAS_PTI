@@ -1,17 +1,36 @@
-import React from 'react';
-import '../styles/ActivityBackground.css';
-import { useGameStatus } from './GameStatusProvider';
+import React from "react";
+import "../styles/ActivityBackground.css";
+import { useGameStatus } from "./GameStatusProvider";
 
-const ActivityBackground: React.FC = () => {
+const ActivityBackground: React.FC<{ children: React.ReactNode }> = ({
+  children,
+}) => {
   const { status } = useGameStatus();
-  const { activity = 'idle', avatar } = status;
+  const { activity = "idle", avatar } = status;
 
-  const fileName = `${avatar}-${activity}.gif`;
-  const backgroundPath = require(`../components/animation/${fileName}`);
+  let backgroundImage: string | undefined = undefined;
+
+  if (activity !== "idle" && avatar) {
+    try {
+      backgroundImage = require(`../components/animation/${avatar}-${activity}.gif`);
+    } catch (e) {
+      console.warn(
+        `GIF tidak ditemukan untuk kombinasi: ${avatar}-${activity}`
+      );
+    }
+  }
 
   return (
-    <div className="activity-background" style={{ backgroundImage: `url(${backgroundPath})` }}>
-      {/* Children di-render di luar komponen ini */}
+    <div
+      className="activity-background"
+      style={{
+        backgroundImage: backgroundImage ? `url(${backgroundImage})` : "none",
+        backgroundSize: "cover",
+        backgroundRepeat: "no-repeat",
+        backgroundPosition: "center",
+      }}
+    >
+      {children}
     </div>
   );
 };
