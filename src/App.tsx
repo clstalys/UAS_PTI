@@ -1,6 +1,5 @@
 import React from "react";
-import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
-import { GameStatusProvider, useGameStatus } from "./utils/GameStatusProvider";
+import { Routes, Route } from "react-router-dom";
 
 import UcupMenjelajahNusantara from "./pages/UcupMenjelajahNusantara";
 import AvatarSelection from "./pages/AvatarSelection";
@@ -14,21 +13,17 @@ import GameoverPage from "./pages/GameoverPage";
 
 function App() {
   return (
-    <GameStatusProvider>
-      <Router>
-        <Routes>
-          <Route path="/" element={<UcupMenjelajahNusantara />} />
-          <Route path="/AvatarSelection" element={<AvatarSelection />} />
-          <Route path="/LayoutGame" element={<LayoutGame />} />
-          <Route path="/HomePage" element={<HomePage />} />
-          <Route path="/BeachPage" element={<BeachPage />} />
-          <Route path="/LakePage" element={<LakePage />} />
-          <Route path="/MountainPage" element={<MountainPage />} />
-          <Route path="/TemplePage" element={<TemplePage />} />
-          <Route path="/gameover" element={<GameoverPage />} />
-        </Routes>
-      </Router>
-    </GameStatusProvider>
+    <Routes>
+      <Route path="/" element={<UcupMenjelajahNusantara />} />
+      <Route path="/AvatarSelection" element={<AvatarSelection />} />
+      <Route path="/LayoutGame" element={<LayoutGame />} />
+      <Route path="/HomePage" element={<HomePage />} />
+      <Route path="/BeachPage" element={<BeachPage />} />
+      <Route path="/LakePage" element={<LakePage />} />
+      <Route path="/MountainPage" element={<MountainPage />} />
+      <Route path="/TemplePage" element={<TemplePage />} />
+      <Route path="/gameover" element={<GameoverPage />} />
+    </Routes>
   );
 }
 
