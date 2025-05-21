@@ -106,7 +106,7 @@ export function getGameActivities(changeStatus, status, updateActivity) {
       applyOverTime(changeStatus, { hygiene: 15 }, 5, "bath", updateActivity);
     },
 
-    // aktivitas rumah
+    // Aktivitas Rumah
     meTime: () => {
       applyOverTime(
         changeStatus,
@@ -211,7 +211,7 @@ export function getGameActivities(changeStatus, status, updateActivity) {
       );
     },
 
-    //Aktivitas kuil
+    //Aktivitas Kuil
     cleanTemple: () => {
       applyOverTime(
         changeStatus,
