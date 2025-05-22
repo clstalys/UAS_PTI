@@ -16,6 +16,7 @@ type GameStatus = {
   day: string;
   activity?: string;
   avatar: string;
+  weather?: string;
 };
 
 type GameStatusContextType = {
@@ -48,6 +49,7 @@ export const GameStatusProvider = ({ children }: Props) => {
     day: "Senin",
     activity: "idle",
     avatar: localStorage.getItem("playerCharacter") || "bubu",
+    weather: "clear",
   });
 
   const days = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
@@ -202,6 +204,22 @@ export const GameStatusProvider = ({ children }: Props) => {
     }, 180000);
     return () => clearInterval(idleInterval);
   }, [lastActivityTime]);
+
+  useEffect(() => {
+    const weatherInterval = setInterval(() => {
+      const shouldTrigger = Math.random() < 0.1;
+      if (shouldTrigger) {
+        alert("Cuaca buruk melanda! Energi berkurang 10 poin.");
+        changeStatus({ energy: -10, weather: "bad" });
+
+        setTimeout(() => {
+          changeStatus({ weather: "clear" });
+        }, 5000);
+      }
+    }, 20000);
+
+    return () => clearInterval(weatherInterval);
+  }, []);
 
   return (
     <GameStatusContext.Provider

@@ -46,6 +46,23 @@ const ActivityBackground: React.FC<{ children: React.ReactNode }> = ({
 
       <div style={{ position: "relative", zIndex: 1 }}>{children}</div>
 
+      {status.weather === "bad" && status.avatar && (
+        <img
+          src={`/animation/${status.avatar}-rain.gif`}
+          alt="Rain"
+          style={{
+            position: "fixed",
+            top: 0,
+            left: 0,
+            width: "100vw",
+            height: "100vh",
+            objectFit: "cover",
+            zIndex: 6,
+            pointerEvents: "none",
+          }}
+        />
+      )}
+
       {showFastForward && (
         <button
           onClick={fastForwardActivity}
