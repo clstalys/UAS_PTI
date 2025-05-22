@@ -16,7 +16,7 @@ const avatarImages = {
 };
 
 const LayoutGame = () => {
-  const { status } = useGameStatus();
+  const { status, inventory } = useGameStatus();
   const playerName = localStorage.getItem("playerName");
   const playerCharacter = localStorage.getItem("playerCharacter");
   const navigate = useNavigate();
@@ -91,6 +91,22 @@ const LayoutGame = () => {
       ></div>
 
       <StatusBar />
+
+      <div className="inventory-bar">
+        <h3>Inventory</h3>
+        {Object.keys(inventory).length === 0 ? (
+          <p>Kamu belum punya item</p>
+        ) : (
+          <ul>
+            {Object.entries(inventory)
+              .filter(([_, count]) => count > 0)
+              .map(([item]) => (
+                <li key={item}>{item}</li>
+              ))}
+          </ul>
+
+        )}
+      </div>
 
       {playerName && playerCharacter && (
         <div

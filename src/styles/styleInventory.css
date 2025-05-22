@@ -1,0 +1,30 @@
+.inventory-bar {
+  position: absolute;
+  top: 80px; /* posisinya di bawah status bar */
+  right: 20px;
+  width: 150px;
+  background-color: rgba(255, 255, 255, 0.85);
+  border: 2px solid #ccc;
+  border-radius: 10px;
+  padding: 10px;
+  font-family: sans-serif;
+}
+
+.inventory-bar h3 {
+  font-size: 14px;
+  margin-bottom: 10px;
+  text-align: center;
+  font-weight: bold;
+}
+
+.inventory-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.inventory-item img {
+  width: 24px;
+  height: 24px;
+}

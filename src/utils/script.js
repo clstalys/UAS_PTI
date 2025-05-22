@@ -13,7 +13,8 @@ export function applyOverTime(
   totalChanges,
   durationInSeconds,
   activityName,
-  updateActivity
+  updateActivity,
+  onFinish 
 ) {
   const interval = 1000;
   const steps = durationInSeconds;
@@ -35,6 +36,7 @@ export function applyOverTime(
     if (currentStep >= steps) {
       clearInterval(intervalId);
       updateActivity("idle");
+      if (onFinish) onFinish();
     }
   }, interval);
 }
@@ -292,15 +294,25 @@ export function getGameActivities(
       addItem("bracelet");
     },
     draw: () => {
+      if (status?.hasDrawn) {
+          alert("Kamu sudah pernah menggambar di kuil. Tidak bisa lagi.");
+          return;
+        }
       if (!useItem("pencil")) return;
-      if (inventory && inventory["picture"] >= 1) {
-        alert("Kamu sudah punya gambar dari kuil.");
-        return;
-      }
-      applyOverTime(changeStatus, { happiness: 5 }, 5, "draw", updateActivity);
-      addItem("picture");
-      alert("Kamu menggambar sesuatu dengan pensil dan mendapatkan picture!");
-    },
+        applyOverTime(
+          changeStatus,
+          { happiness: 5 },
+          5,
+          "draw",
+          updateActivity,
+          () => {
+            changeStatus({ hasDrawn: true });
+            addItem("picture");
+            alert("Kamu menggambar sesuatu dengan pensil dan mendapatkan picture!");
+          }
+        );
+      },
+
 
     // Aktivitas Danau
     takePhoto: () => {

@@ -49,6 +49,22 @@ const BeachPage = () => {
 
       <StatusBar />
 
+      <div className="inventory-bar">
+        <h3>Inventory</h3>
+        {Object.entries(inventory).filter(([item, count]) => count > 0 && item !== "already_drawn").length === 0 ? (
+          <p>Kamu belum punya item</p>
+        ) : (
+          <ul>
+            {Object.entries(inventory)
+              .filter(([item, count]) => count > 0 && item !== "already_drawn")
+              .map(([item]) => (
+                <li key={item}>{item}</li>
+              ))}
+          </ul>
+        )}
+      </div>
+
+
       <div className="container">
         <div className="area" id="pasir">
           <h3>Area Pasir</h3>

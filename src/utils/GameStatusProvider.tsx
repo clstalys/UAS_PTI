@@ -18,6 +18,7 @@ type GameStatus = {
   activity?: string;
   avatar: string;
   weather?: string;
+  hasDrawn?: boolean;
 };
 
 type GameStatusContextType = {
@@ -49,6 +50,7 @@ export const GameStatusProvider = ({ children }: Props) => {
     activity: "idle",
     avatar: localStorage.getItem("playerCharacter") || "bubu",
     weather: "clear",
+    hasDrawn: false,
   });
 
   const days = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];

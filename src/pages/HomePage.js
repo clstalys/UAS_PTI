@@ -5,6 +5,7 @@ import { getGameActivities } from "../utils/script";
 import "../styles/styleLayout.css";
 import { useNavigate } from "react-router-dom";
 import home from "../components/background/home.jpeg";
+import "../styles/styleInventory.css";
 
 const HomePage = () => {
 const { status, changeStatus, updateActivity, inventory, addItem, useItem } = useGameStatus();
@@ -50,17 +51,17 @@ const activities = getGameActivities(changeStatus, status, updateActivity, addIt
 
       <StatusBar />
       
-      <div className="inventory-bar" style={{ marginBottom: "20px", background: "#fff", padding: "10px", borderRadius: "10px" }}>
+      <div className="inventory-bar">
         <h3>Inventory</h3>
-        {Object.keys(inventory).length === 0 ? (
+        {Object.entries(inventory).filter(([item, count]) => count > 0 && item !== "already_drawn").length === 0 ? (
           <p>Kamu belum punya item</p>
         ) : (
           <ul>
-            {Object.entries(inventory).map(([item, count]) => (
-              <li key={item}>
-                {item}: {count}
-              </li>
-            ))}
+            {Object.entries(inventory)
+              .filter(([item, count]) => count > 0 && item !== "already_drawn")
+              .map(([item]) => (
+                <li key={item}>{item}</li>
+              ))}
           </ul>
         )}
       </div>
