@@ -8,8 +8,16 @@ import home from "../components/background/home.jpeg";
 import "../styles/styleInventory.css";
 
 const HomePage = () => {
-const { status, changeStatus, updateActivity, inventory, addItem, useItem } = useGameStatus();
-const activities = getGameActivities(changeStatus, status, updateActivity, addItem, useItem, inventory);
+  const { status, changeStatus, updateActivity, inventory, addItem, useItem } =
+    useGameStatus();
+  const activities = getGameActivities(
+    changeStatus,
+    status,
+    updateActivity,
+    addItem,
+    useItem,
+    inventory
+  );
 
   const getTimeClass = (timeStr) => {
     const [hours] = timeStr.split(":").map(Number);
@@ -18,7 +26,7 @@ const activities = getGameActivities(changeStatus, status, updateActivity, addIt
     if (hours >= 16 && hours < 18) return "evening";
     return "night";
   };
-
+  const navigate = useNavigate();
   useEffect(() => {
     changeStatus((prev) => {
       if ((prev.placesVisited || []).includes("home")) return prev;
@@ -58,10 +66,12 @@ const activities = getGameActivities(changeStatus, status, updateActivity, addIt
       ></div>
 
       <StatusBar />
-      
+
       <div className="inventory-bar">
         <h3>Inventory</h3>
-        {Object.entries(inventory).filter(([item, count]) => count > 0 && item !== "already_drawn").length === 0 ? (
+        {Object.entries(inventory).filter(
+          ([item, count]) => count > 0 && item !== "already_drawn"
+        ).length === 0 ? (
           <p>Kamu belum punya item</p>
         ) : (
           <ul>

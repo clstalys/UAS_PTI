@@ -14,7 +14,7 @@ export function applyOverTime(
   durationInSeconds,
   activityName,
   updateActivity,
-  onFinish 
+  onFinish
 ) {
   const interval = 1000;
   const steps = durationInSeconds;
@@ -61,11 +61,13 @@ export function getGameActivities(
         }
         changeStatus({ money: -100000 });
         addItem("hotel_ticket");
-        alert("Tiket hotel dibeli seharga Rp100.000 dan ditambahkan ke item bar.");
+        alert(
+          "Tiket hotel dibeli seharga Rp100.000 dan ditambahkan ke item bar."
+        );
         return;
       }
       navigate("/beach");
-      changeStatus(prev => {
+      changeStatus((prev) => {
         if ((prev.activitiesDone || []).includes("visitHotel")) return prev;
         return {
           ...prev,
@@ -82,7 +84,7 @@ export function getGameActivities(
         updateActivity
       );
       addItem("sandcastle");
-      changeStatus(prev => {
+      changeStatus((prev) => {
         if ((prev.activitiesDone || []).includes("playSand")) return prev;
         return {
           ...prev,
@@ -98,13 +100,13 @@ export function getGameActivities(
         "sunbathe",
         updateActivity
       );
-      changeStatus(prev => {
+      changeStatus((prev) => {
         if ((prev.activitiesDone || []).includes("sunbathe")) return prev;
         return {
           ...prev,
           activitiesDone: [...(prev.activitiesDone || []), "sunbathe"],
         };
-      });      
+      });
     },
     sightseeing: () => {
       applyOverTime(
@@ -114,7 +116,7 @@ export function getGameActivities(
         "sightseeing",
         updateActivity
       );
-      changeStatus(prev => {
+      changeStatus((prev) => {
         if ((prev.activitiesDone || []).includes("sightseeing")) return prev;
         return {
           ...prev,
@@ -129,7 +131,7 @@ export function getGameActivities(
       }
       changeStatus({ money: -3000 });
       applyOverTime(changeStatus, { hunger: 3 }, 3, "drink", updateActivity);
-      changeStatus(prev => {
+      changeStatus((prev) => {
         if ((prev.activitiesDone || []).includes("buyDrink")) return prev;
         return {
           ...prev,
@@ -144,7 +146,7 @@ export function getGameActivities(
       }
       changeStatus({ money: -5000 });
       applyOverTime(changeStatus, { hunger: 5 }, 5, "eat", updateActivity);
-      changeStatus(prev => {
+      changeStatus((prev) => {
         if ((prev.activitiesDone || []).includes("buyFood")) return prev;
         return {
           ...prev,
@@ -179,20 +181,20 @@ export function getGameActivities(
         10,
         "swim",
         updateActivity
-      );
-      changeStatus(prev => {
+      );
+      changeStatus((prev) => {
         if ((prev.activitiesDone || []).includes("swim")) return prev;
         return {
           ...prev,
           activitiesDone: [...(prev.activitiesDone || []), "swim"],
         };
       });
-    },
+    },
 
     sleepHotel: () => {
       if (!useItem("hotel_ticket")) return;
       applyOverTime(changeStatus, { energy: 20 }, 10, "sleep", updateActivity);
-      changeStatus(prev => {
+      changeStatus((prev) => {
         if ((prev.activitiesDone || []).includes("sleepHotel")) return prev;
         return {
           ...prev,
@@ -203,7 +205,7 @@ export function getGameActivities(
     bathHotel: () => {
       if (!useItem("hotel_ticket")) return;
       applyOverTime(changeStatus, { hygiene: 15 }, 5, "bath", updateActivity);
-      changeStatus(prev => {
+      changeStatus((prev) => {
         if ((prev.activitiesDone || []).includes("bathHotel")) return prev;
         return {
           ...prev,
@@ -231,7 +233,7 @@ export function getGameActivities(
         "metime",
         updateActivity
       );
-      changeStatus(prev => {
+      changeStatus((prev) => {
         if ((prev.activitiesDone || []).includes("meTime")) return prev;
         return {
           ...prev,
@@ -241,7 +243,7 @@ export function getGameActivities(
     },
     watch: () => {
       applyOverTime(changeStatus, { happiness: 5 }, 5, "watch", updateActivity);
-      changeStatus(prev => {
+      changeStatus((prev) => {
         if ((prev.activitiesDone || []).includes("watch")) return prev;
         return {
           ...prev,
@@ -252,7 +254,7 @@ export function getGameActivities(
     makeUp: () => {
       if (!useItem("cosmetics")) return;
       applyOverTime(changeStatus, { hygiene: 5 }, 5, "makeup", updateActivity);
-      changeStatus(prev => {
+      changeStatus((prev) => {
         if ((prev.activitiesDone || []).includes("makeUp")) return prev;
         return {
           ...prev,
@@ -268,7 +270,7 @@ export function getGameActivities(
         "playGame",
         updateActivity
       );
-      changeStatus(prev => {
+      changeStatus((prev) => {
         if ((prev.activitiesDone || []).includes("playGames")) return prev;
         return {
           ...prev,
@@ -284,7 +286,7 @@ export function getGameActivities(
         "workout",
         updateActivity
       );
-      changeStatus(prev => {
+      changeStatus((prev) => {
         if ((prev.activitiesDone || []).includes("workOut")) return prev;
         return {
           ...prev,
@@ -301,7 +303,7 @@ export function getGameActivities(
         "brushteeth",
         updateActivity
       );
-      changeStatus(prev => {
+      changeStatus((prev) => {
         if ((prev.activitiesDone || []).includes("brushTeeth")) return prev;
         return {
           ...prev,
@@ -312,7 +314,7 @@ export function getGameActivities(
     cook: () => {
       applyOverTime(changeStatus, { energy: -5 }, 5, "cook", updateActivity);
       addItem("bento");
-      changeStatus(prev => {
+      changeStatus((prev) => {
         if ((prev.activitiesDone || []).includes("cook")) return prev;
         return {
           ...prev,
@@ -323,7 +325,7 @@ export function getGameActivities(
     eatBento: () => {
       if (!useItem("bento")) return;
       applyOverTime(changeStatus, { hunger: 15 }, 5, "bento", updateActivity);
-      changeStatus(prev => {
+      changeStatus((prev) => {
         if ((prev.activitiesDone || []).includes("eatBento")) return prev;
         return {
           ...prev,
@@ -339,7 +341,7 @@ export function getGameActivities(
         "clean",
         updateActivity
       );
-      changeStatus(prev => {
+      changeStatus((prev) => {
         if ((prev.activitiesDone || []).includes("cleanKitchen")) return prev;
         return {
           ...prev,
@@ -349,7 +351,7 @@ export function getGameActivities(
     },
     sleep: () => {
       applyOverTime(changeStatus, { energy: 20 }, 10, "sleep", updateActivity);
-      changeStatus(prev => {
+      changeStatus((prev) => {
         if ((prev.activitiesDone || []).includes("sleep")) return prev;
         return {
           ...prev,
@@ -359,7 +361,7 @@ export function getGameActivities(
     },
     bath: () => {
       applyOverTime(changeStatus, { hygiene: 15 }, 5, "bath", updateActivity);
-      changeStatus(prev => {
+      changeStatus((prev) => {
         if ((prev.activitiesDone || []).includes("bath")) return prev;
         return {
           ...prev,
@@ -382,7 +384,7 @@ export function getGameActivities(
         "camping",
         updateActivity
       );
-      changeStatus(prev => {
+      changeStatus((prev) => {
         if ((prev.activitiesDone || []).includes("camping")) return prev;
         return {
           ...prev,
@@ -392,7 +394,7 @@ export function getGameActivities(
     },
     climbMountain: () => {
       applyOverTime(changeStatus, { energy: -20, hygiene: -10 }, 10, "climb");
-      changeStatus(prev => {
+      changeStatus((prev) => {
         if ((prev.activitiesDone || []).includes("climbMountain")) return prev;
         return {
           ...prev,
@@ -409,7 +411,7 @@ export function getGameActivities(
         "flora1",
         updateActivity
       );
-      changeStatus(prev => {
+      changeStatus((prev) => {
         if ((prev.activitiesDone || []).includes("collectFlora")) return prev;
         return {
           ...prev,
@@ -425,7 +427,7 @@ export function getGameActivities(
         "nature",
         updateActivity
       );
-      changeStatus(prev => {
+      changeStatus((prev) => {
         if ((prev.activitiesDone || []).includes("enjoyNature")) return prev;
         return {
           ...prev,
@@ -441,7 +443,7 @@ export function getGameActivities(
         "meditate",
         updateActivity
       );
-      changeStatus(prev => {
+      changeStatus((prev) => {
         if ((prev.activitiesDone || []).includes("meditate")) return prev;
         return {
           ...prev,
@@ -459,7 +461,7 @@ export function getGameActivities(
         "cleanTemple",
         updateActivity
       );
-      changeStatus(prev => {
+      changeStatus((prev) => {
         if ((prev.activitiesDone || []).includes("cleanTemple")) return prev;
         return {
           ...prev,
@@ -469,7 +471,7 @@ export function getGameActivities(
     },
     ringBell: () => {
       applyOverTime(changeStatus, { energy: -2 }, 2, "bel", updateActivity);
-      changeStatus(prev => {
+      changeStatus((prev) => {
         if ((prev.activitiesDone || []).includes("ringBell")) return prev;
         return {
           ...prev,
@@ -485,7 +487,7 @@ export function getGameActivities(
         "pray",
         updateActivity
       );
-      changeStatus(prev => {
+      changeStatus((prev) => {
         if ((prev.activitiesDone || []).includes("pray")) return prev;
         return {
           ...prev,
@@ -495,37 +497,38 @@ export function getGameActivities(
     },
     draw: () => {
       if (status?.hasDrawn) {
-          alert("Kamu sudah pernah menggambar di kuil. Tidak bisa lagi.");
-          return;
-        }
+        alert("Kamu sudah pernah menggambar di kuil. Tidak bisa lagi.");
+        return;
+      }
       if (!useItem("pencil")) return;
-        applyOverTime(
-          changeStatus,
-          { happiness: 5 },
-          5,
-          "draw",
-          updateActivity,
-          () => {
-            changeStatus({ hasDrawn: true });
-            addItem("picture");
-            alert("Kamu menggambar sesuatu dengan pensil dan mendapatkan picture!");
-          }
-        );
-      changeStatus(prev => {
+      applyOverTime(
+        changeStatus,
+        { happiness: 5 },
+        5,
+        "draw",
+        updateActivity,
+        () => {
+          changeStatus({ hasDrawn: true });
+          addItem("picture");
+          alert(
+            "Kamu menggambar sesuatu dengan pensil dan mendapatkan picture!"
+          );
+        }
+      );
+      changeStatus((prev) => {
         if ((prev.activitiesDone || []).includes("draw")) return prev;
         return {
           ...prev,
           activitiesDone: [...(prev.activitiesDone || []), "draw"],
         };
       });
-      },
-
+    },
 
     // Aktivitas Danau
     takePhoto: () => {
       if (!useItem("camera")) return;
       applyOverTime(changeStatus, { happiness: 3 }, 3, "photo", updateActivity);
-      changeStatus(prev => {
+      changeStatus((prev) => {
         if ((prev.activitiesDone || []).includes("takePhoto")) return prev;
         return {
           ...prev,
@@ -546,7 +549,7 @@ export function getGameActivities(
         "picnic",
         updateActivity
       );
-      changeStatus(prev => {
+      changeStatus((prev) => {
         if ((prev.activitiesDone || []).includes("picnic")) return prev;
         return {
           ...prev,
@@ -567,7 +570,7 @@ export function getGameActivities(
         "boat",
         updateActivity
       );
-      changeStatus(prev => {
+      changeStatus((prev) => {
         if ((prev.activitiesDone || []).includes("boatRide")) return prev;
         return {
           ...prev,
@@ -588,7 +591,7 @@ export function getGameActivities(
         "duck",
         updateActivity
       );
-      changeStatus(prev => {
+      changeStatus((prev) => {
         if ((prev.activitiesDone || []).includes("duckRide")) return prev;
         return {
           ...prev,
@@ -605,7 +608,7 @@ export function getGameActivities(
         "book",
         updateActivity
       );
-      changeStatus(prev => {
+      changeStatus((prev) => {
         if ((prev.activitiesDone || []).includes("readBook")) return prev;
         return {
           ...prev,
@@ -623,7 +626,7 @@ export function getGameActivities(
         updateActivity
       );
       addItem("rose");
-      changeStatus(prev => {
+      changeStatus((prev) => {
         if ((prev.activitiesDone || []).includes("collectFlora2")) return prev;
         return {
           ...prev,
@@ -635,7 +638,8 @@ export function getGameActivities(
 }
 
 export function calculateDailyScore({ status, inventory, places, activities }) {
-  const avgStatus = (status.hunger + status.energy + status.hygiene + status.happiness) / 4;
+  const avgStatus =
+    (status.hunger + status.energy + status.hygiene + status.happiness) / 4;
   const statusScore = avgStatus >= 20 ? 30 * (avgStatus / 100) : 0;
 
   const itemCount = Object.keys(inventory).length;
@@ -648,6 +652,6 @@ export function calculateDailyScore({ status, inventory, places, activities }) {
 
   return {
     score: totalScore,
-    details: { statusScore, itemScore, placeScore, activityScore }
+    details: { statusScore, itemScore, placeScore, activityScore },
   };
 }

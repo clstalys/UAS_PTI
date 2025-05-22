@@ -5,8 +5,10 @@ import React, {
   useEffect,
   ReactNode,
 } from "react";
-import { applyOverTime } from "./script";
 import { useNavigate } from "react-router-dom";
+import { applyOverTime } from "./script";
+
+// Types
 
 type GameStatus = {
   hunger: number;
@@ -20,9 +22,6 @@ type GameStatus = {
   avatar: string;
   weather?: string;
   hasDrawn?: boolean;
-  placesVisited?: string[];
-  activitiesDone?: string[];
-  itemsCollected?: string[];
 };
 
 type GameStatusContextType = {
@@ -39,10 +38,10 @@ type GameStatusContextType = {
 const GameStatusContext = createContext<GameStatusContextType | undefined>(
   undefined
 );
-
 type Props = { children: ReactNode };
 
 export const GameStatusProvider = ({ children }: Props) => {
+  const navigate = useNavigate();
   const [status, setStatus] = useState<GameStatus>({
     hunger: 50,
     happiness: 50,
@@ -55,14 +54,7 @@ export const GameStatusProvider = ({ children }: Props) => {
     avatar: localStorage.getItem("playerCharacter") || "bubu",
     weather: "clear",
     hasDrawn: false,
-    placesVisited: [],
-    activitiesDone: [],
-    itemsCollected: [],
   });
-
-  const [hasScoredToday, setHasScoredToday] = useState(false);
-  const [dailyScore, setDailyScore] = useState(0);
-  const [totalScore, setTotalScore] = useState(0);
 
   const days = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
   const [gameMinutes, setGameMinutes] = useState(0);
@@ -78,6 +70,8 @@ export const GameStatusProvider = ({ children }: Props) => {
     magnifier: 1,
     toothbrush: 1,
   });
+
+  // Core Status Functions
 
   const changeStatus = (changes: Partial<GameStatus>) => {
     setStatus((prev) => {
@@ -119,16 +113,7 @@ export const GameStatusProvider = ({ children }: Props) => {
       ...prev,
       [itemName]: (prev[itemName] || 0) + 1,
     }));
-
-    setStatus((prev) => {
-      if ((prev.itemsCollected || []).includes(itemName)) return prev;
-      return {
-        ...prev,
-        itemsCollected: [...(prev.itemsCollected || []), itemName],
-      };
-    });
   };
-
 
   const useItem = (itemName: string): boolean => {
     const isUnlimited = [
@@ -160,12 +145,15 @@ export const GameStatusProvider = ({ children }: Props) => {
     }
   };
 
+  // Game Time Simulation
+
   useEffect(() => {
     const interval = setInterval(() => {
       setGameMinutes((prev) => {
         let min = prev + 1;
         let hour = gameHours;
         let newDayIdx = dayIndex;
+
         if (min >= 60) {
           min = 0;
           hour += 1;
@@ -174,18 +162,30 @@ export const GameStatusProvider = ({ children }: Props) => {
           hour = 0;
           newDayIdx = (dayIndex + 1) % 7;
         }
+
         setGameHours(hour);
         setDayIndex(newDayIdx);
+
         const timeStr = `${hour.toString().padStart(2, "0")}:${min
           .toString()
           .padStart(2, "0")}`;
         setStatus((prev) => ({ ...prev, time: timeStr, day: days[newDayIdx] }));
+
         return min;
       });
-    }, 1000);
+    }, 50); // Simulasi waktu cepat
     return () => clearInterval(interval);
   }, [gameHours, dayIndex]);
 
+  // Trigger Game Over at 23:59
+  useEffect(() => {
+    const [hour, minute] = status.time.split(":").map(Number);
+    if (hour === 23 && minute === 59) {
+      navigate("/score");
+    }
+  }, [status.time, navigate]);
+
+  // Penurunan status berkala
   useEffect(() => {
     const hungerInterval = setInterval(
       () => changeStatus({ hunger: -1 }),
@@ -248,19 +248,6 @@ export const GameStatusProvider = ({ children }: Props) => {
     }, 20000);
     return () => clearInterval(weatherInterval);
   }, []);
-
-  const navigate = useNavigate();
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      const now = new Date();
-      if (now.getHours() === 23 && now.getMinutes() === 59 && !hasScoredToday) {
-        setHasScoredToday(true);
-        navigate("/score");
-      }
-    }, 1000);
-    return () => clearInterval(interval);
-  }, [hasScoredToday]);
 
   return (
     <GameStatusContext.Provider

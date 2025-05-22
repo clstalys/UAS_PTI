@@ -10,6 +10,7 @@ import LakePage from "./pages/LakePage";
 import MountainPage from "./pages/MountainPage";
 import TemplePage from "./pages/TemplePage";
 import GameoverPage from "./pages/GameoverPage";
+import ScorePage from "./pages/ScorePage"; // pastikan path benar
 
 function App() {
   return (
@@ -23,6 +24,7 @@ function App() {
       <Route path="/MountainPage" element={<MountainPage />} />
       <Route path="/TemplePage" element={<TemplePage />} />
       <Route path="/gameover" element={<GameoverPage />} />
+      <Route path="/score" element={<ScorePage />} />
     </Routes>
   );
 }
