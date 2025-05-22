@@ -255,7 +255,6 @@ export function getGameActivities(
         "flora1",
         updateActivity
       );
-      addItem("semanggi");
     },
     enjoyNature: () => {
       applyOverTime(
@@ -297,7 +296,6 @@ export function getGameActivities(
         "pray",
         updateActivity
       );
-      addItem("bracelet");
     },
     draw: () => {
       if (status?.hasDrawn) {
