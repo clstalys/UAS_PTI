@@ -39,9 +39,36 @@ export function applyOverTime(
   }, interval);
 }
 
-export function getGameActivities(changeStatus, status, updateActivity, addItem, useItem) {
+export function getGameActivities(changeStatus, status, updateActivity, addItem, useItem, navigate)
   return {
+    //item 
+    collectLotus: () => {
+      applyOverTime(
+        changeStatus,
+        { happiness: 5, hygiene: -10, energy: -5 },
+        5,
+        "flora1",
+        updateActivity
+      );
+      addItem("Lotus Flower");
+    },
     // Aktivitas Pantai
+    visitHotel: () => {
+      if (status.inventory?.hotel_ticket) {
+        alert("Kamu sudah memiliki tiket hotel.");
+        navigate("/beach");
+        return;
+      }
+
+      if (status.money >= 100000) {
+        changeStatus({ money: -100000 });
+        addItem("hotel_ticket");
+        alert("Tiket hotel dibeli seharga Rp100.000 dan ditambahkan ke item bar.");
+        navigate("/beach");
+      } else {
+        alert("Uang kamu tidak cukup untuk membeli tiket hotel!");
+      }
+    },
     playSand: () => {
       applyOverTime(
         changeStatus,
@@ -50,6 +77,7 @@ export function getGameActivities(changeStatus, status, updateActivity, addItem,
         "playsand",
         updateActivity
       );
+      addItem("sandcastle");
     },
     sunbathe: () => {
       applyOverTime(
@@ -86,6 +114,16 @@ export function getGameActivities(changeStatus, status, updateActivity, addItem,
       applyOverTime(changeStatus, { hunger: 5 }, 5, "eat", updateActivity);
     },
     swim: () => {
+      if (!useItem("swimsuit")) {
+        if (status.money >= 15000) {
+          changeStatus({ money: -15000 });
+          addItem("swimsuit");
+          alert("Swimsuit dibeli seharga 15.000 dan ditambahkan ke item bar.");
+        } else {
+          alert("Uang kamu tidak cukup untuk membeli swimsuit!");
+          return;
+        }
+      }
       if (status.money < 25000) {
         alert("Uang kamu tidak cukup untuk berenang!");
         return;
@@ -100,9 +138,11 @@ export function getGameActivities(changeStatus, status, updateActivity, addItem,
       );
     },
     sleep: () => {
+      if (!useItem("hotel_ticket")) return;
       applyOverTime(changeStatus, { energy: 20 }, 10, "sleep", updateActivity);
     },
     bath: () => {
+      if (!useItem("hotel_ticket")) return;
       applyOverTime(changeStatus, { hygiene: 15 }, 5, "bath", updateActivity);
     },
 
@@ -120,6 +160,7 @@ export function getGameActivities(changeStatus, status, updateActivity, addItem,
       applyOverTime(changeStatus, { happiness: 5 }, 5, "watch", updateActivity);
     },
     makeUp: () => {
+      if (!useItem("cosmetics")) return;
       applyOverTime(changeStatus, { hygiene: 5 }, 5, "makeup", updateActivity);
     },
     playGames: () => {
@@ -141,6 +182,7 @@ export function getGameActivities(changeStatus, status, updateActivity, addItem,
       );
     },
     brushTeeth: () => {
+      if (!useItem("toothbrush")) return;
       applyOverTime(
         changeStatus,
         { hygiene: 5 },
@@ -151,8 +193,10 @@ export function getGameActivities(changeStatus, status, updateActivity, addItem,
     },
     cook: () => {
       applyOverTime(changeStatus, { energy: -5 }, 5, "cook", updateActivity);
+      addItem("bento");
     },
     eatBento: () => {
+      if (!useItem("bento")) return;
       applyOverTime(changeStatus, { hunger: 15 }, 5, "bento", updateActivity);
     },
     cleanKitchen: () => {
@@ -184,6 +228,7 @@ export function getGameActivities(changeStatus, status, updateActivity, addItem,
       applyOverTime(changeStatus, { energy: -20, hygiene: -10 }, 10, "climb");
     },
     collectFlora: () => {
+      if (!useItem("magnifier")) return;
       applyOverTime(
         changeStatus,
         { happiness: 5, hygiene: -10, energy: -5 },
@@ -191,6 +236,7 @@ export function getGameActivities(changeStatus, status, updateActivity, addItem,
         "flora1",
         updateActivity
       );
+      addItem("pakis");
     },
     enjoyNature: () => {
       applyOverTime(
@@ -225,6 +271,7 @@ export function getGameActivities(changeStatus, status, updateActivity, addItem,
       applyOverTime(changeStatus, { energy: -2 }, 2, "bel", updateActivity);
     },
     pray: () => {
+      if (!useItem("magnifier")) return;
       applyOverTime(
         changeStatus,
         { happiness: 10, energy: 5 },
@@ -234,11 +281,14 @@ export function getGameActivities(changeStatus, status, updateActivity, addItem,
       );
     },
     draw: () => {
+      if (!useItem("pencil")) return;
       applyOverTime(changeStatus, { happiness: 5 }, 5, "draw", updateActivity);
+      addItem("painting");
     },
 
     // Aktivitas Danau
     takePhoto: () => {
+      if (!useItem("camera")) return;
       applyOverTime(changeStatus, { happiness: 3 }, 3, "photo", updateActivity);
     },
     picnic: () => {
@@ -284,6 +334,7 @@ export function getGameActivities(changeStatus, status, updateActivity, addItem,
       );
     },
     readBook: () => {
+      if (!useItem("book")) return;
       applyOverTime(
         changeStatus,
         { energy: 10, hunger: -5 },
@@ -293,6 +344,7 @@ export function getGameActivities(changeStatus, status, updateActivity, addItem,
       );
     },
     collectFlora2: () => {
+      if (!useItem("magnifier")) return;
       applyOverTime(
         changeStatus,
         { happiness: 5, hygiene: -10, energy: -5 },
@@ -300,6 +352,6 @@ export function getGameActivities(changeStatus, status, updateActivity, addItem,
         "flora2",
         updateActivity
       );
+      addItem("rose");
     },
   };
-}
