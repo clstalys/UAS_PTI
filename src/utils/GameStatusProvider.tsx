@@ -22,6 +22,7 @@ type GameStatus = {
   hasDrawn?: boolean;
   placesVisited?: string[];
   activitiesDone?: string[];
+  itemsCollected?: string[];
 };
 
 type GameStatusContextType = {
@@ -56,6 +57,7 @@ export const GameStatusProvider = ({ children }: Props) => {
     hasDrawn: false,
     placesVisited: [],
     activitiesDone: [],
+    itemsCollected: [],
   });
 
   const [hasScoredToday, setHasScoredToday] = useState(false);
@@ -117,7 +119,16 @@ export const GameStatusProvider = ({ children }: Props) => {
       ...prev,
       [itemName]: (prev[itemName] || 0) + 1,
     }));
+
+    setStatus((prev) => {
+      if ((prev.itemsCollected || []).includes(itemName)) return prev;
+      return {
+        ...prev,
+        itemsCollected: [...(prev.itemsCollected || []), itemName],
+      };
+    });
   };
+
 
   const useItem = (itemName: string): boolean => {
     const isUnlimited = [

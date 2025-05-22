@@ -3,6 +3,27 @@ import { useNavigate } from "react-router-dom";
 import { useGameStatus } from "../utils/GameStatusProvider";
 import { calculateDailyScore } from "../utils/scoreUtils";
 
+const allItems = [
+    "pencil", "book", "cosmetics", "bracelet", "camera",
+    "magnifier", "toothbrush", "swimsuit", "hotel_ticket",
+    "bento", "semanggi", "rose", "sandcastle", "picture"
+    ];
+
+const collected = status.itemsCollected || [];
+const specialItem = "hotel_ticket"; // item yang bernilai 3 poin
+
+    let itemScore = 0;
+    collected.forEach(item => {
+    if (item === specialItem) {
+        itemScore += 3;
+    } else if (allItems.includes(item)) {
+        itemScore += 2;
+    }
+    });
+
+itemScore = Math.min(itemScore, 30); // maksimal 30 poin
+
+
 const ScorePage = () => {
   const { status, inventory, changeStatus, updateActivity, fastForwardActivity } = useGameStatus();
   const [scoreData, setScoreData] = useState(null);
