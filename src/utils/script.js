@@ -39,7 +39,14 @@ export function applyOverTime(
   }, interval);
 }
 
-export function getGameActivities(changeStatus, status, updateActivity, addItem, useItem, navigate) {
+export function getGameActivities(
+  changeStatus,
+  status,
+  updateActivity,
+  addItem,
+  useItem,
+  navigate
+) {
   return {
     // Aktivitas Pantai
     visitHotel: () => {
@@ -51,7 +58,9 @@ export function getGameActivities(changeStatus, status, updateActivity, addItem,
       if (status.money >= 100000) {
         changeStatus({ money: -100000 });
         addItem("hotel_ticket");
-        alert("Tiket hotel dibeli seharga Rp100.000 dan ditambahkan ke item bar.");
+        alert(
+          "Tiket hotel dibeli seharga Rp100.000 dan ditambahkan ke item bar."
+        );
         navigate("/beach");
       } else {
         alert("Uang kamu tidak cukup untuk membeli tiket hotel!");
@@ -125,11 +134,11 @@ export function getGameActivities(changeStatus, status, updateActivity, addItem,
         updateActivity
       );
     },
-    sleep: () => {
+    sleepHotel: () => {
       if (!useItem("hotel_ticket")) return;
       applyOverTime(changeStatus, { energy: 20 }, 10, "sleep", updateActivity);
     },
-    bath: () => {
+    bathHotel: () => {
       if (!useItem("hotel_ticket")) return;
       applyOverTime(changeStatus, { hygiene: 15 }, 5, "bath", updateActivity);
     },
@@ -195,6 +204,12 @@ export function getGameActivities(changeStatus, status, updateActivity, addItem,
         "clean",
         updateActivity
       );
+    },
+    sleep: () => {
+      applyOverTime(changeStatus, { energy: 20 }, 10, "sleep", updateActivity);
+    },
+    bath: () => {
+      applyOverTime(changeStatus, { hygiene: 15 }, 5, "bath", updateActivity);
     },
 
     // Aktivitas Gunung

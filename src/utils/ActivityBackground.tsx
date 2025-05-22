@@ -34,11 +34,13 @@ const ActivityBackground: React.FC<{ children: React.ReactNode }> = ({
           alt={`${avatar} ${activity}`}
           style={{
             position: "fixed",
-            top: 0,
-            left: 0,
-            width: "100vw",
-            height: "100vh",
-            objectFit: "cover",
+            top: "50%",
+            left: "50%",
+            transform: "translate(-50%, -50%)",
+            height: "80%",
+            maxWidth: "100vw",
+            maxHeight: "100vh",
+            objectFit: "contain",
             zIndex: -1,
             pointerEvents: "none",
           }}

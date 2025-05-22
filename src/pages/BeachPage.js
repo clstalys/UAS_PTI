@@ -7,10 +7,17 @@ import "../styles/styleLayout.css";
 import beach from "../components/background/beach.jpeg";
 
 const BeachPage = () => {
-  const { status, changeStatus, updateActivity, addItem, useItem } = useGameStatus();
+  const { status, changeStatus, updateActivity, addItem, useItem } =
+    useGameStatus();
   const navigate = useNavigate();
-  const activities = getGameActivities(changeStatus, status, updateActivity, addItem, useItem, navigate);
-
+  const activities = getGameActivities(
+    changeStatus,
+    status,
+    updateActivity,
+    addItem,
+    useItem,
+    navigate
+  );
 
   const getTimeClass = (timeStr) => {
     const [hours] = timeStr.split(":").map(Number);
@@ -71,8 +78,8 @@ const BeachPage = () => {
 
         <div className="area" id="hotel">
           <h3>Hotel</h3>
-          <button onClick={activities.sleep}>Tidur</button>
-          <button onClick={activities.bath}>Mandi</button>
+          <button onClick={activities.sleepHotel}>Tidur</button>
+          <button onClick={activities.bathHotel}>Mandi</button>
         </div>
       </div>
 
