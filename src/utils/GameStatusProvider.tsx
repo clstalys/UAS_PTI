@@ -118,7 +118,8 @@ export const GameStatusProvider = ({ children }: Props) => {
       "bracelet",
       "camera",
       "magnifier",
-      "toothbrush"
+      "toothbrush",
+      "swimsuit"
     ].includes(itemName);
     
     if ((inventory[itemName] || 0) > 0 || isUnlimited) {

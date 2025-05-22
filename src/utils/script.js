@@ -111,7 +111,7 @@ export function getGameActivities(
       applyOverTime(changeStatus, { hunger: 5 }, 5, "eat", updateActivity);
     },
     swim: () => {
-      if (!useItem("swimsuit")) {
+      if (!inventory?.["swimsuit"]) {
         if (status.money >= 15000) {
           changeStatus({ money: -15000 });
           addItem("swimsuit");
@@ -121,10 +121,12 @@ export function getGameActivities(
           return;
         }
       }
+
       if (status.money < 25000) {
         alert("Uang kamu tidak cukup untuk berenang!");
         return;
       }
+
       changeStatus({ money: -25000 });
       applyOverTime(
         changeStatus,
@@ -134,6 +136,7 @@ export function getGameActivities(
         updateActivity
       );
     },
+
     sleepHotel: () => {
       if (!useItem("hotel_ticket")) return;
       applyOverTime(changeStatus, { energy: 20 }, 10, "sleep", updateActivity);
