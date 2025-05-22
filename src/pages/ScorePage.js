@@ -2,6 +2,8 @@ import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useGameStatus } from "../utils/GameStatusProvider";
 import { calculateDailyScore } from "../utils/scoreUtils";
+import '../styles/ScorePage';
+
 
 const allItems = [
   "pencil",
@@ -21,7 +23,6 @@ const allItems = [
 ];
 
 const ScorePage = () => {
-  console.log("SCORE PAGE MOUNTED", status?.time);
   const {
     status,
     inventory,
@@ -29,6 +30,8 @@ const ScorePage = () => {
     updateActivity,
     fastForwardActivity,
   } = useGameStatus();
+console.log("SCORE PAGE MOUNTED", status?.time);
+
   const [scoreData, setScoreData] = useState(null);
   const navigate = useNavigate();
 
@@ -64,7 +67,7 @@ const ScorePage = () => {
     setScoreData(result);
 
     const timer = setTimeout(() => {
-      navigate("/home");
+      navigate("/LayoutGame");
     }, 30000);
 
     return () => clearTimeout(timer);
@@ -73,17 +76,33 @@ const ScorePage = () => {
   if (!scoreData) return null;
 
   return (
-    <div className="score-screen">
-      <h2>Final Score for Today</h2>
-      <ul>
-        <li>Status Bar: {scoreData.details.statusScore.toFixed(1)} / 30</li>
-        <li>Item: {scoreData.details.itemScore} / 30</li>
-        <li>Tempat: {scoreData.details.placeScore} / 20</li>
-        <li>Aktivitas: {scoreData.details.activityScore} / 20</li>
-      </ul>
-      <h3>Total Hari Ini: {scoreData.score.toFixed(1)} / 100</h3>
-      <button onClick={() => navigate("/home")}>
-        Lanjutkan ke Hari Berikutnya
+    <div className="score-page">
+      <h1>Skor Hari Ini</h1>
+      <h2>{status.day}, {status.time}</h2>
+
+      <div className="score-summary">
+        <div className="score-row">
+          <span className="score-label">Status Bar</span>
+          <span className="score-value">{statusScore} / 40</span>
+        </div>
+        <div className="score-row">
+          <span className="score-label">Item Didapat</span>
+          <span className="score-value">{itemScore} / 30</span>
+        </div>
+        <div className="score-row">
+          <span className="score-label">Tempat Dijelajahi</span>
+          <span className="score-value">{locationScore} / 20</span>
+        </div>
+        <div className="score-row">
+          <span className="score-label">Aktivitas</span>
+          <span className="score-value">{activityScore} / 20</span>
+        </div>
+
+        <div className="score-total">Total: {totalScore} / 100</div>
+      </div>
+
+      <button className="next-button" onClick={handleNextDay}>
+        Lanjut Hari Berikutnya
       </button>
     </div>
   );
