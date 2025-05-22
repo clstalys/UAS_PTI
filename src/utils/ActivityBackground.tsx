@@ -5,7 +5,7 @@ const ActivityBackground: React.FC<{ children: React.ReactNode }> = ({
   children,
 }) => {
   const { status, fastForwardActivity } = useGameStatus();
-  const { activity = "idle", avatar } = status;
+  const { activity = "idle", avatar, weather } = status;
 
   const [showFastForward, setShowFastForward] = useState(false);
 
@@ -25,6 +25,7 @@ const ActivityBackground: React.FC<{ children: React.ReactNode }> = ({
 
   return (
     <div style={{ position: "relative", zIndex: 0 }}>
+      {/* Activity GIF */}
       {backgroundImage && (
         <img
           src={backgroundImage}
@@ -34,9 +35,8 @@ const ActivityBackground: React.FC<{ children: React.ReactNode }> = ({
             top: "50%",
             left: "50%",
             transform: "translate(-50%, -50%)",
-            height: "80%",
-            maxWidth: "100vw",
-            maxHeight: "100vh",
+            width: "auto",
+            height: "70%",
             objectFit: "contain",
             zIndex: 5,
             pointerEvents: "none",
@@ -44,25 +44,29 @@ const ActivityBackground: React.FC<{ children: React.ReactNode }> = ({
         />
       )}
 
-      <div style={{ position: "relative", zIndex: 1 }}>{children}</div>
-
-      {status.weather === "bad" && status.avatar && (
+      {/* Weather GIF (Rain) */}
+      {weather === "bad" && avatar && (
         <img
-          src={`/animation/${status.avatar}-rain.gif`}
+          src={`/animation/${avatar}-rain.gif`}
           alt="Rain"
           style={{
             position: "fixed",
             top: 0,
             left: 0,
             width: "100vw",
-            height: "80%",
+            height: "100vh",
             objectFit: "cover",
-            zIndex: 6,
+            zIndex: 4,
             pointerEvents: "none",
+            opacity: 0.9,
           }}
         />
       )}
 
+      {/* Game Content */}
+      <div style={{ position: "relative", zIndex: 1 }}>{children}</div>
+
+      {/* Fast Forward Button */}
       {showFastForward && (
         <button
           onClick={fastForwardActivity}

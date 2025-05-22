@@ -216,7 +216,7 @@ export const GameStatusProvider = ({ children }: Props) => {
         alert("Cuaca buruk melanda! Energi berkurang 10 poin.");
         changeStatus({ weather: "bad" });
 
-        applyOverTime(changeStatus, { energy: -10 }, 5, "rain");
+        applyOverTime(changeStatus, { energy: -10 }, 5, "rain", updateActivity);
 
         setTimeout(() => {
           changeStatus({ weather: "clear" });
