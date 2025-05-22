@@ -39,7 +39,7 @@ export function applyOverTime(
   }, interval);
 }
 
-export function getGameActivities(changeStatus, status, updateActivity, addItem, useItem, navigate)
+export function getGameActivities(changeStatus, status, updateActivity, addItem, useItem, navigate) {
   return {
     // Aktivitas Pantai
     visitHotel: () => {
@@ -48,7 +48,6 @@ export function getGameActivities(changeStatus, status, updateActivity, addItem,
         navigate("/beach");
         return;
       }
-
       if (status.money >= 100000) {
         changeStatus({ money: -100000 });
         addItem("hotel_ticket");
@@ -344,3 +343,4 @@ export function getGameActivities(changeStatus, status, updateActivity, addItem,
       addItem("rose");
     },
   };
+}
