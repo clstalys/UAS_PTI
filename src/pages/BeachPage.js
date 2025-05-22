@@ -20,6 +20,19 @@ const BeachPage = () => {
   };
 
   useEffect(() => {
+    changeStatus(prev => {
+      const today = new Set(prev.placesToday || []);
+      if (today.has("beach")) return prev; 
+
+      return {
+        ...prev,
+        placesToday: [...today, "beach"], 
+        placesLog: [...(prev.placesLog || []), { day: prev.day, place: "beach" }], 
+      };
+    });
+  }, []);
+
+  useEffect(() => {
     const { hunger, happiness, energy, hygiene } = status;
     if (hunger <= 0 || happiness <= 0 || energy <= 0 || hygiene <= 0) {
       alert("Karakter kamu telah mati!");

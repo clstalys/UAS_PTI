@@ -388,3 +388,21 @@ export function getGameActivities(
     },
   };
 }
+
+export function calculateDailyScore({ status, inventory, places, activities }) {
+  const avgStatus = (status.hunger + status.energy + status.hygiene + status.happiness) / 4;
+  const statusScore = avgStatus >= 20 ? 30 * (avgStatus / 100) : 0;
+
+  const itemCount = Object.keys(inventory).length;
+  const itemScore = Math.min(itemCount, 30);
+
+  const placeScore = Math.min(places.length, 20);
+  const activityScore = Math.min(activities.length, 20);
+
+  const totalScore = statusScore + itemScore + placeScore + activityScore;
+
+  return {
+    score: totalScore,
+    details: { statusScore, itemScore, placeScore, activityScore }
+  };
+}

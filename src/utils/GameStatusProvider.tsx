@@ -6,6 +6,7 @@ import React, {
   ReactNode,
 } from "react";
 import { applyOverTime } from "./script";
+import { useNavigate } from "react-router-dom";
 
 type GameStatus = {
   hunger: number;
@@ -230,6 +231,19 @@ export const GameStatusProvider = ({ children }: Props) => {
     return () => clearInterval(weatherInterval);
   }, []);
 
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      const now = new Date();
+      if (now.getHours() === 23 && now.getMinutes() === 59 && !hasScoredToday) {
+        setHasScoredToday(true);
+        navigate("/score");
+      }
+    }, 1000);
+    return () => clearInterval(interval);
+  }, [hasScoredToday]);
+
   return (
     <GameStatusContext.Provider
       value={{
@@ -255,3 +269,7 @@ export const useGameStatus = (): GameStatusContextType => {
   }
   return context;
 };
+
+const [dailyScore, setDailyScore] = useState(0);
+const [totalScore, setTotalScore] = useState(0);
+const [hasScoredToday, setHasScoredToday] = useState(false);
