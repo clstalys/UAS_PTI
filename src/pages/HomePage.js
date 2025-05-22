@@ -58,9 +58,12 @@ const activities = getGameActivities(changeStatus, status, updateActivity, addIt
         ) : (
           <ul>
             {Object.entries(inventory)
-              .filter(([item, count]) => count > 0 && item !== "already_drawn")
+              .filter(([item, count]) => count > 0)
               .map(([item]) => (
-                <li key={item}>{item}</li>
+                <li className="inventory-item" key={item}>
+                  <img src={`/components/item/${item}.png`} alt={item} />
+                  <span>{item}</span>
+                </li>
               ))}
           </ul>
         )}

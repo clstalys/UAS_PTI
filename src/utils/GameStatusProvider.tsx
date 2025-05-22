@@ -111,7 +111,7 @@ export const GameStatusProvider = ({ children }: Props) => {
   };
 
   const useItem = (itemName: string): boolean => {
-    const isUnlimited = [
+  const isUnlimited = [
       "pencil",
       "book",
       "cosmetics",
@@ -119,21 +119,26 @@ export const GameStatusProvider = ({ children }: Props) => {
       "camera",
       "magnifier",
       "toothbrush",
-      "swimsuit"
+      "swimsuit",
+      "hotel_ticket",
     ].includes(itemName);
-    
-    if ((inventory[itemName] || 0) > 0 || isUnlimited) {
-      if (!isUnlimited) {
-        setInventory((prev) => ({
-          ...prev,
-          [itemName]: prev[itemName] - 1,
-        }));
-      }
-      return true;
-    } else {
+
+    if (isUnlimited) {
+      if (inventory[itemName] >= 1) return true;
       alert(`Kamu tidak punya item "${itemName}"`);
       return false;
     }
+
+    if ((inventory[itemName] || 0) > 0) {
+      setInventory((prev) => ({
+        ...prev,
+        [itemName]: prev[itemName] - 1,
+      }));
+      return true;
+    } else {
+      alert(`Kamu tidak punya item "${itemName}"`);
+      return false;
+    }
   };
 
   useEffect(() => {

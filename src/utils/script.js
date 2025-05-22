@@ -53,19 +53,19 @@ export function getGameActivities(
   return {
     // Aktivitas Pantai
     visitHotel: () => {
-      if (!useItem("hotel_ticket")) {
-        if (status.money >= 100000) {
-          changeStatus({ money: -100000 });
-          addItem("hotel_ticket");
-          alert("Tiket hotel dibeli seharga Rp100.000 dan ditambahkan ke item bar.");
-        } else {
+      const hasTicket = useItem("hotel_ticket");
+      if (!hasTicket) {
+        if (status.money < 100000) {
           alert("Uang kamu tidak cukup untuk membeli tiket hotel!");
           return;
         }
+        changeStatus({ money: -100000 });
+        addItem("hotel_ticket");
+        alert("Tiket hotel dibeli seharga Rp100.000 dan ditambahkan ke item bar.");
+        return;
       }
       navigate("/beach");
     },
-
     playSand: () => {
       applyOverTime(
         changeStatus,
@@ -111,15 +111,18 @@ export function getGameActivities(
       applyOverTime(changeStatus, { hunger: 5 }, 5, "eat", updateActivity);
     },
     swim: () => {
-      if (!inventory?.["swimsuit"]) {
-        if (status.money >= 15000) {
-          changeStatus({ money: -15000 });
-          addItem("swimsuit");
-          alert("Swimsuit dibeli seharga 15.000 dan ditambahkan ke item bar.");
-        } else {
+      const hasSwimsuit = useItem("swimsuit");
+
+      if (!hasSwimsuit) {
+        if (status.money < 15000) {
           alert("Uang kamu tidak cukup untuk membeli swimsuit!");
           return;
         }
+
+        changeStatus({ money: -15000 });
+        addItem("swimsuit");
+        alert("Swimsuit dibeli seharga 15.000 dan ditambahkan ke item bar.");
+        return;
       }
 
       if (status.money < 25000) {
@@ -134,8 +137,8 @@ export function getGameActivities(
         10,
         "swim",
         updateActivity
-      );
-    },
+      );
+    },
 
     sleepHotel: () => {
       if (!useItem("hotel_ticket")) return;
