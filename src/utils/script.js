@@ -302,7 +302,6 @@ export function getGameActivities(
       alert("Kamu menggambar sesuatu dengan pensil dan mendapatkan picture!");
     },
 
-
     // Aktivitas Danau
     takePhoto: () => {
       if (!useItem("camera")) return;
