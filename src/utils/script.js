@@ -41,17 +41,6 @@ export function applyOverTime(
 
 export function getGameActivities(changeStatus, status, updateActivity, addItem, useItem, navigate)
   return {
-    //item 
-    collectLotus: () => {
-      applyOverTime(
-        changeStatus,
-        { happiness: 5, hygiene: -10, energy: -5 },
-        5,
-        "flora1",
-        updateActivity
-      );
-      addItem("Lotus Flower");
-    },
     // Aktivitas Pantai
     visitHotel: () => {
       if (status.inventory?.hotel_ticket) {
