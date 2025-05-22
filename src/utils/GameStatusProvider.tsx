@@ -6,6 +6,8 @@ import React, {
   ReactNode,
 } from "react";
 
+import { applyOverTime } from "./script";
+
 type GameStatus = {
   hunger: number;
   happiness: number;
@@ -74,6 +76,8 @@ export const GameStatusProvider = ({ children }: Props) => {
             key === "money"
               ? Math.max(0, result)
               : Math.min(100, Math.max(0, result));
+        } else {
+          (updatedStatus as any)[key] = delta;
         }
       });
 
@@ -210,14 +214,15 @@ export const GameStatusProvider = ({ children }: Props) => {
       const shouldTrigger = Math.random() < 0.1;
       if (shouldTrigger) {
         alert("Cuaca buruk melanda! Energi berkurang 10 poin.");
-        changeStatus({ energy: -10, weather: "bad" });
+        changeStatus({ weather: "bad" });
+
+        applyOverTime(changeStatus, { energy: -10 }, 5, "rain");
 
         setTimeout(() => {
           changeStatus({ weather: "clear" });
         }, 5000);
       }
     }, 20000);
-
     return () => clearInterval(weatherInterval);
   }, []);
 

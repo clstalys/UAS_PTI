@@ -55,7 +55,7 @@ const ActivityBackground: React.FC<{ children: React.ReactNode }> = ({
             top: 0,
             left: 0,
             width: "100vw",
-            height: "100vh",
+            height: "80%",
             objectFit: "cover",
             zIndex: 6,
             pointerEvents: "none",
