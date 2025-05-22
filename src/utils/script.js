@@ -281,7 +281,6 @@ export function getGameActivities(
       applyOverTime(changeStatus, { energy: -2 }, 2, "bel", updateActivity);
     },
     pray: () => {
-      if (!useItem("magnifier")) return;
       applyOverTime(
         changeStatus,
         { happiness: 10, energy: 5 },
@@ -289,6 +288,7 @@ export function getGameActivities(
         "pray",
         updateActivity
       );
+      addItem("bracelet");
     },
     draw: () => {
       if (!useItem("pencil")) return;
