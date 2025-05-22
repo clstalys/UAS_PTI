@@ -21,14 +21,11 @@ const MountainPage = () => {
   const navigate = useNavigate();
 
   useEffect(() => {
-    changeStatus(prev => {
-      const today = new Set(prev.placesToday || []);
-      if (today.has("beach")) return prev; 
-
+    changeStatus((prev) => {
+      if ((prev.placesVisited || []).includes("mountain")) return prev;
       return {
         ...prev,
-        placesToday: [...today, "beach"], 
-        placesLog: [...(prev.placesLog || []), { day: prev.day, place: "mountain" }], 
+        placesVisited: [...(prev.placesVisited || []), "mountain"],
       };
     });
   }, []);

@@ -19,20 +19,16 @@ const activities = getGameActivities(changeStatus, status, updateActivity, addIt
     return "night";
   };
 
-  const navigate = useNavigate();
-
   useEffect(() => {
-    changeStatus(prev => {
-      const today = new Set(prev.placesToday || []);
-      if (today.has("beach")) return prev; 
-
+    changeStatus((prev) => {
+      if ((prev.placesVisited || []).includes("home")) return prev;
       return {
         ...prev,
-        placesToday: [...today, "beach"], 
-        placesLog: [...(prev.placesLog || []), { day: prev.day, place: "home" }], 
+        placesVisited: [...(prev.placesVisited || []), "home"],
       };
     });
   }, []);
+
 
   useEffect(() => {
     const { hunger, happiness, energy, hygiene } = status;

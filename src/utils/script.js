@@ -65,6 +65,13 @@ export function getGameActivities(
         return;
       }
       navigate("/beach");
+      changeStatus(prev => {
+        if ((prev.activitiesDone || []).includes("visitHotel")) return prev;
+        return {
+          ...prev,
+          activitiesDone: [...(prev.activitiesDone || []), "visitHotel"],
+        };
+      });
     },
     playSand: () => {
       applyOverTime(
@@ -75,6 +82,13 @@ export function getGameActivities(
         updateActivity
       );
       addItem("sandcastle");
+      changeStatus(prev => {
+        if ((prev.activitiesDone || []).includes("playSand")) return prev;
+        return {
+          ...prev,
+          activitiesDone: [...(prev.activitiesDone || []), "playSand"],
+        };
+      });
     },
     sunbathe: () => {
       applyOverTime(
@@ -84,6 +98,13 @@ export function getGameActivities(
         "sunbathe",
         updateActivity
       );
+      changeStatus(prev => {
+        if ((prev.activitiesDone || []).includes("sunbathe")) return prev;
+        return {
+          ...prev,
+          activitiesDone: [...(prev.activitiesDone || []), "sunbathe"],
+        };
+      });      
     },
     sightseeing: () => {
       applyOverTime(
@@ -93,6 +114,13 @@ export function getGameActivities(
         "sightseeing",
         updateActivity
       );
+      changeStatus(prev => {
+        if ((prev.activitiesDone || []).includes("sightseeing")) return prev;
+        return {
+          ...prev,
+          activitiesDone: [...(prev.activitiesDone || []), "sightseeing"],
+        };
+      });
     },
     buyDrink: () => {
       if (status.money < 3000) {
@@ -101,6 +129,13 @@ export function getGameActivities(
       }
       changeStatus({ money: -3000 });
       applyOverTime(changeStatus, { hunger: 3 }, 3, "drink", updateActivity);
+      changeStatus(prev => {
+        if ((prev.activitiesDone || []).includes("buyDrink")) return prev;
+        return {
+          ...prev,
+          activitiesDone: [...(prev.activitiesDone || []), "buyDrink"],
+        };
+      });
     },
     buyFood: () => {
       if (status.money < 5000) {
@@ -109,6 +144,13 @@ export function getGameActivities(
       }
       changeStatus({ money: -5000 });
       applyOverTime(changeStatus, { hunger: 5 }, 5, "eat", updateActivity);
+      changeStatus(prev => {
+        if ((prev.activitiesDone || []).includes("buyFood")) return prev;
+        return {
+          ...prev,
+          activitiesDone: [...(prev.activitiesDone || []), "buyFood"],
+        };
+      });
     },
     swim: () => {
       const hasSwimsuit = useItem("swimsuit");
@@ -138,15 +180,36 @@ export function getGameActivities(
         "swim",
         updateActivity
       );
+      changeStatus(prev => {
+        if ((prev.activitiesDone || []).includes("swim")) return prev;
+        return {
+          ...prev,
+          activitiesDone: [...(prev.activitiesDone || []), "swim"],
+        };
+      });
     },
 
     sleepHotel: () => {
       if (!useItem("hotel_ticket")) return;
       applyOverTime(changeStatus, { energy: 20 }, 10, "sleep", updateActivity);
+      changeStatus(prev => {
+        if ((prev.activitiesDone || []).includes("sleepHotel")) return prev;
+        return {
+          ...prev,
+          activitiesDone: [...(prev.activitiesDone || []), "sleepHotel"],
+        };
+      });
     },
     bathHotel: () => {
       if (!useItem("hotel_ticket")) return;
       applyOverTime(changeStatus, { hygiene: 15 }, 5, "bath", updateActivity);
+      changeStatus(prev => {
+        if ((prev.activitiesDone || []).includes("bathHotel")) return prev;
+        return {
+          ...prev,
+          activitiesDone: [...(prev.activitiesDone || []), "bathHotel"],
+        };
+      });
     },
     buyTicket: () => {
       if (status.money >= 50000) {
@@ -168,13 +231,34 @@ export function getGameActivities(
         "metime",
         updateActivity
       );
+      changeStatus(prev => {
+        if ((prev.activitiesDone || []).includes("meTime")) return prev;
+        return {
+          ...prev,
+          activitiesDone: [...(prev.activitiesDone || []), "meTime"],
+        };
+      });
     },
     watch: () => {
       applyOverTime(changeStatus, { happiness: 5 }, 5, "watch", updateActivity);
+      changeStatus(prev => {
+        if ((prev.activitiesDone || []).includes("watch")) return prev;
+        return {
+          ...prev,
+          activitiesDone: [...(prev.activitiesDone || []), "watch"],
+        };
+      });
     },
     makeUp: () => {
       if (!useItem("cosmetics")) return;
       applyOverTime(changeStatus, { hygiene: 5 }, 5, "makeup", updateActivity);
+      changeStatus(prev => {
+        if ((prev.activitiesDone || []).includes("makeUp")) return prev;
+        return {
+          ...prev,
+          activitiesDone: [...(prev.activitiesDone || []), "makeUp"],
+        };
+      });
     },
     playGames: () => {
       applyOverTime(
@@ -184,6 +268,13 @@ export function getGameActivities(
         "playGame",
         updateActivity
       );
+      changeStatus(prev => {
+        if ((prev.activitiesDone || []).includes("playGames")) return prev;
+        return {
+          ...prev,
+          activitiesDone: [...(prev.activitiesDone || []), "playGames"],
+        };
+      });
     },
     workOut: () => {
       applyOverTime(
@@ -193,6 +284,13 @@ export function getGameActivities(
         "workout",
         updateActivity
       );
+      changeStatus(prev => {
+        if ((prev.activitiesDone || []).includes("workOut")) return prev;
+        return {
+          ...prev,
+          activitiesDone: [...(prev.activitiesDone || []), "workOut"],
+        };
+      });
     },
     brushTeeth: () => {
       if (!useItem("toothbrush")) return;
@@ -203,14 +301,35 @@ export function getGameActivities(
         "brushteeth",
         updateActivity
       );
+      changeStatus(prev => {
+        if ((prev.activitiesDone || []).includes("brushTeeth")) return prev;
+        return {
+          ...prev,
+          activitiesDone: [...(prev.activitiesDone || []), "brushTeeth"],
+        };
+      });
     },
     cook: () => {
       applyOverTime(changeStatus, { energy: -5 }, 5, "cook", updateActivity);
       addItem("bento");
+      changeStatus(prev => {
+        if ((prev.activitiesDone || []).includes("cook")) return prev;
+        return {
+          ...prev,
+          activitiesDone: [...(prev.activitiesDone || []), "cook"],
+        };
+      });
     },
     eatBento: () => {
       if (!useItem("bento")) return;
       applyOverTime(changeStatus, { hunger: 15 }, 5, "bento", updateActivity);
+      changeStatus(prev => {
+        if ((prev.activitiesDone || []).includes("eatBento")) return prev;
+        return {
+          ...prev,
+          activitiesDone: [...(prev.activitiesDone || []), "eatBento"],
+        };
+      });
     },
     cleanKitchen: () => {
       applyOverTime(
@@ -220,12 +339,33 @@ export function getGameActivities(
         "clean",
         updateActivity
       );
+      changeStatus(prev => {
+        if ((prev.activitiesDone || []).includes("cleanKitchen")) return prev;
+        return {
+          ...prev,
+          activitiesDone: [...(prev.activitiesDone || []), "cleanKitchen"],
+        };
+      });
     },
     sleep: () => {
       applyOverTime(changeStatus, { energy: 20 }, 10, "sleep", updateActivity);
+      changeStatus(prev => {
+        if ((prev.activitiesDone || []).includes("sleep")) return prev;
+        return {
+          ...prev,
+          activitiesDone: [...(prev.activitiesDone || []), "sleep"],
+        };
+      });
     },
     bath: () => {
       applyOverTime(changeStatus, { hygiene: 15 }, 5, "bath", updateActivity);
+      changeStatus(prev => {
+        if ((prev.activitiesDone || []).includes("bath")) return prev;
+        return {
+          ...prev,
+          activitiesDone: [...(prev.activitiesDone || []), "bath"],
+        };
+      });
     },
 
     // Aktivitas Gunung
@@ -242,9 +382,23 @@ export function getGameActivities(
         "camping",
         updateActivity
       );
+      changeStatus(prev => {
+        if ((prev.activitiesDone || []).includes("camping")) return prev;
+        return {
+          ...prev,
+          activitiesDone: [...(prev.activitiesDone || []), "camping"],
+        };
+      });
     },
     climbMountain: () => {
       applyOverTime(changeStatus, { energy: -20, hygiene: -10 }, 10, "climb");
+      changeStatus(prev => {
+        if ((prev.activitiesDone || []).includes("climbMountain")) return prev;
+        return {
+          ...prev,
+          activitiesDone: [...(prev.activitiesDone || []), "climbMountain"],
+        };
+      });
     },
     collectFlora: () => {
       if (!useItem("magnifier")) return;
@@ -255,6 +409,13 @@ export function getGameActivities(
         "flora1",
         updateActivity
       );
+      changeStatus(prev => {
+        if ((prev.activitiesDone || []).includes("collectFlora")) return prev;
+        return {
+          ...prev,
+          activitiesDone: [...(prev.activitiesDone || []), "collectFlora"],
+        };
+      });
     },
     enjoyNature: () => {
       applyOverTime(
@@ -264,6 +425,13 @@ export function getGameActivities(
         "nature",
         updateActivity
       );
+      changeStatus(prev => {
+        if ((prev.activitiesDone || []).includes("enjoyNature")) return prev;
+        return {
+          ...prev,
+          activitiesDone: [...(prev.activitiesDone || []), "enjoyNature"],
+        };
+      });
     },
     meditate: () => {
       applyOverTime(
@@ -273,6 +441,13 @@ export function getGameActivities(
         "meditate",
         updateActivity
       );
+      changeStatus(prev => {
+        if ((prev.activitiesDone || []).includes("meditate")) return prev;
+        return {
+          ...prev,
+          activitiesDone: [...(prev.activitiesDone || []), "meditate"],
+        };
+      });
     },
 
     //Aktivitas Kuil
@@ -284,9 +459,23 @@ export function getGameActivities(
         "cleanTemple",
         updateActivity
       );
+      changeStatus(prev => {
+        if ((prev.activitiesDone || []).includes("cleanTemple")) return prev;
+        return {
+          ...prev,
+          activitiesDone: [...(prev.activitiesDone || []), "cleanTemple"],
+        };
+      });
     },
     ringBell: () => {
       applyOverTime(changeStatus, { energy: -2 }, 2, "bel", updateActivity);
+      changeStatus(prev => {
+        if ((prev.activitiesDone || []).includes("ringBell")) return prev;
+        return {
+          ...prev,
+          activitiesDone: [...(prev.activitiesDone || []), "ringBell"],
+        };
+      });
     },
     pray: () => {
       applyOverTime(
@@ -296,6 +485,13 @@ export function getGameActivities(
         "pray",
         updateActivity
       );
+      changeStatus(prev => {
+        if ((prev.activitiesDone || []).includes("pray")) return prev;
+        return {
+          ...prev,
+          activitiesDone: [...(prev.activitiesDone || []), "pray"],
+        };
+      });
     },
     draw: () => {
       if (status?.hasDrawn) {
@@ -315,6 +511,13 @@ export function getGameActivities(
             alert("Kamu menggambar sesuatu dengan pensil dan mendapatkan picture!");
           }
         );
+      changeStatus(prev => {
+        if ((prev.activitiesDone || []).includes("draw")) return prev;
+        return {
+          ...prev,
+          activitiesDone: [...(prev.activitiesDone || []), "draw"],
+        };
+      });
       },
 
 
@@ -322,6 +525,13 @@ export function getGameActivities(
     takePhoto: () => {
       if (!useItem("camera")) return;
       applyOverTime(changeStatus, { happiness: 3 }, 3, "photo", updateActivity);
+      changeStatus(prev => {
+        if ((prev.activitiesDone || []).includes("takePhoto")) return prev;
+        return {
+          ...prev,
+          activitiesDone: [...(prev.activitiesDone || []), "takePhoto"],
+        };
+      });
     },
     picnic: () => {
       if (status.money < 25000) {
@@ -336,6 +546,13 @@ export function getGameActivities(
         "picnic",
         updateActivity
       );
+      changeStatus(prev => {
+        if ((prev.activitiesDone || []).includes("picnic")) return prev;
+        return {
+          ...prev,
+          activitiesDone: [...(prev.activitiesDone || []), "picnic"],
+        };
+      });
     },
     boatRide: () => {
       if (status.money < 10000) {
@@ -350,6 +567,13 @@ export function getGameActivities(
         "boat",
         updateActivity
       );
+      changeStatus(prev => {
+        if ((prev.activitiesDone || []).includes("boatRide")) return prev;
+        return {
+          ...prev,
+          activitiesDone: [...(prev.activitiesDone || []), "boatRide"],
+        };
+      });
     },
     duckRide: () => {
       if (status.money < 10000) {
@@ -364,6 +588,13 @@ export function getGameActivities(
         "duck",
         updateActivity
       );
+      changeStatus(prev => {
+        if ((prev.activitiesDone || []).includes("duckRide")) return prev;
+        return {
+          ...prev,
+          activitiesDone: [...(prev.activitiesDone || []), "duckRide"],
+        };
+      });
     },
     readBook: () => {
       if (!useItem("book")) return;
@@ -374,6 +605,13 @@ export function getGameActivities(
         "book",
         updateActivity
       );
+      changeStatus(prev => {
+        if ((prev.activitiesDone || []).includes("readBook")) return prev;
+        return {
+          ...prev,
+          activitiesDone: [...(prev.activitiesDone || []), "readBook"],
+        };
+      });
     },
     collectFlora2: () => {
       if (!useItem("magnifier")) return;
@@ -385,6 +623,13 @@ export function getGameActivities(
         updateActivity
       );
       addItem("rose");
+      changeStatus(prev => {
+        if ((prev.activitiesDone || []).includes("collectFlora2")) return prev;
+        return {
+          ...prev,
+          activitiesDone: [...(prev.activitiesDone || []), "collectFlora2"],
+        };
+      });
     },
   };
 }

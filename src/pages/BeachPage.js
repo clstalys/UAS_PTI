@@ -20,17 +20,15 @@ const BeachPage = () => {
   };
 
   useEffect(() => {
-    changeStatus(prev => {
-      const today = new Set(prev.placesToday || []);
-      if (today.has("beach")) return prev; 
-
+    changeStatus((prev) => {
+      if ((prev.placesVisited || []).includes("beach")) return prev;
       return {
         ...prev,
-        placesToday: [...today, "beach"], 
-        placesLog: [...(prev.placesLog || []), { day: prev.day, place: "beach" }], 
+        placesVisited: [...(prev.placesVisited || []), "beach"],
       };
     });
   }, []);
+
 
   useEffect(() => {
     const { hunger, happiness, energy, hygiene } = status;

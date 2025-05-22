@@ -21,14 +21,11 @@ const LakePage = () => {
   const navigate = useNavigate();
 
   useEffect(() => {
-    changeStatus(prev => {
-      const today = new Set(prev.placesToday || []);
-      if (today.has("beach")) return prev; 
-
+    changeStatus((prev) => {
+      if ((prev.placesVisited || []).includes("lake")) return prev;
       return {
         ...prev,
-        placesToday: [...today, "beach"], 
-        placesLog: [...(prev.placesLog || []), { day: prev.day, place: "lake" }], 
+        placesVisited: [...(prev.placesVisited || []), "lake"],
       };
     });
   }, []);
