@@ -44,29 +44,26 @@ const ActivityBackground: React.FC<{ children: React.ReactNode }> = ({
         />
       )}
 
-      {/* Weather GIF (Rain) */}
-      {weather === "bad" && avatar && (
+      {status.weather === "bad" && status.avatar && (
         <img
-          src={`/animation/${avatar}-rain.gif`}
+          src={`/animation/${status.avatar}-rain.gif`}
           alt="Rain"
           style={{
             position: "fixed",
-            top: 0,
-            left: 0,
-            width: "100vw",
+            top: "50%",
+            left: "50%",
+            transform: "translate(-50%, -50%)",
             height: "100vh",
-            objectFit: "cover",
-            zIndex: 4,
+            width: "100vw",
+            objectFit: "contain",
+            zIndex: 6,
             pointerEvents: "none",
-            opacity: 0.9,
           }}
         />
       )}
 
-      {/* Game Content */}
       <div style={{ position: "relative", zIndex: 1 }}>{children}</div>
 
-      {/* Fast Forward Button */}
       {showFastForward && (
         <button
           onClick={fastForwardActivity}

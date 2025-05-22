@@ -5,7 +5,6 @@ import React, {
   useEffect,
   ReactNode,
 } from "react";
-
 import { applyOverTime } from "./script";
 
 type GameStatus = {
@@ -36,9 +35,7 @@ const GameStatusContext = createContext<GameStatusContextType | undefined>(
   undefined
 );
 
-type Props = {
-  children: ReactNode;
-};
+type Props = { children: ReactNode };
 
 export const GameStatusProvider = ({ children }: Props) => {
   const [status, setStatus] = useState<GameStatus>({
@@ -59,34 +56,40 @@ export const GameStatusProvider = ({ children }: Props) => {
   const [gameHours, setGameHours] = useState(6);
   const [dayIndex, setDayIndex] = useState(1);
   const [lastActivityTime, setLastActivityTime] = useState(Date.now());
-
   const [inventory, setInventory] = useState<{ [key: string]: number }>({});
 
   const changeStatus = (changes: Partial<GameStatus>) => {
     setStatus((prev) => {
-      const updatedStatus: Partial<GameStatus> = {};
-
+      const updated: Partial<GameStatus> = {};
       (Object.keys(changes) as (keyof GameStatus)[]).forEach((key) => {
         const current = prev[key];
         const delta = changes[key];
-
         if (typeof current === "number" && typeof delta === "number") {
           const result = current + delta;
-          (updatedStatus as any)[key] =
+          (updated as any)[key] =
             key === "money"
               ? Math.max(0, result)
               : Math.min(100, Math.max(0, result));
         } else {
-          (updatedStatus as any)[key] = delta;
+          (updated as any)[key] = delta;
         }
       });
-
-      return {
-        ...prev,
-        ...updatedStatus,
-      };
+      return { ...prev, ...updated };
     });
+    setLastActivityTime(Date.now());
+  };
 
+  const updateActivity = (activity: string) => {
+    setStatus((prev) => ({ ...prev, activity }));
+    setLastActivityTime(Date.now());
+  };
+
+  const updateAvatar = (avatar: string) => {
+    setStatus((prev) => ({ ...prev, avatar }));
+  };
+
+  const fastForwardActivity = () => {
+    setStatus((prev) => ({ ...prev, activity: "idle" }));
     setLastActivityTime(Date.now());
   };
 
@@ -110,91 +113,66 @@ export const GameStatusProvider = ({ children }: Props) => {
     }
   };
 
-  const updateActivity = (activity: string) => {
-    setStatus((prev) => ({ ...prev, activity }));
-    setLastActivityTime(Date.now());
-  };
-
-  const updateAvatar = (avatar: string) => {
-    setStatus((prev) => ({ ...prev, avatar }));
-  };
-
-  const fastForwardActivity = () => {
-    setStatus((prev) => ({
-      ...prev,
-      activity: "idle",
-    }));
-    setLastActivityTime(Date.now());
-  };
-
   useEffect(() => {
     const interval = setInterval(() => {
-      setGameMinutes((prevMinutes) => {
-        let minutes = prevMinutes + 1;
-        let hours = gameHours;
-        let newDayIndex = dayIndex;
-
-        if (minutes >= 60) {
-          minutes = 0;
-          hours += 1;
+      setGameMinutes((prev) => {
+        let min = prev + 1;
+        let hour = gameHours;
+        let newDayIdx = dayIndex;
+        if (min >= 60) {
+          min = 0;
+          hour += 1;
         }
-        if (hours >= 24) {
-          hours = 0;
-          newDayIndex = (dayIndex + 1) % 7;
+        if (hour >= 24) {
+          hour = 0;
+          newDayIdx = (dayIndex + 1) % 7;
         }
-
-        setGameHours(hours);
-        setDayIndex(newDayIndex);
-
-        const formattedTime = `${hours.toString().padStart(2, "0")}:${minutes
+        setGameHours(hour);
+        setDayIndex(newDayIdx);
+        const timeStr = `${hour.toString().padStart(2, "0")}:${min
           .toString()
           .padStart(2, "0")}`;
-
-        setStatus((prev) => ({
-          ...prev,
-          time: formattedTime,
-          day: days[newDayIndex],
-        }));
-
-        return minutes;
+        setStatus((prev) => ({ ...prev, time: timeStr, day: days[newDayIdx] }));
+        return min;
       });
     }, 1000);
-
     return () => clearInterval(interval);
   }, [gameHours, dayIndex]);
 
   useEffect(() => {
-    const hungerInterval = setInterval(() => {
-      changeStatus({ hunger: -1 });
-    }, 5000);
+    const hungerInterval = setInterval(
+      () => changeStatus({ hunger: -1 }),
+      5000
+    );
     return () => clearInterval(hungerInterval);
   }, []);
 
   useEffect(() => {
-    const energyInterval = setInterval(() => {
-      changeStatus({ energy: -1 });
-    }, 15000);
+    const energyInterval = setInterval(
+      () => changeStatus({ energy: -1 }),
+      15000
+    );
     return () => clearInterval(energyInterval);
   }, []);
 
   useEffect(() => {
-    const hygieneInterval = setInterval(() => {
-      changeStatus({ hygiene: -1 });
-    }, 30000);
+    const hygieneInterval = setInterval(
+      () => changeStatus({ hygiene: -1 }),
+      30000
+    );
     return () => clearInterval(hygieneInterval);
   }, []);
 
   useEffect(() => {
-    const happinessCheck = setInterval(() => {
+    const happinessInterval = setInterval(() => {
       setStatus((prev) => {
-        const shouldDecrease =
-          prev.hunger < 20 || prev.energy < 20 || prev.hygiene < 20;
-        return shouldDecrease
+        const bad = prev.hunger < 20 || prev.energy < 20 || prev.hygiene < 20;
+        return bad
           ? { ...prev, happiness: Math.max(0, prev.happiness - 1) }
           : prev;
       });
     }, 5000);
-    return () => clearInterval(happinessCheck);
+    return () => clearInterval(happinessInterval);
   }, []);
 
   useEffect(() => {
@@ -211,13 +189,11 @@ export const GameStatusProvider = ({ children }: Props) => {
 
   useEffect(() => {
     const weatherInterval = setInterval(() => {
-      const shouldTrigger = Math.random() < 0.1;
-      if (shouldTrigger) {
-        alert("Cuaca buruk melanda! Energi berkurang 10 poin.");
+      const trigger = Math.random() < 0.1;
+      if (trigger) {
+        alert("Cuaca buruk melanda! Energi akan berkurang selama 5 detik.");
         changeStatus({ weather: "bad" });
-
         applyOverTime(changeStatus, { energy: -10 }, 5, "rain", updateActivity);
-
         setTimeout(() => {
           changeStatus({ weather: "clear" });
         }, 5000);
