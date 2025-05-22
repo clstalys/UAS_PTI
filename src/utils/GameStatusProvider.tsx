@@ -56,7 +56,15 @@ export const GameStatusProvider = ({ children }: Props) => {
   const [gameHours, setGameHours] = useState(6);
   const [dayIndex, setDayIndex] = useState(1);
   const [lastActivityTime, setLastActivityTime] = useState(Date.now());
-  const [inventory, setInventory] = useState<{ [key: string]: number }>({});
+  const [inventory, setInventory] = useState<{ [key: string]: number }>({
+    pencil: 1,
+    book: 1,
+    cosmetics: 1,
+    bracelet: 1,
+    camera: 1,
+    magnifier: 1,
+    toothbrush: 1,
+  });
 
   const changeStatus = (changes: Partial<GameStatus>) => {
     setStatus((prev) => {
@@ -101,11 +109,23 @@ export const GameStatusProvider = ({ children }: Props) => {
   };
 
   const useItem = (itemName: string): boolean => {
-    if ((inventory[itemName] || 0) > 0) {
-      setInventory((prev) => ({
-        ...prev,
-        [itemName]: prev[itemName] - 1,
-      }));
+    const isUnlimited = [
+      "pencil",
+      "book",
+      "cosmetics",
+      "bracelet",
+      "camera",
+      "magnifier",
+      "toothbrush"
+    ].includes(itemName);
+    
+    if ((inventory[itemName] || 0) > 0 || isUnlimited) {
+      if (!isUnlimited) {
+        setInventory((prev) => ({
+          ...prev,
+          [itemName]: prev[itemName] - 1,
+        }));
+      }
       return true;
     } else {
       alert(`Kamu tidak punya item "${itemName}"`);

@@ -45,7 +45,8 @@ export function getGameActivities(
   updateActivity,
   addItem,
   useItem,
-  navigate
+  navigate,
+  inventory
 ) {
   return {
     // Aktivitas Pantai
@@ -292,9 +293,15 @@ export function getGameActivities(
     },
     draw: () => {
       if (!useItem("pencil")) return;
+      if (inventory && inventory["picture"] >= 1) {
+        alert("Kamu sudah punya gambar dari kuil.");
+        return;
+      }
       applyOverTime(changeStatus, { happiness: 5 }, 5, "draw", updateActivity);
-      addItem("painting");
+      addItem("picture");
+      alert("Kamu menggambar sesuatu dengan pensil dan mendapatkan picture!");
     },
+
 
     // Aktivitas Danau
     takePhoto: () => {

@@ -8,7 +8,7 @@ import lake from "../components/background/lake.jpeg";
 
 const LakePage = () => {
   const { status, changeStatus, updateActivity, inventory, addItem, useItem } = useGameStatus();
-  const activities = getGameActivities(changeStatus, status, updateActivity, addItem, useItem);
+  const activities = getGameActivities(changeStatus, status, updateActivity, addItem, useItem, inventory);
   
   const getTimeClass = (timeStr) => {
     const [hours] = timeStr.split(":").map(Number);

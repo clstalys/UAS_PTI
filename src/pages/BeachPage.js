@@ -8,7 +8,7 @@ import beach from "../components/background/beach.jpeg";
 
 const BeachPage = () => {
   const { status, changeStatus, updateActivity, inventory, addItem, useItem } = useGameStatus();
-  const activities = getGameActivities(changeStatus, status, updateActivity, addItem, useItem);
+  const activities = getGameActivities(changeStatus, status, updateActivity, addItem, useItem, inventory);
   const navigate = useNavigate();
 
   const getTimeClass = (timeStr) => {
