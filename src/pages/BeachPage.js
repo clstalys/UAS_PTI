@@ -78,6 +78,7 @@ const BeachPage = () => {
 
         <div className="area" id="hotel">
           <h3>Hotel</h3>
+          <button onClick={activities.buyTicket}>Beli Tiket Hotel</button>
           <button onClick={activities.sleepHotel}>Tidur</button>
           <button onClick={activities.bathHotel}>Mandi</button>
         </div>

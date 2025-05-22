@@ -23,7 +23,7 @@ type GameStatusContextType = {
   changeStatus: (changes: Partial<GameStatus>) => void;
   updateActivity: (activity: string) => void;
   updateAvatar: (avatar: string) => void;
-  fastForwardActivity: () => void; 
+  fastForwardActivity: () => void;
   inventory: { [key: string]: number };
   addItem: (itemName: string) => void;
   useItem: (itemName: string) => boolean;
@@ -47,7 +47,7 @@ export const GameStatusProvider = ({ children }: Props) => {
     time: "06:00",
     day: "Senin",
     activity: "idle",
-    avatar: "bubu",
+    avatar: localStorage.getItem("playerCharacter") || "bubu",
   });
 
   const days = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
@@ -116,7 +116,7 @@ export const GameStatusProvider = ({ children }: Props) => {
   const fastForwardActivity = () => {
     setStatus((prev) => ({
       ...prev,
-      activity: "idle", 
+      activity: "idle",
     }));
     setLastActivityTime(Date.now());
   };
@@ -228,4 +228,3 @@ export const useGameStatus = (): GameStatusContextType => {
   }
   return context;
 };
-

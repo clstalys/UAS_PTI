@@ -313,7 +313,7 @@ body,
 
 #vending-machine {
   top: 55%;
-  left: 75%;
+  left: 70%;
 }
 
 #laut {
@@ -342,12 +342,12 @@ body,
 }
 
 #ruang-tamu {
-  top: 75%;
+  top: 70%;
   left: 70%;
 }
 
 #kamar-mandi {
-  top: 25%;
+  top: 20%;
   left: 65%;
 }
 
@@ -367,13 +367,13 @@ body,
 }
 
 #kabin {
-  top: 28%;
-  right: 10%;
+  top: 25%;
+  right: 20%;
 }
 
 #halaman-depan {
   top: 70%;
-  left: 40%;
+  left: 37%;
 }
 
 #ruang-utama {
@@ -382,6 +382,6 @@ body,
 }
 
 #taman {
-  bottom: 5%;
-  right: 10%;
+  bottom: 3%;
+  right: 15%;
 }

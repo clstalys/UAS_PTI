@@ -142,6 +142,16 @@ export function getGameActivities(
       if (!useItem("hotel_ticket")) return;
       applyOverTime(changeStatus, { hygiene: 15 }, 5, "bath", updateActivity);
     },
+    buyTicket: () => {
+      if (status.money >= 50000) {
+        changeStatus({ money: -50000 });
+        addItem("hotel_ticket");
+        alert("Tiket hotel dibeli seharga 50.000 dan ditambahkan ke item bar.");
+      } else {
+        alert("Uang kamu tidak cukup untuk membeli tiket hotel!");
+        return;
+      }
+    },
 
     // Aktivitas Rumah
     meTime: () => {

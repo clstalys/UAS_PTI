@@ -11,20 +11,17 @@ const ActivityBackground: React.FC<{ children: React.ReactNode }> = ({
 
   useEffect(() => {
     if (activity !== "idle" && avatar) {
-      const timeout = setTimeout(() => {
-        setShowFastForward(true);
-      }, 500);
+      const timeout = setTimeout(() => setShowFastForward(true), 500);
       return () => clearTimeout(timeout);
     } else {
       setShowFastForward(false);
     }
   }, [activity, avatar]);
 
-  if (activity === "idle" || !avatar) {
-    return <>{children}</>;
-  }
-
-  const backgroundImage = `/animation/${avatar}-${activity}.gif`;
+  const backgroundImage =
+    activity !== "idle" && avatar
+      ? `/animation/${avatar}-${activity}.gif`
+      : null;
 
   return (
     <div style={{ position: "relative", zIndex: 0 }}>
@@ -41,11 +38,14 @@ const ActivityBackground: React.FC<{ children: React.ReactNode }> = ({
             maxWidth: "100vw",
             maxHeight: "100vh",
             objectFit: "contain",
-            zIndex: -1,
+            zIndex: 5,
             pointerEvents: "none",
           }}
         />
       )}
+
+      <div style={{ position: "relative", zIndex: 1 }}>{children}</div>
+
       {showFastForward && (
         <button
           onClick={fastForwardActivity}
@@ -67,7 +67,6 @@ const ActivityBackground: React.FC<{ children: React.ReactNode }> = ({
           Fast Forward
         </button>
       )}
-      {children}
     </div>
   );
 };

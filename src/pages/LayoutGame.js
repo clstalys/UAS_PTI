@@ -5,6 +5,15 @@ import { getTimeClass } from "../utils/script";
 import { useGameStatus } from "../utils/GameStatusProvider";
 import "../styles/styleLayout.css";
 import gamelayout from "../components/background/gamelayout.jpg";
+import dudu from "../components/avatar/duduu.png";
+import bubu from "../components/avatar/bubu.png";
+import quby from "../components/avatar/quby.png";
+
+const avatarImages = {
+  dudu,
+  bubu,
+  quby,
+};
 
 const LayoutGame = () => {
   const { status } = useGameStatus();
@@ -92,13 +101,13 @@ const LayoutGame = () => {
             transform: "translate(-50%, -50%)",
             textAlign: "center",
             zIndex: 1000,
-            transition: "top 0.1s, left 0.1s", // biar mulus
+            transition: "top 0.1s, left 0.1s",
           }}
         >
           <div id="player-name">{playerName}</div>
           <img
             id="player-avatar"
-            src={playerCharacter}
+            src={avatarImages[playerCharacter] || ""}
             alt="Avatar"
             style={{ width: "100px" }}
           />

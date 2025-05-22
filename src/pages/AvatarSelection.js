@@ -7,18 +7,9 @@ import bubu from "../components/avatar/bubu.png";
 import quby from "../components/avatar/quby.png";
 
 const avatars = [
-  {
-    preview: dudu,
-    character: dudu,
-  },
-  {
-    preview: bubu,
-    character: bubu,
-  },
-  {
-    preview: quby,
-    character: quby,
-  },
+  { preview: dudu, character: dudu, name: "dudu" },
+  { preview: bubu, character: bubu, name: "bubu" },
+  { preview: quby, character: quby, name: "quby" },
 ];
 
 const AvatarSelection = () => {
@@ -27,6 +18,7 @@ const AvatarSelection = () => {
   const navigate = useNavigate();
 
   const selectedCharacter = avatars[selectedIndex].character;
+  const selectedName = avatars[selectedIndex].name;
 
   const handleAvatarClick = (index) => {
     setSelectedIndex(index);
@@ -35,7 +27,7 @@ const AvatarSelection = () => {
   const handleSubmit = () => {
     if (name.trim()) {
       localStorage.setItem("playerName", name);
-      localStorage.setItem("playerCharacter", selectedCharacter);
+      localStorage.setItem("playerCharacter", selectedName);
       navigate("/LayoutGame");
     } else {
       alert("Nama Tidak Boleh Kosong!");
