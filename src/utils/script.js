@@ -39,19 +39,8 @@ export function applyOverTime(
   }, interval);
 }
 
-export function getGameActivities(changeStatus, status, updateActivity, addItem, useItem, navigate)
+export function getGameActivities(changeStatus, status, updateActivity, addItem, useItem, navigate) {
   return {
-    //item 
-    collectLotus: () => {
-      applyOverTime(
-        changeStatus,
-        { happiness: 5, hygiene: -10, energy: -5 },
-        5,
-        "flora1",
-        updateActivity
-      );
-      addItem("Lotus Flower");
-    },
     // Aktivitas Pantai
     visitHotel: () => {
       if (status.inventory?.hotel_ticket) {
@@ -59,7 +48,6 @@ export function getGameActivities(changeStatus, status, updateActivity, addItem,
         navigate("/beach");
         return;
       }
-
       if (status.money >= 100000) {
         changeStatus({ money: -100000 });
         addItem("hotel_ticket");
@@ -355,3 +343,4 @@ export function getGameActivities(changeStatus, status, updateActivity, addItem,
       addItem("rose");
     },
   };
+}
