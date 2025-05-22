@@ -50,22 +50,19 @@ export function getGameActivities(
   return {
     // Aktivitas Pantai
     visitHotel: () => {
-      if (status.inventory?.hotel_ticket) {
-        alert("Kamu sudah memiliki tiket hotel.");
-        navigate("/beach");
-        return;
+      if (!useItem("hotel_ticket")) {
+        if (status.money >= 100000) {
+          changeStatus({ money: -100000 });
+          addItem("hotel_ticket");
+          alert("Tiket hotel dibeli seharga Rp100.000 dan ditambahkan ke item bar.");
+        } else {
+          alert("Uang kamu tidak cukup untuk membeli tiket hotel!");
+          return;
+        }
       }
-      if (status.money >= 100000) {
-        changeStatus({ money: -100000 });
-        addItem("hotel_ticket");
-        alert(
-          "Tiket hotel dibeli seharga Rp100.000 dan ditambahkan ke item bar."
-        );
-        navigate("/beach");
-      } else {
-        alert("Uang kamu tidak cukup untuk membeli tiket hotel!");
-      }
+      navigate("/beach");
     },
+
     playSand: () => {
       applyOverTime(
         changeStatus,

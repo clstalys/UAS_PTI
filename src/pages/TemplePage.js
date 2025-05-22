@@ -7,8 +7,8 @@ import { useNavigate } from "react-router-dom";
 import kuil from "../components/background/kuil.jpg";
 
 const TemplePage = () => {
-  const { status, changeStatus, updateActivity } = useGameStatus();
-  const activities = getGameActivities(changeStatus, status, updateActivity);
+  const { status, changeStatus, updateActivity, inventory, addItem, useItem } = useGameStatus();
+  const activities = getGameActivities(changeStatus, status, updateActivity, addItem, useItem);
   
   const getTimeClass = (timeStr) => {
     const [hours] = timeStr.split(":").map(Number);

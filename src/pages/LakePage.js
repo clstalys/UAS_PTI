@@ -7,8 +7,8 @@ import { useNavigate } from "react-router-dom";
 import lake from "../components/background/lake.jpeg";
 
 const LakePage = () => {
-  const { status, changeStatus, updateActivity } = useGameStatus();
-  const activities = getGameActivities(changeStatus, status, updateActivity);
+  const { status, changeStatus, updateActivity, inventory, addItem, useItem } = useGameStatus();
+  const activities = getGameActivities(changeStatus, status, updateActivity, addItem, useItem);
   
   const getTimeClass = (timeStr) => {
     const [hours] = timeStr.split(":").map(Number);
