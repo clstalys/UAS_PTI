@@ -236,7 +236,7 @@ export function getGameActivities(changeStatus, status, updateActivity, addItem,
         "flora1",
         updateActivity
       );
-      addItem("pakis");
+      addItem("semanggi");
     },
     enjoyNature: () => {
       applyOverTime(
