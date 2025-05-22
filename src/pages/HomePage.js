@@ -29,7 +29,6 @@ const activities = getGameActivities(changeStatus, status, updateActivity, addIt
     });
   }, []);
 
-
   useEffect(() => {
     const { hunger, happiness, energy, hygiene } = status;
     if (hunger <= 0 || happiness <= 0 || energy <= 0 || hygiene <= 0) {
