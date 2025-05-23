@@ -8,8 +8,6 @@ import React, {
 import { useNavigate } from "react-router-dom";
 import { applyOverTime } from "./script";
 
-// Types
-
 type GameStatus = {
   hunger: number;
   happiness: number;
@@ -70,8 +68,6 @@ export const GameStatusProvider = ({ children }: Props) => {
     magnifier: 1,
     toothbrush: 1,
   });
-
-  // Core Status Functions
 
   const changeStatus = (changes: Partial<GameStatus>) => {
     setStatus((prev) => {
@@ -145,8 +141,6 @@ export const GameStatusProvider = ({ children }: Props) => {
     }
   };
 
-  // Game Time Simulation
-
   useEffect(() => {
     const interval = setInterval(() => {
       setGameMinutes((prev) => {
@@ -173,7 +167,7 @@ export const GameStatusProvider = ({ children }: Props) => {
 
         return min;
       });
-    }, 50); // Simulasi waktu cepat
+    }, 1000);
     return () => clearInterval(interval);
   }, [gameHours, dayIndex]);
 

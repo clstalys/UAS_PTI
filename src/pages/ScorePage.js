@@ -2,8 +2,7 @@ import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useGameStatus } from "../utils/GameStatusProvider";
 import { calculateDailyScore } from "../utils/scoreUtils";
-import '../styles/ScorePage';
-
+import "../styles/ScorePage.css";
 
 const allItems = [
   "pencil",
@@ -30,7 +29,7 @@ const ScorePage = () => {
     updateActivity,
     fastForwardActivity,
   } = useGameStatus();
-console.log("SCORE PAGE MOUNTED", status?.time);
+  console.log("SCORE PAGE MOUNTED", status?.time);
 
   const [scoreData, setScoreData] = useState(null);
   const navigate = useNavigate();
@@ -43,7 +42,6 @@ console.log("SCORE PAGE MOUNTED", status?.time);
       activities: status.activitiesDone || [],
     });
 
-    // ✅ Hitung skor item di sini
     const collected = status.itemsCollected || [];
     const specialItem = "hotel_ticket";
 
@@ -55,7 +53,7 @@ console.log("SCORE PAGE MOUNTED", status?.time);
         itemScore += 2;
       }
     });
-    itemScore = Math.min(itemScore, 30); // max 30 poin
+    itemScore = Math.min(itemScore, 30);
 
     result.details.itemScore = itemScore;
     result.score =
@@ -78,7 +76,9 @@ console.log("SCORE PAGE MOUNTED", status?.time);
   return (
     <div className="score-page">
       <h1>Skor Hari Ini</h1>
-      <h2>{status.day}, {status.time}</h2>
+      <h2>
+        {status.day}, {status.time}
+      </h2>
 
       <div className="score-summary">
         <div className="score-row">
