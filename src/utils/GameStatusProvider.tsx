@@ -7,6 +7,7 @@ import React, {
 } from "react";
 import { useNavigate } from "react-router-dom";
 import { applyOverTime } from "./script";
+import { useLocation } from "react-router-dom";
 
 type GameStatus = {
   hunger: number;
@@ -39,6 +40,7 @@ const GameStatusContext = createContext<GameStatusContextType | undefined>(
 type Props = { children: ReactNode };
 
 export const GameStatusProvider = ({ children }: Props) => {
+  const location = useLocation();
   const navigate = useNavigate();
   const [status, setStatus] = useState<GameStatus>({
     hunger: 50,
@@ -230,18 +232,22 @@ export const GameStatusProvider = ({ children }: Props) => {
 
   useEffect(() => {
     const weatherInterval = setInterval(() => {
+      if (["/gameover", "/finalscore"].includes(location.pathname)) return;
+
       const trigger = Math.random() < 0.1;
       if (trigger) {
         alert("Cuaca buruk melanda! Energi akan berkurang selama 5 detik.");
         changeStatus({ weather: "bad" });
         applyOverTime(changeStatus, { energy: -10 }, 5, "rain", updateActivity);
+
         setTimeout(() => {
           changeStatus({ weather: "clear" });
         }, 5000);
       }
     }, 20000);
+
     return () => clearInterval(weatherInterval);
-  }, []);
+  }, [location.pathname]);
 
   return (
     <GameStatusContext.Provider

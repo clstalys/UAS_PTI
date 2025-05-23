@@ -5,7 +5,12 @@ import "../styles/gameover.css";
 import gameover from "../components/background/gameover.png";
 
 const GameOverPage = () => {
-  const { status } = useGameStatus();
+  const { changeStatus } = useGameStatus();
+
+  useEffect(() => {
+    changeStatus({ weather: "clear", activity: "idle" });
+  }, []);
+
   const navigate = useNavigate();
 
   const restartGame = () => {

@@ -1,11 +1,25 @@
 import React, { useEffect, useState } from "react";
 import { useGameStatus } from "./GameStatusProvider";
+import { useLocation } from "react-router-dom";
 
 const ActivityBackground: React.FC<{ children: React.ReactNode }> = ({
   children,
 }) => {
   const { status, fastForwardActivity } = useGameStatus();
   const { activity = "idle", avatar, weather } = status;
+  const location = useLocation();
+
+  const hideGif = ["/gameover", "/finalscore"].includes(location.pathname);
+
+  const activityGif =
+    !hideGif && activity !== "idle" && avatar
+      ? `/animation/${avatar}-${activity}.gif`
+      : null;
+
+  const weatherGif =
+    !hideGif && weather === "bad" && avatar
+      ? `/animation/${avatar}-rain.gif`
+      : null;
 
   const [showFastForward, setShowFastForward] = useState(false);
 
@@ -18,17 +32,11 @@ const ActivityBackground: React.FC<{ children: React.ReactNode }> = ({
     }
   }, [activity, avatar]);
 
-  const backgroundImage =
-    activity !== "idle" && avatar
-      ? `/animation/${avatar}-${activity}.gif`
-      : null;
-
   return (
     <div style={{ position: "relative", zIndex: 0 }}>
-      {/* Activity GIF */}
-      {backgroundImage && (
+      {activityGif && (
         <img
-          src={backgroundImage}
+          src={activityGif}
           alt={`${avatar} ${activity}`}
           style={{
             position: "fixed",
@@ -44,17 +52,17 @@ const ActivityBackground: React.FC<{ children: React.ReactNode }> = ({
         />
       )}
 
-      {status.weather === "bad" && status.avatar && (
+      {weatherGif && (
         <img
-          src={`/animation/${status.avatar}-rain.gif`}
+          src={weatherGif}
           alt="Rain"
           style={{
             position: "fixed",
             top: "50%",
             left: "50%",
             transform: "translate(-50%, -50%)",
-            height: "100vh",
-            width: "100vw",
+            height: "60vh",
+            width: "60vw",
             objectFit: "contain",
             zIndex: 6,
             pointerEvents: "none",

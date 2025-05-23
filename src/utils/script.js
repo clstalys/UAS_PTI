@@ -165,6 +165,7 @@ export function getGameActivities(
 
         changeStatus({ money: -15000 });
         addItem("swimsuit");
+        alert("Apakah kamu mau membeli swimsuit?");
         alert("Swimsuit dibeli seharga 15.000 dan ditambahkan ke item bar.");
         return;
       }
@@ -393,7 +394,13 @@ export function getGameActivities(
       });
     },
     climbMountain: () => {
-      applyOverTime(changeStatus, { energy: -20, hygiene: -10 }, 10, "climb");
+      applyOverTime(
+        changeStatus,
+        { energy: -20, hygiene: -10 },
+        10,
+        "climb",
+        updateActivity
+      );
       changeStatus((prev) => {
         if ((prev.activitiesDone || []).includes("climbMountain")) return prev;
         return {

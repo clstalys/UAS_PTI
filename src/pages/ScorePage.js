@@ -32,6 +32,11 @@ const ScorePage = () => {
   console.log("SCORE PAGE MOUNTED", status?.time);
 
   const [scoreData, setScoreData] = useState(null);
+
+  useEffect(() => {
+    changeStatus({ weather: "clear", activity: "idle" }); //biar gif aktivitas sm cuaca buruk ga muncul di page inii
+  }, []);
+
   const navigate = useNavigate();
 
   useEffect(() => {
