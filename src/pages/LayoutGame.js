@@ -15,13 +15,28 @@ const avatarImages = {
   quby,
 };
 
+const buttonZones = {
+  HomePage: { top: 45, left: 10 },
+  BeachPage: { top: 25, left: 10 },
+  MountainPage: { top: 20, left: 90 },
+  TemplePage: { top: 80, left: 90 },
+  LakePage: { top: 50, left: 50 },
+};
+
+const isNear = (a, b, threshold = 5) => {
+  return (
+    Math.abs(a.top - b.top) < threshold && Math.abs(a.left - b.left) < threshold
+  );
+};
+
 const LayoutGame = () => {
   const { status, inventory } = useGameStatus();
   const playerName = localStorage.getItem("playerName");
   const playerCharacter = localStorage.getItem("playerCharacter");
   const navigate = useNavigate();
 
-  const [position, setPosition] = useState({ top: 46, left: 50 });
+  const [position, setPosition] = useState({ top: 10, left: 10 });
+  const [hasMoved, setHasMoved] = useState(false);
 
   useEffect(() => {
     const { hunger, happiness, energy, hygiene } = status;
@@ -32,6 +47,8 @@ const LayoutGame = () => {
   }, [status, navigate]);
 
   const moveAvatar = (dir) => {
+    setHasMoved(true);
+
     setPosition((prev) => {
       const moveAmount = 0.5;
       let newTop = prev.top;
@@ -70,6 +87,16 @@ const LayoutGame = () => {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, []);
 
+  useEffect(() => {
+    if (!hasMoved) return;
+    for (const [page, coords] of Object.entries(buttonZones)) {
+      if (isNear(position, coords)) {
+        navigate(`/${page}`);
+        break;
+      }
+    }
+  }, [position, navigate, hasMoved]);
+
   return (
     <div
       className={getTimeClass(status.time)}
@@ -107,7 +134,6 @@ const LayoutGame = () => {
                 </li>
               ))}
           </ul>
-
         )}
       </div>
 
