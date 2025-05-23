@@ -1,17 +1,17 @@
 import React, { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { useGameStatus } from "../utils/GameStatusProvider";
+import { getTimeClass } from "../utils/script";
 import "../styles/gameover.css";
 import gameover from "../components/background/gameover.png";
 
 const GameOverPage = () => {
-  const { changeStatus } = useGameStatus();
+  const { status, changeStatus } = useGameStatus(); // ✅ tambahkan status
+  const navigate = useNavigate();
 
   useEffect(() => {
     changeStatus({ weather: "clear", activity: "idle" });
-  }, []);
-
-  const navigate = useNavigate();
+  }, [changeStatus]);
 
   const restartGame = () => {
     navigate("/");
@@ -21,17 +21,9 @@ const GameOverPage = () => {
     alert("Terima kasih telah bermain!");
   };
 
-  const getTimeClass = (timeStr) => {
-    const [hours] = timeStr.split(":").map(Number);
-    if (hours >= 6 && hours < 12) return "morning";
-    if (hours >= 12 && hours < 16) return "afternoon";
-    if (hours >= 16 && hours < 18) return "evening";
-    return "night";
-  };
-
   return (
     <div
-      className={getTimeClass(status.time)}
+      className={getTimeClass(status?.time)}
       style={{
         backgroundImage: `url(${gameover})`,
         backgroundSize: "cover",

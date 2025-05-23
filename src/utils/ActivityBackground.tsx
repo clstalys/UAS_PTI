@@ -12,7 +12,10 @@ const ActivityBackground: React.FC<{ children: React.ReactNode }> = ({
   const hideGif = ["/gameover", "/finalscore"].includes(location.pathname);
 
   const activityGif =
-    !hideGif && activity !== "idle" && avatar
+    !hideGif &&
+    activity !== "idle" &&
+    avatar &&
+    !(activity === "rain" && weather === "bad")
       ? `/animation/${avatar}-${activity}.gif`
       : null;
 
@@ -61,8 +64,8 @@ const ActivityBackground: React.FC<{ children: React.ReactNode }> = ({
             top: "50%",
             left: "50%",
             transform: "translate(-50%, -50%)",
-            height: "60vh",
-            width: "60vw",
+            height: "70vh",
+            width: "70vw",
             objectFit: "contain",
             zIndex: 6,
             pointerEvents: "none",

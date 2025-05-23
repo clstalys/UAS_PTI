@@ -232,7 +232,16 @@ export const GameStatusProvider = ({ children }: Props) => {
 
   useEffect(() => {
     const weatherInterval = setInterval(() => {
-      if (["/gameover", "/finalscore"].includes(location.pathname)) return;
+      const allowedPaths = [
+        "/LayoutGame",
+        "/HomePage",
+        "/BeachPage",
+        "/MountainPage",
+        "/LakePage",
+        "/TemplePage",
+      ];
+
+      if (!allowedPaths.includes(location.pathname)) return;
 
       const trigger = Math.random() < 0.1;
       if (trigger) {

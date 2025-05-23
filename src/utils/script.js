@@ -1,7 +1,9 @@
 import { useEffect, useState } from "react";
 
 export function getTimeClass(timeStr) {
-  const [hours] = timeStr.split(":").map(Number);
+  if (!timeStr || typeof timeStr !== "string") return "";
+  const [hoursStr] = timeStr.split(":");
+  const hours = Number(hoursStr);
   if (hours >= 6 && hours < 12) return "morning";
   if (hours >= 12 && hours < 16) return "afternoon";
   if (hours >= 16 && hours < 18) return "evening";
