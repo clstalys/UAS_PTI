@@ -32,6 +32,7 @@ type GameStatusContextType = {
   inventory: { [key: string]: number };
   addItem: (itemName: string) => void;
   useItem: (itemName: string) => boolean;
+  resetStatus: () => void;
 };
 
 const GameStatusContext = createContext<GameStatusContextType | undefined>(
@@ -99,6 +100,37 @@ export const GameStatusProvider = ({ children }: Props) => {
 
   const updateAvatar = (avatar: string) => {
     setStatus((prev) => ({ ...prev, avatar }));
+  };
+
+  const resetStatus = () => {
+    setStatus({
+      hunger: 50,
+      happiness: 50,
+      energy: 50,
+      hygiene: 50,
+      money: 150000,
+      time: "06:00",
+      day: "Senin",
+      activity: "idle",
+      avatar: localStorage.getItem("playerCharacter") || "bubu",
+      weather: "clear",
+      hasDrawn: false,
+    });
+
+    setInventory({
+      pencil: 1,
+      book: 1,
+      cosmetics: 1,
+      bracelet: 1,
+      camera: 1,
+      magnifier: 1,
+      toothbrush: 1,
+    });
+
+    setGameMinutes(0);
+    setGameHours(6);
+    setDayIndex(1);
+    setLastActivityTime(Date.now());
   };
 
   const fastForwardActivity = () => {
@@ -269,6 +301,7 @@ export const GameStatusProvider = ({ children }: Props) => {
         inventory,
         addItem,
         useItem,
+        resetStatus,
       }}
     >
       {children}

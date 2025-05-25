@@ -30,21 +30,34 @@ const isNear = (a, b, threshold = 5) => {
 };
 
 const LayoutGame = () => {
-  const { status, inventory } = useGameStatus();
+  const { status, inventory, resetStatus } = useGameStatus();
   const playerName = localStorage.getItem("playerName");
   const playerCharacter = localStorage.getItem("playerCharacter");
+  const [isInitialized, setIsInitialized] = useState(false);
   const navigate = useNavigate();
 
   const [position, setPosition] = useState({ top: 10, left: 10 });
   const [hasMoved, setHasMoved] = useState(false);
 
   useEffect(() => {
-    const { hunger, happiness, energy, hygiene } = status;
-    if (hunger <= 0 || happiness <= 0 || energy <= 0 || hygiene <= 0) {
-      alert("Karakter kamu telah mati!");
-      navigate("/gameover");
+    if (localStorage.getItem("newGame") === "true") {
+      resetStatus();
+      localStorage.setItem("newGame", "false");
+      setIsInitialized(true);
+    } else {
+      setIsInitialized(true);
     }
-  }, [status, navigate]);
+  }, []);
+
+  useEffect(() => {
+  if (!isInitialized) return;
+
+const { hunger, happiness, energy, hygiene } = status;
+  if (hunger <= 0 || happiness <= 0 || energy <= 0 || hygiene <= 0) {
+    alert("Karakter kamu telah mati!");
+    navigate("/gameover");
+  }
+}, [status, navigate, isInitialized]);
 
   const moveAvatar = (dir) => {
     setHasMoved(true);

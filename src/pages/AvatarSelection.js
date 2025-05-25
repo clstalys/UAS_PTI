@@ -28,6 +28,7 @@ const AvatarSelection = () => {
     if (name.trim()) {
       localStorage.setItem("playerName", name);
       localStorage.setItem("playerCharacter", selectedName);
+      localStorage.setItem("newGame", "true");
       navigate("/LayoutGame");
     } else {
       alert("Nama Tidak Boleh Kosong!");

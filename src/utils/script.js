@@ -420,6 +420,7 @@ export function getGameActivities(
         "flora1",
         updateActivity
       );
+      addItem("semanggi");
       changeStatus((prev) => {
         if ((prev.activitiesDone || []).includes("collectFlora")) return prev;
         return {
