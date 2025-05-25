@@ -5,9 +5,8 @@ import React, {
   useEffect,
   ReactNode,
 } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 import { applyOverTime } from "./script";
-import { useLocation } from "react-router-dom";
 
 type GameStatus = {
   hunger: number;
@@ -17,10 +16,12 @@ type GameStatus = {
   money: number;
   time: string;
   day: string;
-  activity?: string;
+  activity: string;
   avatar: string;
-  weather?: string;
-  hasDrawn?: boolean;
+  weather: string;
+  hasDrawn: boolean;
+  activitiesDone?: string[];
+  placesVisited?: string[];
 };
 
 type GameStatusContextType = {
@@ -33,11 +34,61 @@ type GameStatusContextType = {
   addItem: (itemName: string) => void;
   useItem: (itemName: string) => boolean;
   resetStatus: () => void;
+  isFastForwarded: boolean;
+  moveAvatar: (dir: "up" | "down" | "left" | "right") => void;
+  position: { top: number; left: number };
 };
 
 const GameStatusContext = createContext<GameStatusContextType | undefined>(
   undefined
 );
+
+const activityEffects: {
+  [key: string]: {
+    status: Partial<GameStatus>;
+    duration: number;
+  };
+} = {
+  playsand: { status: { happiness: 10, hygiene: -10 }, duration: 5 },
+  sunbathe: { status: { energy: 10, hygiene: -5 }, duration: 5 },
+  sightseeing: { status: { happiness: 10 }, duration: 5 },
+  drink: { status: { hunger: 3 }, duration: 3 },
+  eat: { status: { hunger: 5 }, duration: 5 },
+  swim: { status: { hygiene: -10, energy: -20, happiness: 10 }, duration: 10 },
+  sleep: { status: { energy: 20 }, duration: 10 },
+  bath: { status: { hygiene: 15 }, duration: 5 },
+  metime: { status: { happiness: 5 }, duration: 5 },
+  watch: { status: { happiness: 5 }, duration: 5 },
+  makeup: { status: { hygiene: 5 }, duration: 5 },
+  playGame: { status: { happiness: 10, energy: -5 }, duration: 5 },
+  workout: { status: { energy: -10, hygiene: -5, hunger: -5 }, duration: 5 },
+  brushteeth: { status: { hygiene: 5 }, duration: 5 },
+  cook: { status: { energy: -5 }, duration: 5 },
+  bento: { status: { hunger: 15 }, duration: 5 },
+  clean: { status: { hygiene: 10, energy: -5 }, duration: 5 },
+  camping: {
+    status: { happiness: 10, hygiene: -10, money: -25000 },
+    duration: 10,
+  },
+  climb: { status: { energy: -20, hygiene: -10 }, duration: 10 },
+  flora1: { status: { happiness: 5, hygiene: -10, energy: -5 }, duration: 5 },
+  nature: { status: { happiness: 10 }, duration: 5 },
+  meditate: { status: { happiness: 5, energy: 15 }, duration: 5 },
+  cleanTemple: {
+    status: { hygiene: 10, money: 10000, energy: -10 },
+    duration: 5,
+  },
+  bel: { status: { energy: -2 }, duration: 2 },
+  pray: { status: { happiness: 10, energy: 5 }, duration: 5 },
+  draw: { status: { happiness: 5 }, duration: 5 },
+  photo: { status: { happiness: 3 }, duration: 3 },
+  picnic: { status: { happiness: 10, hunger: 10, hygiene: -10 }, duration: 10 },
+  boat: { status: { happiness: 10, hygiene: -5 }, duration: 5 },
+  duck: { status: { happiness: 10, hygiene: -5 }, duration: 5 },
+  book: { status: { energy: 10, hunger: -5 }, duration: 5 },
+  flora2: { status: { happiness: 5, hygiene: -10, energy: -5 }, duration: 5 },
+};
+
 type Props = { children: ReactNode };
 
 export const GameStatusProvider = ({ children }: Props) => {
@@ -55,8 +106,12 @@ export const GameStatusProvider = ({ children }: Props) => {
     avatar: localStorage.getItem("playerCharacter") || "bubu",
     weather: "clear",
     hasDrawn: false,
+    activitiesDone: [],
+    placesVisited: [],
   });
 
+  const [isFastForwarded, setIsFastForwarded] = useState(false);
+  const [position, setPosition] = useState({ top: 10, left: 10 });
   const days = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
   const [gameMinutes, setGameMinutes] = useState(0);
   const [gameHours, setGameHours] = useState(6);
@@ -115,6 +170,8 @@ export const GameStatusProvider = ({ children }: Props) => {
       avatar: localStorage.getItem("playerCharacter") || "bubu",
       weather: "clear",
       hasDrawn: false,
+      activitiesDone: [],
+      placesVisited: [],
     });
 
     setInventory({
@@ -131,9 +188,16 @@ export const GameStatusProvider = ({ children }: Props) => {
     setGameHours(6);
     setDayIndex(1);
     setLastActivityTime(Date.now());
+    setPosition({ top: 10, left: 10 });
   };
 
   const fastForwardActivity = () => {
+    const currentActivity = status.activity || "";
+    const effect = activityEffects[currentActivity];
+    if (effect) {
+      changeStatus(effect.status);
+    }
+    setIsFastForwarded(true);
     setStatus((prev) => ({ ...prev, activity: "idle" }));
     setLastActivityTime(Date.now());
   };
@@ -157,11 +221,7 @@ export const GameStatusProvider = ({ children }: Props) => {
       "swimsuit",
     ].includes(itemName);
 
-    if (isUnlimited) {
-      if (inventory[itemName] >= 1) return true;
-      alert(`Kamu tidak punya item "${itemName}"`);
-      return false;
-    }
+    if (isUnlimited && inventory[itemName] >= 1) return true;
 
     if ((inventory[itemName] || 0) > 0) {
       setInventory((prev) => ({
@@ -170,10 +230,47 @@ export const GameStatusProvider = ({ children }: Props) => {
       }));
       return true;
     } else {
-      alert(`Kamu tidak punya item "${itemName}"`);
+      alert('Kamu tidak punya item "${itemName}"');
       return false;
     }
   };
+
+  const moveAvatar = (dir: "up" | "down" | "left" | "right") => {
+    setPosition((prev) => {
+      const moveAmount = 0.5;
+      let newTop = prev.top;
+      let newLeft = prev.left;
+
+      switch (dir) {
+        case "up":
+          newTop = Math.max(0, prev.top - moveAmount);
+          break;
+        case "down":
+          newTop = Math.min(90, prev.top + moveAmount);
+          break;
+        case "left":
+          newLeft = Math.max(0, prev.left - moveAmount);
+          break;
+        case "right":
+          newLeft = Math.min(90, prev.left + moveAmount);
+          break;
+      }
+
+      return { top: newTop, left: newLeft };
+    });
+  };
+
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "ArrowUp") moveAvatar("up");
+      else if (e.key === "ArrowDown") moveAvatar("down");
+      else if (e.key === "ArrowLeft") moveAvatar("left");
+      else if (e.key === "ArrowRight") moveAvatar("right");
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, []);
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -213,7 +310,6 @@ export const GameStatusProvider = ({ children }: Props) => {
     }
   }, [status.time, navigate]);
 
-  // Penurunan status berkala
   useEffect(() => {
     const hungerInterval = setInterval(
       () => changeStatus({ hunger: -1 }),
@@ -302,6 +398,9 @@ export const GameStatusProvider = ({ children }: Props) => {
         addItem,
         useItem,
         resetStatus,
+        isFastForwarded,
+        moveAvatar,
+        position,
       }}
     >
       {children}
