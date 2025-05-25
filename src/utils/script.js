@@ -172,12 +172,6 @@ export function getGameActivities(
         return;
       }
 
-      if (status.money < 25000) {
-        alert("Uang kamu tidak cukup untuk berenang!");
-        return;
-      }
-
-      changeStatus({ money: -25000 });
       applyOverTime(
         changeStatus,
         { hygiene: -10, energy: -20, happiness: 10 },
