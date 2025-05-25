@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import StatusBar from "../UI/statusBar";
 import { getTimeClass } from "../utils/script";
@@ -15,49 +15,29 @@ const avatarImages = {
   quby,
 };
 
-const buttonZones = {
-  HomePage: { top: 45, left: 10 },
-  BeachPage: { top: 25, left: 10 },
-  MountainPage: { top: 20, left: 90 },
-  TemplePage: { top: 80, left: 90 },
-  LakePage: { top: 50, left: 50 },
-};
-
-const isNear = (a, b, threshold = 5) => {
-  return (
-    Math.abs(a.top - b.top) < threshold && Math.abs(a.left - b.left) < threshold
-  );
-};
-
 const LayoutGame = () => {
-  const { status, inventory, resetStatus } = useGameStatus();
+  const { status, inventory } = useGameStatus();
   const playerName = localStorage.getItem("playerName");
   const playerCharacter = localStorage.getItem("playerCharacter");
-  const [isInitialized, setIsInitialized] = useState(false);
   const navigate = useNavigate();
 
   const [position, setPosition] = useState({ top: 10, left: 10 });
   const [hasMoved, setHasMoved] = useState(false);
 
+  const avatarRef = useRef(null);
+  const homeRef = useRef(null);
+  const beachRef = useRef(null);
+  const lakeRef = useRef(null);
+  const mountainRef = useRef(null);
+  const templeRef = useRef(null);
+
   useEffect(() => {
-    if (localStorage.getItem("newGame") === "true") {
-      resetStatus();
-      localStorage.setItem("newGame", "false");
-      setIsInitialized(true);
-    } else {
-      setIsInitialized(true);
+    const { hunger, happiness, energy, hygiene } = status;
+    if (hunger <= 0 || happiness <= 0 || energy <= 0 || hygiene <= 0) {
+      alert("Karakter kamu telah mati!");
+      navigate("/gameover");
     }
-  }, []);
-
-  useEffect(() => {
-  if (!isInitialized) return;
-
-const { hunger, happiness, energy, hygiene } = status;
-  if (hunger <= 0 || happiness <= 0 || energy <= 0 || hygiene <= 0) {
-    alert("Karakter kamu telah mati!");
-    navigate("/gameover");
-  }
-}, [status, navigate, isInitialized]);
+  }, [status, navigate]);
 
   const moveAvatar = (dir) => {
     setHasMoved(true);
@@ -101,14 +81,38 @@ const { hunger, happiness, energy, hygiene } = status;
   }, []);
 
   useEffect(() => {
-    if (!hasMoved) return;
-    for (const [page, coords] of Object.entries(buttonZones)) {
-      if (isNear(position, coords)) {
-        navigate(`/${page}`);
-        break;
+    const checkProximity = () => {
+      const avatarRect = avatarRef.current?.getBoundingClientRect();
+      if (!avatarRect) return;
+
+      const locations = [
+        { ref: homeRef, url: "/HomePage" },
+        { ref: beachRef, url: "/BeachPage" },
+        { ref: lakeRef, url: "/LakePage" },
+        { ref: mountainRef, url: "/MountainPage" },
+        { ref: templeRef, url: "/TemplePage" },
+      ];
+
+      for (const loc of locations) {
+        const elRect = loc.ref.current?.getBoundingClientRect();
+        if (!elRect) continue;
+
+        const isNear =
+          Math.abs(avatarRect.left - elRect.left) < 50 &&
+          Math.abs(avatarRect.top - elRect.top) < 50;
+
+        if (isNear) {
+          // Simulasikan animasi avatar masuk dulu baru navigate
+          setTimeout(() => {
+            navigate(loc.url);
+          }, 200);
+          break;
+        }
       }
-    }
-  }, [position, navigate, hasMoved]);
+    };
+
+    checkProximity();
+  }, [position]);
 
   return (
     <div
@@ -164,6 +168,7 @@ const { hunger, happiness, energy, hygiene } = status;
         >
           <div id="player-name">{playerName}</div>
           <img
+            ref={avatarRef}
             id="player-avatar"
             src={avatarImages[playerCharacter] || ""}
             alt="Avatar"
@@ -203,19 +208,39 @@ const { hunger, happiness, energy, hygiene } = status;
       </div>
 
       <div className="nav-buttons">
-        <button id="btn-home" onClick={() => navigate("/HomePage")}>
+        <button
+          id="btn-home"
+          ref={homeRef}
+          onClick={() => navigate("/HomePage")}
+        >
           Rumah
         </button>
-        <button id="btn-beach" onClick={() => navigate("/BeachPage")}>
+        <button
+          id="btn-beach"
+          ref={beachRef}
+          onClick={() => navigate("/BeachPage")}
+        >
           Pantai
         </button>
-        <button id="btn-mountain" onClick={() => navigate("/MountainPage")}>
+        <button
+          id="btn-mountain"
+          ref={mountainRef}
+          onClick={() => navigate("/MountainPage")}
+        >
           Gunung
         </button>
-        <button id="btn-temple" onClick={() => navigate("/TemplePage")}>
+        <button
+          id="btn-temple"
+          ref={templeRef}
+          onClick={() => navigate("/TemplePage")}
+        >
           Kuil
         </button>
-        <button id="btn-lake" onClick={() => navigate("/LakePage")}>
+        <button
+          id="btn-lake"
+          ref={lakeRef}
+          onClick={() => navigate("/LakePage")}
+        >
           Danau
         </button>
       </div>

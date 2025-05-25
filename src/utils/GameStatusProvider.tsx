@@ -5,9 +5,8 @@ import React, {
   useEffect,
   ReactNode,
 } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 import { applyOverTime } from "./script";
-import { useLocation } from "react-router-dom";
 
 type GameStatus = {
   hunger: number;
@@ -17,10 +16,10 @@ type GameStatus = {
   money: number;
   time: string;
   day: string;
-  activity?: string;
+  activity: string;
   avatar: string;
-  weather?: string;
-  hasDrawn?: boolean;
+  weather: string;
+  hasDrawn: boolean;
 };
 
 type GameStatusContextType = {
@@ -33,16 +32,27 @@ type GameStatusContextType = {
   addItem: (itemName: string) => void;
   useItem: (itemName: string) => boolean;
   resetStatus: () => void;
+  isFastForwarded: boolean;
 };
 
 const GameStatusContext = createContext<GameStatusContextType | undefined>(
   undefined
 );
+
 type Props = { children: ReactNode };
 
 export const GameStatusProvider = ({ children }: Props) => {
-  const location = useLocation();
   const navigate = useNavigate();
+  const location = useLocation();
+
+  const [gameMinutes, setGameMinutes] = useState(0);
+  const [gameHours, setGameHours] = useState(6);
+  const [dayIndex, setDayIndex] = useState(1);
+  const [lastActivityTime, setLastActivityTime] = useState(Date.now());
+  const [isFastForwarded, setIsFastForwarded] = useState(false);
+
+  const days = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
+
   const [status, setStatus] = useState<GameStatus>({
     hunger: 50,
     happiness: 50,
@@ -57,11 +67,6 @@ export const GameStatusProvider = ({ children }: Props) => {
     hasDrawn: false,
   });
 
-  const days = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
-  const [gameMinutes, setGameMinutes] = useState(0);
-  const [gameHours, setGameHours] = useState(6);
-  const [dayIndex, setDayIndex] = useState(1);
-  const [lastActivityTime, setLastActivityTime] = useState(Date.now());
   const [inventory, setInventory] = useState<{ [key: string]: number }>({
     pencil: 1,
     book: 1,
@@ -72,22 +77,45 @@ export const GameStatusProvider = ({ children }: Props) => {
     toothbrush: 1,
   });
 
+  const activityEffects: {
+    [key: string]: {
+      status: Partial<GameStatus>;
+      duration: number;
+    };
+  } = {
+    berenang: {
+      status: { energy: -20, hygiene: -5, happiness: 10, money: -25000 },
+      duration: 10,
+    },
+    mandi: { status: { hygiene: 15 }, duration: 5 },
+    makanbento: { status: { hunger: 15 }, duration: 5 },
+    tidur: { status: { energy: 20 }, duration: 10 },
+    metime: { status: { happiness: 5 }, duration: 5 },
+    bacabuku: { status: { energy: 10, hunger: -5 }, duration: 5 },
+    olahraga: { status: { energy: -10, hygiene: -5, hunger: -5 }, duration: 5 },
+    doa: { status: { happiness: 10, energy: 5 }, duration: 5 },
+    bersihkuil: {
+      status: { hygiene: 10, money: 10000, energy: -10 },
+      duration: 5,
+    },
+  };
+
   const changeStatus = (changes: Partial<GameStatus>) => {
     setStatus((prev) => {
       const updated: Partial<GameStatus> = {};
-      (Object.keys(changes) as (keyof GameStatus)[]).forEach((key) => {
-        const current = prev[key];
-        const delta = changes[key];
+      for (const key in changes) {
+        const delta = changes[key as keyof GameStatus];
+        const current = prev[key as keyof GameStatus];
+
         if (typeof current === "number" && typeof delta === "number") {
-          const result = current + delta;
-          (updated as any)[key] =
+          updated[key as keyof GameStatus] =
             key === "money"
-              ? Math.max(0, result)
-              : Math.min(100, Math.max(0, result));
+              ? Math.max(0, current + delta)
+              : Math.max(0, Math.min(100, current + delta));
         } else {
-          (updated as any)[key] = delta;
+          updated[key as keyof GameStatus] = delta;
         }
-      });
+      }
       return { ...prev, ...updated };
     });
     setLastActivityTime(Date.now());
@@ -116,7 +144,6 @@ export const GameStatusProvider = ({ children }: Props) => {
       weather: "clear",
       hasDrawn: false,
     });
-
     setInventory({
       pencil: 1,
       book: 1,
@@ -126,7 +153,6 @@ export const GameStatusProvider = ({ children }: Props) => {
       magnifier: 1,
       toothbrush: 1,
     });
-
     setGameMinutes(0);
     setGameHours(6);
     setDayIndex(1);
@@ -134,6 +160,12 @@ export const GameStatusProvider = ({ children }: Props) => {
   };
 
   const fastForwardActivity = () => {
+    const currentActivity = status.activity || "";
+    const effect = activityEffects[currentActivity];
+    if (effect) {
+      changeStatus(effect.status);
+    }
+    setIsFastForwarded(true);
     setStatus((prev) => ({ ...prev, activity: "idle" }));
     setLastActivityTime(Date.now());
   };
@@ -157,12 +189,7 @@ export const GameStatusProvider = ({ children }: Props) => {
       "swimsuit",
     ].includes(itemName);
 
-    if (isUnlimited) {
-      if (inventory[itemName] >= 1) return true;
-      alert(`Kamu tidak punya item "${itemName}"`);
-      return false;
-    }
-
+    if (isUnlimited && inventory[itemName] >= 1) return true;
     if ((inventory[itemName] || 0) > 0) {
       setInventory((prev) => ({
         ...prev,
@@ -181,7 +208,6 @@ export const GameStatusProvider = ({ children }: Props) => {
         let min = prev + 1;
         let hour = gameHours;
         let newDayIdx = dayIndex;
-
         if (min >= 60) {
           min = 0;
           hour += 1;
@@ -190,7 +216,6 @@ export const GameStatusProvider = ({ children }: Props) => {
           hour = 0;
           newDayIdx = (dayIndex + 1) % 7;
         }
-
         setGameHours(hour);
         setDayIndex(newDayIdx);
 
@@ -198,72 +223,29 @@ export const GameStatusProvider = ({ children }: Props) => {
           .toString()
           .padStart(2, "0")}`;
         setStatus((prev) => ({ ...prev, time: timeStr, day: days[newDayIdx] }));
-
         return min;
       });
     }, 1000);
     return () => clearInterval(interval);
   }, [gameHours, dayIndex]);
 
-  // Trigger Game Over at 23:59
   useEffect(() => {
-    const [hour, minute] = status.time.split(":").map(Number);
-    if (hour === 23 && minute === 59) {
-      navigate("/score");
-    }
-  }, [status.time, navigate]);
+    const { hunger, energy, hygiene, happiness } = status;
 
-  // Penurunan status berkala
-  useEffect(() => {
-    const hungerInterval = setInterval(
-      () => changeStatus({ hunger: -1 }),
-      5000
-    );
-    return () => clearInterval(hungerInterval);
-  }, []);
-
-  useEffect(() => {
-    const energyInterval = setInterval(
-      () => changeStatus({ energy: -1 }),
-      15000
-    );
-    return () => clearInterval(energyInterval);
-  }, []);
-
-  useEffect(() => {
-    const hygieneInterval = setInterval(
-      () => changeStatus({ hygiene: -1 }),
-      30000
-    );
-    return () => clearInterval(hygieneInterval);
-  }, []);
-
-  useEffect(() => {
-    const happinessInterval = setInterval(() => {
-      setStatus((prev) => {
-        const bad = prev.hunger < 20 || prev.energy < 20 || prev.hygiene < 20;
-        return bad
-          ? { ...prev, happiness: Math.max(0, prev.happiness - 1) }
-          : prev;
-      });
-    }, 5000);
-    return () => clearInterval(happinessInterval);
-  }, []);
-
-  useEffect(() => {
-    const idleInterval = setInterval(() => {
-      const now = Date.now();
-      const idleDuration = now - lastActivityTime;
-      if (idleDuration >= 180000) {
-        changeStatus({ happiness: -10 });
-        setLastActivityTime(now);
+    const hap = setInterval(() => {
+      if (hunger < 20 || energy < 20 || hygiene < 20) {
+        setStatus((prev) => ({
+          ...prev,
+          happiness: Math.max(0, happiness - 1),
+        }));
       }
-    }, 180000);
-    return () => clearInterval(idleInterval);
-  }, [lastActivityTime]);
+    }, 5000);
+
+    return () => clearInterval(hap);
+  }, [status]);
 
   useEffect(() => {
-    const weatherInterval = setInterval(() => {
+    const interval = setInterval(() => {
       const allowedPaths = [
         "/LayoutGame",
         "/HomePage",
@@ -272,23 +254,31 @@ export const GameStatusProvider = ({ children }: Props) => {
         "/LakePage",
         "/TemplePage",
       ];
-
       if (!allowedPaths.includes(location.pathname)) return;
 
-      const trigger = Math.random() < 0.1;
-      if (trigger) {
+      if (Math.random() < 0.1) {
         alert("Cuaca buruk melanda! Energi akan berkurang selama 5 detik.");
         changeStatus({ weather: "bad" });
-        applyOverTime(changeStatus, { energy: -10 }, 5, "rain", updateActivity);
-
-        setTimeout(() => {
-          changeStatus({ weather: "clear" });
-        }, 5000);
+        applyOverTime(
+          changeStatus,
+          { energy: -10 },
+          5,
+          "rain",
+          updateActivity,
+          isFastForwarded
+        );
+        setTimeout(() => changeStatus({ weather: "clear" }), 5000);
       }
     }, 20000);
+    return () => clearInterval(interval);
+  }, [location.pathname, isFastForwarded]);
 
-    return () => clearInterval(weatherInterval);
-  }, [location.pathname]);
+  // Reset isFastForwarded setiap selesai aktivitas
+  useEffect(() => {
+    if (status.activity === "idle" && isFastForwarded) {
+      setIsFastForwarded(false);
+    }
+  }, [status.activity]);
 
   return (
     <GameStatusContext.Provider
@@ -302,6 +292,7 @@ export const GameStatusProvider = ({ children }: Props) => {
         addItem,
         useItem,
         resetStatus,
+        isFastForwarded,
       }}
     >
       {children}

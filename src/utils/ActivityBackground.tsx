@@ -9,8 +9,11 @@ const ActivityBackground: React.FC<{ children: React.ReactNode }> = ({
   const { activity = "idle", avatar, weather } = status;
   const location = useLocation();
 
+  const [showFastForward, setShowFastForward] = useState(false);
+
   const hideGif = ["/gameover", "/finalscore"].includes(location.pathname);
 
+  // Tentukan GIF aktivitas (jika sedang aktivitas dan bukan hujan)
   const activityGif =
     !hideGif &&
     activity !== "idle" &&
@@ -19,13 +22,13 @@ const ActivityBackground: React.FC<{ children: React.ReactNode }> = ({
       ? `/animation/${avatar}-${activity}.gif`
       : null;
 
+  // Tentukan GIF hujan
   const weatherGif =
     !hideGif && weather === "bad" && avatar
       ? `/animation/${avatar}-rain.gif`
       : null;
 
-  const [showFastForward, setShowFastForward] = useState(false);
-
+  // Munculkan tombol Fast Forward setelah animasi dimulai
   useEffect(() => {
     if (activity !== "idle" && avatar) {
       const timeout = setTimeout(() => setShowFastForward(true), 500);
@@ -37,6 +40,7 @@ const ActivityBackground: React.FC<{ children: React.ReactNode }> = ({
 
   return (
     <div style={{ position: "relative", zIndex: 0 }}>
+      {/* GIF aktivitas */}
       {activityGif && (
         <img
           src={activityGif}
@@ -55,6 +59,7 @@ const ActivityBackground: React.FC<{ children: React.ReactNode }> = ({
         />
       )}
 
+      {/* GIF hujan */}
       {weatherGif && (
         <img
           src={weatherGif}
@@ -73,8 +78,10 @@ const ActivityBackground: React.FC<{ children: React.ReactNode }> = ({
         />
       )}
 
+      {/* Konten halaman */}
       <div style={{ position: "relative", zIndex: 1 }}>{children}</div>
 
+      {/* Tombol Fast Forward */}
       {showFastForward && (
         <button
           onClick={fastForwardActivity}
@@ -84,13 +91,14 @@ const ActivityBackground: React.FC<{ children: React.ReactNode }> = ({
             left: "50%",
             transform: "translateX(-50%)",
             zIndex: 10,
-            padding: "8px 16px",
+            padding: "10px 20px",
             backgroundColor: "#FFD700",
             border: "none",
-            borderRadius: "8px",
+            borderRadius: "10px",
             fontWeight: "bold",
+            fontSize: "16px",
             cursor: "pointer",
-            boxShadow: "0 2px 4px rgba(0,0,0,0.3)",
+            boxShadow: "0 4px 8px rgba(0,0,0,0.2)",
           }}
         >
           Fast Forward
