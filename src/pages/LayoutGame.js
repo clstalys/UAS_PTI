@@ -180,11 +180,14 @@ const LayoutGame = () => {
       <div
         id="joystick"
         style={{
+          position: "absolute",
+          bottom: "80px", // Naik ke atas agar tidak kena pinggir browser
+          right: "40px",
           display: "flex",
           flexDirection: "column",
           alignItems: "center",
           gap: "7px",
-          marginTop: "20px",
+          zIndex: 1000,
         }}
       >
         <div>
