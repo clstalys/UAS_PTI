@@ -11,8 +11,6 @@ import bubu from "../components/avatar/bubu.png";
 import quby from "../components/avatar/quby.png";
 
 const avatarImages = { dudu, bubu, quby };
-const playerName = localStorage.getItem("playerName");
-const playerCharacter = localStorage.getItem("playerCharacter");
 
 const HomePage = () => {
   const { status, changeStatus, updateActivity, inventory, addItem, useItem } =
@@ -27,6 +25,19 @@ const HomePage = () => {
   );
 
   const navigate = useNavigate();
+
+  // ✅ Pindahkan pengambilan data ke dalam state React
+  const [playerData, setPlayerData] = useState({
+    name: "",
+    character: ""
+  });
+
+  // ✅ Ambil data player saat komponen mount
+  useEffect(() => {
+    const name = localStorage.getItem("playerName") || "";
+    const character = localStorage.getItem("playerCharacter") || "";
+    setPlayerData({ name, character });
+  }, []);
 
   const getTimeClass = (timeStr) => {
     const [hours] = timeStr.split(":").map(Number);
@@ -115,7 +126,8 @@ const HomePage = () => {
 
       <StatusBar />
 
-      {playerName && playerCharacter && (
+      {/* ✅ Gunakan state playerData yang sudah diperbaiki */}
+      {playerData.name && playerData.character && (
         <div
           style={{
             position: "absolute",
@@ -127,10 +139,10 @@ const HomePage = () => {
             transition: "top 0.1s, left 0.1s",
           }}
         >
-          <div id="player-name">{playerName}</div>
+          <div id="player-name">{playerData.name}</div>
           <img
             id="player-avatar"
-            src={avatarImages[playerCharacter] || ""}
+            src={avatarImages[playerData.character] || ""}
             alt="Avatar"
             style={{ width: "100px" }}
           />

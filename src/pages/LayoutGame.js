@@ -17,9 +17,20 @@ const avatarImages = {
 
 const LayoutGame = () => {
   const { status, inventory } = useGameStatus();
-  const playerName = localStorage.getItem("playerName");
-  const playerCharacter = localStorage.getItem("playerCharacter");
   const navigate = useNavigate();
+
+  // ✅ Pindahkan pengambilan data ke dalam state React
+  const [playerData, setPlayerData] = useState({
+    name: "",
+    character: ""
+  });
+
+  // ✅ Ambil data player saat komponen mount
+  useEffect(() => {
+    const name = localStorage.getItem("playerName") || "";
+    const character = localStorage.getItem("playerCharacter") || "";
+    setPlayerData({ name, character });
+  }, []);
 
   const [position, setPosition] = useState({ top: 18, left: 10 });
   const [hasMoved, setHasMoved] = useState(false);
@@ -154,7 +165,8 @@ const LayoutGame = () => {
         )}
       </div>
 
-      {playerName && playerCharacter && (
+      {/* ✅ Gunakan state playerData yang sudah diperbaiki */}
+      {playerData.name && playerData.character && (
         <div
           style={{
             position: "absolute",
@@ -166,11 +178,11 @@ const LayoutGame = () => {
             transition: "top 0.1s, left 0.1s",
           }}
         >
-          <div id="player-name">{playerName}</div>
+          <div id="player-name">{playerData.name}</div>
           <img
             ref={avatarRef}
             id="player-avatar"
-            src={avatarImages[playerCharacter] || ""}
+            src={avatarImages[playerData.character] || ""}
             alt="Avatar"
             style={{ width: "100px" }}
           />
