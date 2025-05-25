@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import StatusBar from "../UI/statusBar";
 import { useGameStatus } from "../utils/GameStatusProvider";
 import { getGameActivities } from "../utils/script";
@@ -26,6 +26,8 @@ const HomePage = () => {
     inventory
   );
 
+  const navigate = useNavigate();
+
   const getTimeClass = (timeStr) => {
     const [hours] = timeStr.split(":").map(Number);
     if (hours >= 6 && hours < 12) return "morning";
@@ -34,7 +36,44 @@ const HomePage = () => {
     return "night";
   };
 
-  const navigate = useNavigate();
+  const [position, setPosition] = useState({ top: 50, left: 50 });
+
+  const moveAvatar = (direction) => {
+    const moveAmount = 2;
+    setPosition((prev) => {
+      let newTop = prev.top;
+      let newLeft = prev.left;
+      switch (direction) {
+        case "up":
+          newTop = Math.max(0, prev.top - moveAmount);
+          break;
+        case "down":
+          newTop = Math.min(90, prev.top + moveAmount);
+          break;
+        case "left":
+          newLeft = Math.max(0, prev.left - moveAmount);
+          break;
+        case "right":
+          newLeft = Math.min(90, prev.left + moveAmount);
+          break;
+        default:
+          break;
+      }
+      return { top: newTop, left: newLeft };
+    });
+  };
+
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      if (e.key === "ArrowUp") moveAvatar("up");
+      else if (e.key === "ArrowDown") moveAvatar("down");
+      else if (e.key === "ArrowLeft") moveAvatar("left");
+      else if (e.key === "ArrowRight") moveAvatar("right");
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, []);
 
   useEffect(() => {
     changeStatus((prev) => {
@@ -80,11 +119,12 @@ const HomePage = () => {
         <div
           style={{
             position: "absolute",
-            top: "50%",
-            left: "50%",
+            top: `${position.top}%`,
+            left: `${position.left}%`,
             transform: "translate(-50%, -50%)",
             textAlign: "center",
             zIndex: 1000,
+            transition: "top 0.1s, left 0.1s",
           }}
         >
           <div id="player-name">{playerName}</div>
