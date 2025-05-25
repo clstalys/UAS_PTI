@@ -219,6 +219,7 @@ export const GameStatusProvider = ({ children }: Props) => {
       "magnifier",
       "toothbrush",
       "swimsuit",
+      "hotel_ticket",
     ].includes(itemName);
 
     if (isUnlimited && inventory[itemName] >= 1) return true;
@@ -230,7 +231,7 @@ export const GameStatusProvider = ({ children }: Props) => {
       }));
       return true;
     } else {
-      alert('Kamu tidak punya item "${itemName}"');
+      alert(`Kamu tidak punya item "${itemName}"`);
       return false;
     }
   };
@@ -302,7 +303,6 @@ export const GameStatusProvider = ({ children }: Props) => {
     return () => clearInterval(interval);
   }, [gameHours, dayIndex]);
 
-  // Trigger Game Over at 23:59
   useEffect(() => {
     const [hour, minute] = status.time.split(":").map(Number);
     if (hour === 23 && minute === 59) {

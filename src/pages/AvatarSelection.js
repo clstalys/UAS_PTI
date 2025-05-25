@@ -52,6 +52,8 @@ const AvatarSelection = () => {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [name, selectedIndex]);
 
+  localStorage.setItem("newGame", "true");
+
   return (
     <div
       style={{

@@ -63,12 +63,12 @@ export function getGameActivities(
         }
         changeStatus({ money: -100000 });
         addItem("hotel_ticket");
-        alert(
-          "Tiket hotel dibeli seharga Rp100.000 dan ditambahkan ke item bar."
-        );
+        alert("Tiket hotel dibeli seharga Rp100.000 dan ditambahkan ke item bar.");
         return;
       }
+
       navigate("/beach");
+
       changeStatus((prev) => {
         if ((prev.activitiesDone || []).includes("visitHotel")) return prev;
         return {
@@ -77,6 +77,7 @@ export function getGameActivities(
         };
       });
     },
+
     playSand: () => {
       applyOverTime(
         changeStatus,
@@ -189,7 +190,10 @@ export function getGameActivities(
     },
 
     sleepHotel: () => {
-      if (!useItem("hotel_ticket")) return;
+      if (!useItem("hotel_ticket")) {
+          alert("Kamu belum punya tiket hotel!");
+          return;
+        }      
       applyOverTime(changeStatus, { energy: 20 }, 10, "sleep", updateActivity);
       changeStatus((prev) => {
         if ((prev.activitiesDone || []).includes("sleepHotel")) return prev;
@@ -200,7 +204,10 @@ export function getGameActivities(
       });
     },
     bathHotel: () => {
-      if (!useItem("hotel_ticket")) return;
+      if (!useItem("hotel_ticket")) {
+        alert("Kamu belum punya tiket hotel!");
+        return;
+      }
       applyOverTime(changeStatus, { hygiene: 15 }, 5, "bath", updateActivity);
       changeStatus((prev) => {
         if ((prev.activitiesDone || []).includes("bathHotel")) return prev;
@@ -484,6 +491,7 @@ export function getGameActivities(
       });
     },
     pray: () => {
+      if (!useItem("bracelet")) return;
       applyOverTime(
         changeStatus,
         { happiness: 10, energy: 5 },

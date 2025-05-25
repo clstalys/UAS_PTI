@@ -8,8 +8,39 @@ import gunung from "../components/background/gunung.png";
 import dudu from "../components/avatar/duduu.png";
 import bubu from "../components/avatar/bubu.png";
 import quby from "../components/avatar/quby.png";
+import bento from "../components/item/bento.png";
+import book from "../components/item/book.png";
+import bracelet from "../components/item/bracelet.png";
+import camera from "../components/item/camera.png";
+import cosmetics from "../components/item/cosmetics.png";
+import hotel_ticket from "../components/item/hotel_ticket.png";
+import magnifier from "../components/item/magnifier.png";
+import pencil from "../components/item/pencil.png";
+import picture from "../components/item/picture.png";
+import rose from "../components/item/rose.png";
+import sandcastle from "../components/item/sandcastle.png";
+import semanggi from "../components/item/semanggi.png";
+import swimsuit from "../components/item/swimsuit.png";
+import toothbrush from "../components/item/toothbrush.png";
 
 const avatarImages = { dudu, bubu, quby };
+
+const itemImages = {
+  bento,
+  book,
+  bracelet,
+  camera,
+  cosmetics,
+  hotel_ticket,
+  magnifier,
+  pencil,
+  picture,
+  rose,
+  sandcastle,
+  semanggi,
+  swimsuit,
+  toothbrush,
+};
 
 const MountainPage = () => {
   const { status, changeStatus, updateActivity, inventory, addItem, useItem } =
@@ -167,10 +198,17 @@ const MountainPage = () => {
           <ul>
             {Object.entries(inventory)
               .filter(([item, count]) => count > 0)
-              .map(([item]) => (
+              .map(([item, count]) => (
                 <li className="inventory-item" key={item}>
-                  <img src={`/components/item/${item}.png`} alt={item} />
-                  <span>{item}</span>
+                  <img
+                    src={itemImages[item]}
+                    alt={item}
+                    style={{ width: "30px", marginRight: "8px" }}
+                    onError={(e) => (e.target.style.display = "none")}
+                  />
+                  <span>
+                    {item} x{count}
+                  </span>
                 </li>
               ))}
           </ul>
