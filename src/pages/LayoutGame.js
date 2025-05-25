@@ -21,7 +21,7 @@ const LayoutGame = () => {
   const playerCharacter = localStorage.getItem("playerCharacter");
   const navigate = useNavigate();
 
-  const [position, setPosition] = useState({ top: 10, left: 10 });
+  const [position, setPosition] = useState({ top: 18, left: 10 });
   const [hasMoved, setHasMoved] = useState(false);
 
   const avatarRef = useRef(null);

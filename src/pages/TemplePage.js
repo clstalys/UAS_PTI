@@ -1,15 +1,30 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import StatusBar from "../UI/statusBar";
 import { useGameStatus } from "../utils/GameStatusProvider";
 import { getGameActivities } from "../utils/script";
 import "../styles/styleLayout.css";
 import { useNavigate } from "react-router-dom";
 import kuil from "../components/background/kuil.jpg";
+import dudu from "../components/avatar/duduu.png";
+import bubu from "../components/avatar/bubu.png";
+import quby from "../components/avatar/quby.png";
+
+const avatarImages = { dudu, bubu, quby };
+const playerName = localStorage.getItem("playerName");
+const playerCharacter = localStorage.getItem("playerCharacter");
 
 const TemplePage = () => {
-  const { status, changeStatus, updateActivity, inventory, addItem, useItem } = useGameStatus();
-  const activities = getGameActivities(changeStatus, status, updateActivity, addItem, useItem, inventory);
-  
+  const { status, changeStatus, updateActivity, inventory, addItem, useItem } =
+    useGameStatus();
+  const activities = getGameActivities(
+    changeStatus,
+    status,
+    updateActivity,
+    addItem,
+    useItem,
+    inventory
+  );
+
   const getTimeClass = (timeStr) => {
     const [hours] = timeStr.split(":").map(Number);
     if (hours >= 6 && hours < 12) return "morning";
@@ -20,6 +35,45 @@ const TemplePage = () => {
 
   const navigate = useNavigate();
 
+  const [position, setPosition] = useState({ top: 50, left: 50 });
+
+  const moveAvatar = (direction) => {
+    const moveAmount = 2;
+    setPosition((prev) => {
+      let newTop = prev.top;
+      let newLeft = prev.left;
+      switch (direction) {
+        case "up":
+          newTop = Math.max(0, prev.top - moveAmount);
+          break;
+        case "down":
+          newTop = Math.min(90, prev.top + moveAmount);
+          break;
+        case "left":
+          newLeft = Math.max(0, prev.left - moveAmount);
+          break;
+        case "right":
+          newLeft = Math.min(90, prev.left + moveAmount);
+          break;
+        default:
+          break;
+      }
+      return { top: newTop, left: newLeft };
+    });
+  };
+
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      if (e.key === "ArrowUp") moveAvatar("up");
+      else if (e.key === "ArrowDown") moveAvatar("down");
+      else if (e.key === "ArrowLeft") moveAvatar("left");
+      else if (e.key === "ArrowRight") moveAvatar("right");
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, []);
+
   useEffect(() => {
     changeStatus((prev) => {
       if ((prev.placesVisited || []).includes("temple")) return prev;
@@ -29,7 +83,6 @@ const TemplePage = () => {
       };
     });
   }, []);
-
 
   useEffect(() => {
     const { hunger, happiness, energy, hygiene } = status;
@@ -61,9 +114,33 @@ const TemplePage = () => {
 
       <StatusBar />
 
+      {playerName && playerCharacter && (
+        <div
+          style={{
+            position: "absolute",
+            top: `${position.top}%`,
+            left: `${position.left}%`,
+            transform: "translate(-50%, -50%)",
+            textAlign: "center",
+            zIndex: 1000,
+            transition: "top 0.1s, left 0.1s",
+          }}
+        >
+          <div id="player-name">{playerName}</div>
+          <img
+            id="player-avatar"
+            src={avatarImages[playerCharacter] || ""}
+            alt="Avatar"
+            style={{ width: "100px" }}
+          />
+        </div>
+      )}
+
       <div className="inventory-bar">
         <h3>Inventory</h3>
-        {Object.entries(inventory).filter(([item, count]) => count > 0 && item !== "already_drawn").length === 0 ? (
+        {Object.entries(inventory).filter(
+          ([item, count]) => count > 0 && item !== "already_drawn"
+        ).length === 0 ? (
           <p>Kamu belum punya item</p>
         ) : (
           <ul>

@@ -20,6 +20,8 @@ type GameStatus = {
   avatar: string;
   weather: string;
   hasDrawn: boolean;
+  activitiesDone?: string[];
+  placesVisited?: string[];
 };
 
 type GameStatusContextType = {
@@ -33,26 +35,61 @@ type GameStatusContextType = {
   useItem: (itemName: string) => boolean;
   resetStatus: () => void;
   isFastForwarded: boolean;
+  moveAvatar: (dir: "up" | "down" | "left" | "right") => void;
+  position: { top: number; left: number };
 };
 
 const GameStatusContext = createContext<GameStatusContextType | undefined>(
   undefined
 );
 
-type Props = { children: ReactNode };
+const activityEffects: {
+  [key: string]: {
+    status: Partial<GameStatus>;
+    duration: number;
+  };
+} = {
+  playsand: { status: { happiness: 10, hygiene: -10 }, duration: 5 },
+  sunbathe: { status: { energy: 10, hygiene: -5 }, duration: 5 },
+  sightseeing: { status: { happiness: 10 }, duration: 5 },
+  drink: { status: { hunger: 3 }, duration: 3 },
+  eat: { status: { hunger: 5 }, duration: 5 },
+  swim: { status: { hygiene: -10, energy: -20, happiness: 10 }, duration: 10 },
+  sleep: { status: { energy: 20 }, duration: 10 },
+  bath: { status: { hygiene: 15 }, duration: 5 },
+  metime: { status: { happiness: 5 }, duration: 5 },
+  watch: { status: { happiness: 5 }, duration: 5 },
+  makeup: { status: { hygiene: 5 }, duration: 5 },
+  playGame: { status: { happiness: 10, energy: -5 }, duration: 5 },
+  workout: { status: { energy: -10, hygiene: -5, hunger: -5 }, duration: 5 },
+  brushteeth: { status: { hygiene: 5 }, duration: 5 },
+  cook: { status: { energy: -5 }, duration: 5 },
+  bento: { status: { hunger: 15 }, duration: 5 },
+  clean: { status: { hygiene: 10, energy: -5 }, duration: 5 },
+  camping: {
+    status: { happiness: 10, hygiene: -10, money: -25000 },
+    duration: 10,
+  },
+  climb: { status: { energy: -20, hygiene: -10 }, duration: 10 },
+  flora1: { status: { happiness: 5, hygiene: -10, energy: -5 }, duration: 5 },
+  nature: { status: { happiness: 10 }, duration: 5 },
+  meditate: { status: { happiness: 5, energy: 15 }, duration: 5 },
+  cleanTemple: {
+    status: { hygiene: 10, money: 10000, energy: -10 },
+    duration: 5,
+  },
+  bel: { status: { energy: -2 }, duration: 2 },
+  pray: { status: { happiness: 10, energy: 5 }, duration: 5 },
+  draw: { status: { happiness: 5 }, duration: 5 },
+  photo: { status: { happiness: 3 }, duration: 3 },
+  picnic: { status: { happiness: 10, hunger: 10, hygiene: -10 }, duration: 10 },
+  boat: { status: { happiness: 10, hygiene: -5 }, duration: 5 },
+  duck: { status: { happiness: 10, hygiene: -5 }, duration: 5 },
+  book: { status: { energy: 10, hunger: -5 }, duration: 5 },
+  flora2: { status: { happiness: 5, hygiene: -10, energy: -5 }, duration: 5 },
+};
 
-export const GameStatusProvider = ({ children }: Props) => {
-  const navigate = useNavigate();
-  const location = useLocation();
-
-  const [gameMinutes, setGameMinutes] = useState(0);
-  const [gameHours, setGameHours] = useState(6);
-  const [dayIndex, setDayIndex] = useState(1);
-  const [lastActivityTime, setLastActivityTime] = useState(Date.now());
-  const [isFastForwarded, setIsFastForwarded] = useState(false);
-
-  const days = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
-
+export const GameStatusProvider = ({ children }: { children: ReactNode }) => {
   const [status, setStatus] = useState<GameStatus>({
     hunger: 50,
     happiness: 50,
@@ -65,57 +102,58 @@ export const GameStatusProvider = ({ children }: Props) => {
     avatar: localStorage.getItem("playerCharacter") || "bubu",
     weather: "clear",
     hasDrawn: false,
+    activitiesDone: [],
+    placesVisited: [],
   });
 
-  const [inventory, setInventory] = useState<{ [key: string]: number }>({
-    pencil: 1,
-    book: 1,
-    cosmetics: 1,
-    bracelet: 1,
-    camera: 1,
-    magnifier: 1,
-    toothbrush: 1,
-  });
+  const [inventory, setInventory] = useState<{ [key: string]: number }>({});
+  const [isFastForwarded, setIsFastForwarded] = useState(false);
+  const [position, setPosition] = useState({ top: 10, left: 10 });
+  const [gameMinutes, setGameMinutes] = useState(0);
+  const [gameHours, setGameHours] = useState(6);
+  const [dayIndex, setDayIndex] = useState(1);
+  const [lastActivityTime, setLastActivityTime] = useState(Date.now());
 
-  const activityEffects: {
-    [key: string]: {
-      status: Partial<GameStatus>;
-      duration: number;
-    };
-  } = {
-    berenang: {
-      status: { energy: -20, hygiene: -5, happiness: 10, money: -25000 },
-      duration: 10,
-    },
-    mandi: { status: { hygiene: 15 }, duration: 5 },
-    makanbento: { status: { hunger: 15 }, duration: 5 },
-    tidur: { status: { energy: 20 }, duration: 10 },
-    metime: { status: { happiness: 5 }, duration: 5 },
-    bacabuku: { status: { energy: 10, hunger: -5 }, duration: 5 },
-    olahraga: { status: { energy: -10, hygiene: -5, hunger: -5 }, duration: 5 },
-    doa: { status: { happiness: 10, energy: 5 }, duration: 5 },
-    bersihkuil: {
-      status: { hygiene: 10, money: 10000, energy: -10 },
-      duration: 5,
-    },
-  };
+  const navigate = useNavigate();
+  const location = useLocation();
+
+  const days = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
 
   const changeStatus = (changes: Partial<GameStatus>) => {
     setStatus((prev) => {
       const updated: Partial<GameStatus> = {};
-      for (const key in changes) {
-        const delta = changes[key as keyof GameStatus];
-        const current = prev[key as keyof GameStatus];
 
-        if (typeof current === "number" && typeof delta === "number") {
-          updated[key as keyof GameStatus] =
-            key === "money"
-              ? Math.max(0, current + delta)
-              : Math.max(0, Math.min(100, current + delta));
-        } else {
-          updated[key as keyof GameStatus] = delta;
-        }
-      }
+      const changeStatus = (changes: Partial<GameStatus>) => {
+        setStatus((prev) => {
+          const updated: Partial<GameStatus> = {};
+
+          for (const key in changes) {
+            const typedKey = key as keyof GameStatus;
+            const delta = changes[typedKey];
+            const current = prev[typedKey];
+
+            if (delta === undefined || current === undefined) continue;
+
+            if (typeof current === "number" && typeof delta === "number") {
+              updated[typedKey] =
+                typedKey === "money"
+                  ? Math.max(0, current + delta)
+                  : Math.max(0, Math.min(100, current + delta));
+            } else if (Array.isArray(current) && Array.isArray(delta)) {
+              updated[typedKey] = Array.from(
+                new Set([...(current as any), ...(delta as any)])
+              );
+            } else {
+              updated[typedKey] = delta;
+            }
+          }
+
+          return { ...prev, ...updated };
+        });
+
+        setLastActivityTime(Date.now());
+      };
+
       return { ...prev, ...updated };
     });
     setLastActivityTime(Date.now());
@@ -143,20 +181,15 @@ export const GameStatusProvider = ({ children }: Props) => {
       avatar: localStorage.getItem("playerCharacter") || "bubu",
       weather: "clear",
       hasDrawn: false,
+      activitiesDone: [],
+      placesVisited: [],
     });
-    setInventory({
-      pencil: 1,
-      book: 1,
-      cosmetics: 1,
-      bracelet: 1,
-      camera: 1,
-      magnifier: 1,
-      toothbrush: 1,
-    });
+    setInventory({});
     setGameMinutes(0);
     setGameHours(6);
     setDayIndex(1);
     setLastActivityTime(Date.now());
+    setPosition({ top: 10, left: 10 });
   };
 
   const fastForwardActivity = () => {
@@ -190,6 +223,7 @@ export const GameStatusProvider = ({ children }: Props) => {
     ].includes(itemName);
 
     if (isUnlimited && inventory[itemName] >= 1) return true;
+
     if ((inventory[itemName] || 0) > 0) {
       setInventory((prev) => ({
         ...prev,
@@ -201,6 +235,43 @@ export const GameStatusProvider = ({ children }: Props) => {
       return false;
     }
   };
+
+  const moveAvatar = (dir: "up" | "down" | "left" | "right") => {
+    setPosition((prev) => {
+      const moveAmount = 0.5;
+      let newTop = prev.top;
+      let newLeft = prev.left;
+
+      switch (dir) {
+        case "up":
+          newTop = Math.max(0, prev.top - moveAmount);
+          break;
+        case "down":
+          newTop = Math.min(90, prev.top + moveAmount);
+          break;
+        case "left":
+          newLeft = Math.max(0, prev.left - moveAmount);
+          break;
+        case "right":
+          newLeft = Math.min(90, prev.left + moveAmount);
+          break;
+      }
+
+      return { top: newTop, left: newLeft };
+    });
+  };
+
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "ArrowUp") moveAvatar("up");
+      else if (e.key === "ArrowDown") moveAvatar("down");
+      else if (e.key === "ArrowLeft") moveAvatar("left");
+      else if (e.key === "ArrowRight") moveAvatar("right");
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, []);
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -231,7 +302,6 @@ export const GameStatusProvider = ({ children }: Props) => {
 
   useEffect(() => {
     const { hunger, energy, hygiene, happiness } = status;
-
     const hap = setInterval(() => {
       if (hunger < 20 || energy < 20 || hygiene < 20) {
         setStatus((prev) => ({
@@ -240,7 +310,6 @@ export const GameStatusProvider = ({ children }: Props) => {
         }));
       }
     }, 5000);
-
     return () => clearInterval(hap);
   }, [status]);
 
@@ -273,7 +342,6 @@ export const GameStatusProvider = ({ children }: Props) => {
     return () => clearInterval(interval);
   }, [location.pathname, isFastForwarded]);
 
-  // Reset isFastForwarded setiap selesai aktivitas
   useEffect(() => {
     if (status.activity === "idle" && isFastForwarded) {
       setIsFastForwarded(false);
@@ -293,6 +361,8 @@ export const GameStatusProvider = ({ children }: Props) => {
         useItem,
         resetStatus,
         isFastForwarded,
+        moveAvatar,
+        position,
       }}
     >
       {children}
