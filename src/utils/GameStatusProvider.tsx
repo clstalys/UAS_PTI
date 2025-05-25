@@ -195,7 +195,7 @@ export const GameStatusProvider = ({ children }: Props) => {
     const currentActivity = status.activity || "";
     const effect = activityEffects[currentActivity];
     if (effect) {
-      changeStatus(effect.status);
+      changeStatus(effect.status); // langsung naik penuh
     }
     setIsFastForwarded(true);
     setStatus((prev) => ({ ...prev, activity: "idle" }));
