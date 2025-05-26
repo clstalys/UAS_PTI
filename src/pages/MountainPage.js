@@ -56,20 +56,20 @@ const MountainPage = () => {
 
   // State untuk menyimpan data player
   const [playerData, setPlayerData] = useState({
-    name: '',
-    character: ''
+    name: "",
+    character: "",
   });
 
   // Load player data saat component mount
   useEffect(() => {
     const name = localStorage.getItem("playerName");
     const character = localStorage.getItem("playerCharacter");
-    
+
     console.log("Loading player data:", { name, character }); // Debug log
-    
+
     setPlayerData({
-      name: name || '',
-      character: character || 'dudu' // default fallback
+      name: name || "",
+      character: character || "dudu", // default fallback
     });
   }, []);
 
@@ -86,7 +86,7 @@ const MountainPage = () => {
   const [position, setPosition] = useState({ top: 50, left: 50 });
 
   const moveAvatar = (direction) => {
-    const moveAmount = 2;
+    const moveAmount = 0.5;
     setPosition((prev) => {
       let newTop = prev.top;
       let newLeft = prev.left;
@@ -181,7 +181,10 @@ const MountainPage = () => {
             alt="Avatar"
             style={{ width: "100px" }}
             onError={(e) => {
-              console.error("Avatar loading error for character:", playerData.character);
+              console.error(
+                "Avatar loading error for character:",
+                playerData.character
+              );
               e.target.src = avatarImages.dudu; // Fallback ke dudu jika error
             }}
           />

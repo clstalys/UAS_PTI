@@ -86,7 +86,7 @@ const TemplePage = () => {
   const [position, setPosition] = useState({ top: 50, left: 50 });
 
   const moveAvatar = (direction) => {
-    const moveAmount = 2;
+    const moveAmount = 0.5;
     setPosition((prev) => {
       let newTop = prev.top;
       let newLeft = prev.left;

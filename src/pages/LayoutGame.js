@@ -53,7 +53,7 @@ const LayoutGame = () => {
   // ✅ Pindahkan pengambilan data ke dalam state React
   const [playerData, setPlayerData] = useState({
     name: "",
-    character: ""
+    character: "",
   });
 
   // ✅ Ambil data player saat komponen mount
@@ -199,7 +199,7 @@ const LayoutGame = () => {
           <p>Kamu belum punya item</p>
         ) : (
           <ul>
-           {Object.entries(inventory)
+            {Object.entries(inventory)
               .filter(([item, count]) => count > 0)
               .map(([item, count]) => (
                 <li className="inventory-item" key={item}>
@@ -246,7 +246,7 @@ const LayoutGame = () => {
         id="joystick"
         style={{
           position: "absolute",
-          bottom: "80px", // Naik ke atas agar tidak kena pinggir browser
+          bottom: "50px",
           right: "40px",
           display: "flex",
           flexDirection: "column",

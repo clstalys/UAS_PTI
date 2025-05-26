@@ -60,7 +60,7 @@ const HomePage = () => {
   // ✅ Pindahkan pengambilan data ke dalam state React
   const [playerData, setPlayerData] = useState({
     name: "",
-    character: ""
+    character: "",
   });
 
   // ✅ Ambil data player saat komponen mount
@@ -81,7 +81,7 @@ const HomePage = () => {
   const [position, setPosition] = useState({ top: 50, left: 50 });
 
   const moveAvatar = (direction) => {
-    const moveAmount = 2;
+    const moveAmount = 0.5;
     setPosition((prev) => {
       let newTop = prev.top;
       let newLeft = prev.left;
