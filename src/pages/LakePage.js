@@ -189,6 +189,38 @@ const LakePage = () => {
           />
         </div>
       )}
+<div
+  id="joystick"
+  style={{
+    position: "absolute",
+    bottom: "50px",
+    right: "40px",
+    display: "flex",
+    flexDirection: "column",
+    alignItems: "center",
+    gap: "7px",
+    zIndex: 1000,
+  }}
+>
+        <div>
+          <button onClick={() => moveAvatar("up")} className="arrow-btn">
+            ▲
+          </button>
+        </div>
+        <div style={{ display: "flex", gap: "30px" }}>
+          <button onClick={() => moveAvatar("left")} className="arrow-btn">
+            ◀
+          </button>
+          <button onClick={() => moveAvatar("right")} className="arrow-btn">
+            ▶
+          </button>
+        </div>
+        <div>
+          <button onClick={() => moveAvatar("down")} className="arrow-btn">
+            ▼
+          </button>
+        </div>
+      </div>  
 
       <div className="inventory-bar">
         <h3>Inventory</h3>

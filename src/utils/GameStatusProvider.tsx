@@ -195,7 +195,6 @@ export const GameStatusProvider = ({ children }: Props) => {
     setPosition({ top: 10, left: 10 });
   };
 
-
   const nextDay = () => {
     const nextIndex = (dayIndex + 1) % 7;
     setGameMinutes(0);
