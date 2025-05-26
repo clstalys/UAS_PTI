@@ -413,20 +413,28 @@ export function getGameActivities(
       });
     },
     collectFlora: () => {
+      if (status?.hasCollect) {
+        alert("Kamu sudah pernah mengumpulkan flora di gunung. Tidak bisa lagi.");
+        return;
+      }
       if (!useItem("magnifier")) return;
       applyOverTime(
         changeStatus,
         { happiness: 5, hygiene: -10, energy: -5 },
         5,
         "flora1",
-        updateActivity
+        updateActivity,
+        () => {
+          changeStatus({ hasCollect: true });
+          addItem("semanggi");
+          alert("Kamu mengumpulkan tumbuhan dan mendapatkan semanggi!");
+        }
       );
-      addItem("semanggi");
       changeStatus((prev) => {
-        if ((prev.activitiesDone || []).includes("collectFlora")) return prev;
+        if ((prev.activitiesDone || []).includes("collectFlora1")) return prev;
         return {
           ...prev,
-          activitiesDone: [...(prev.activitiesDone || []), "collectFlora"],
+          activitiesDone: [...(prev.activitiesDone || []), "collectFlora1"],
         };
       });
     },
@@ -629,15 +637,23 @@ export function getGameActivities(
       });
     },
     collectFlora2: () => {
+      if (status?.hasCollect2) {
+        alert("Kamu sudah pernah mengumpulkan flora di danau. Tidak bisa lagi.");
+        return;
+      }
       if (!useItem("magnifier")) return;
       applyOverTime(
         changeStatus,
         { happiness: 5, hygiene: -10, energy: -5 },
         5,
         "flora2",
-        updateActivity
+        updateActivity,
+        () => {
+          changeStatus({ hasCollect2: true });
+          addItem("rose");
+          alert("Kamu mengumpulkan bunga dan mendapatkan rose!");
+        }
       );
-      addItem("rose");
       changeStatus((prev) => {
         if ((prev.activitiesDone || []).includes("collectFlora2")) return prev;
         return {
@@ -650,8 +666,12 @@ export function getGameActivities(
 }
 
 export function calculateDailyScore({ status, inventory, places, activities }) {
-  const avgStatus =
-    (status.hunger + status.energy + status.hygiene + status.happiness) / 4;
+  const hunger = status.hunger ?? 0;
+  const energy = status.energy ?? 0;
+  const hygiene = status.hygiene ?? 0;
+  const happiness = status.happiness ?? 0;
+
+  const avgStatus = (hunger + energy + hygiene + happiness) / 4;
   const statusScore = avgStatus >= 20 ? 30 * (avgStatus / 100) : 0;
 
   const itemCount = Object.keys(inventory).length;

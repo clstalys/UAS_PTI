@@ -37,6 +37,9 @@ type GameStatusContextType = {
   isFastForwarded: boolean;
   moveAvatar: (dir: "up" | "down" | "left" | "right") => void;
   position: { top: number; left: number };
+  isScoreVisible: boolean;
+  setIsScoreVisible: (value: boolean) => void;
+  nextDay: () => void;
 };
 
 const GameStatusContext = createContext<GameStatusContextType | undefined>(
@@ -117,6 +120,7 @@ export const GameStatusProvider = ({ children }: Props) => {
   const [gameHours, setGameHours] = useState(6);
   const [dayIndex, setDayIndex] = useState(1);
   const [lastActivityTime, setLastActivityTime] = useState(Date.now());
+  const [isScoreVisible, setIsScoreVisible] = useState(false);
   const [inventory, setInventory] = useState<{ [key: string]: number }>({
     pencil: 1,
     book: 1,
@@ -191,11 +195,24 @@ export const GameStatusProvider = ({ children }: Props) => {
     setPosition({ top: 10, left: 10 });
   };
 
+
+  const nextDay = () => {
+    const nextIndex = (dayIndex + 1) % 7;
+    setGameMinutes(0);
+    setGameHours(0);
+    setDayIndex(nextIndex);
+    setStatus((prev) => ({
+      ...prev,
+      time: "00:00",
+      day: days[nextIndex],
+    }));
+  };
+
   const fastForwardActivity = () => {
     const currentActivity = status.activity || "";
     const effect = activityEffects[currentActivity];
     if (effect) {
-      changeStatus(effect.status); // langsung naik penuh
+      changeStatus(effect.status);
     }
     setIsFastForwarded(true);
     setStatus((prev) => ({ ...prev, activity: "idle" }));
@@ -274,6 +291,8 @@ export const GameStatusProvider = ({ children }: Props) => {
   }, []);
 
   useEffect(() => {
+    if (isScoreVisible) return;
+
     const interval = setInterval(() => {
       setGameMinutes((prev) => {
         let min = prev + 1;
@@ -301,7 +320,7 @@ export const GameStatusProvider = ({ children }: Props) => {
       });
     }, 1000);
     return () => clearInterval(interval);
-  }, [gameHours, dayIndex]);
+  }, [isScoreVisible, gameHours, dayIndex]);
 
   useEffect(() => {
     const [hour, minute] = status.time.split(":").map(Number);
@@ -401,6 +420,9 @@ export const GameStatusProvider = ({ children }: Props) => {
         isFastForwarded,
         moveAvatar,
         position,
+        isScoreVisible,
+        setIsScoreVisible,
+        nextDay,
       }}
     >
       {children}

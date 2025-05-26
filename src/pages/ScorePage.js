@@ -5,20 +5,9 @@ import { calculateDailyScore } from "../utils/scoreUtils";
 import "../styles/ScorePage.css";
 
 const allItems = [
-  "pencil",
-  "book",
-  "cosmetics",
-  "bracelet",
-  "camera",
-  "magnifier",
-  "toothbrush",
-  "swimsuit",
-  "hotel_ticket",
-  "bento",
-  "semanggi",
-  "rose",
-  "sandcastle",
-  "picture",
+  "pencil", "book", "cosmetics", "bracelet", "camera",
+  "magnifier", "toothbrush", "swimsuit", "hotel_ticket",
+  "bento", "semanggi", "rose", "sandcastle", "picture",
 ];
 
 const ScorePage = () => {
@@ -26,20 +15,22 @@ const ScorePage = () => {
     status,
     inventory,
     changeStatus,
-    updateActivity,
-    fastForwardActivity,
+    setIsScoreVisible,
+    nextDay,
   } = useGameStatus();
-  console.log("SCORE PAGE MOUNTED", status?.time);
 
   const [scoreData, setScoreData] = useState(null);
-
-  useEffect(() => {
-    changeStatus({ weather: "clear", activity: "idle" }); //biar gif aktivitas sm cuaca buruk ga muncul di page inii
-  }, []);
-
   const navigate = useNavigate();
 
   useEffect(() => {
+    setIsScoreVisible(true);
+
+    return () => setIsScoreVisible(false);
+  }, []);
+
+  useEffect(() => {
+    changeStatus({ weather: "clear", activity: "idle" });
+
     const result = calculateDailyScore({
       status,
       inventory,
@@ -58,59 +49,65 @@ const ScorePage = () => {
         itemScore += 2;
       }
     });
-    itemScore = Math.min(itemScore, 30);
 
+    itemScore = Math.min(itemScore, 30);
     result.details.itemScore = itemScore;
-    result.score =
+
+    result.score = 
       result.details.statusScore +
-      itemScore +
       result.details.placeScore +
-      result.details.activityScore;
+      result.details.activityScore +
+      itemScore;
 
     setScoreData(result);
 
-    const timer = setTimeout(() => {
-      navigate("/LayoutGame");
-    }, 30000);
-
+    const timer = setTimeout(() => navigate("/LayoutGame"), 30000);
     return () => clearTimeout(timer);
   }, []);
 
   if (!scoreData) return null;
 
+  const {
+    statusScore,
+    itemScore,
+    placeScore,
+    activityScore,
+  } = scoreData.details;
+
+  const totalScore = scoreData.score;
+
   return (
     <div className="score-page">
       <h1>Skor Hari Ini</h1>
-      <h2>
-        {status.day}, {status.time}
-      </h2>
+      <h2>{status.day}, {status.time}</h2>
 
       <div className="score-summary">
-        <div className="score-row">
-          <span className="score-label">Status Bar</span>
-          <span className="score-value">{statusScore} / 40</span>
-        </div>
-        <div className="score-row">
-          <span className="score-label">Item Didapat</span>
-          <span className="score-value">{itemScore} / 30</span>
-        </div>
-        <div className="score-row">
-          <span className="score-label">Tempat Dijelajahi</span>
-          <span className="score-value">{locationScore} / 20</span>
-        </div>
-        <div className="score-row">
-          <span className="score-label">Aktivitas</span>
-          <span className="score-value">{activityScore} / 20</span>
-        </div>
-
+        <ScoreRow label="Status Bar" value={statusScore} max={40} />
+        <ScoreRow label="Item Didapat" value={itemScore} max={30} />
+        <ScoreRow label="Tempat Dijelajahi" value={placeScore} max={20} />
+        <ScoreRow label="Aktivitas" value={activityScore} max={20} />
         <div className="score-total">Total: {totalScore} / 100</div>
       </div>
 
-      <button className="next-button" onClick={handleNextDay}>
+      <button
+        className="next-button"
+        onClick={() => {
+          nextDay(); 
+          setIsScoreVisible(false);
+          navigate("/LayoutGame");
+        }}
+      >
         Lanjut Hari Berikutnya
       </button>
     </div>
   );
 };
+
+const ScoreRow = ({ label, value, max }) => (
+  <div className="score-row">
+    <span className="score-label">{label}</span>
+    <span className="score-value">{value} / {max}</span>
+  </div>
+);
 
 export default ScorePage;
