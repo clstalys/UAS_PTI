@@ -3,44 +3,23 @@
   top: 80px;
   right: 20px;
   width: 120px;
-  background-color: rgba(255, 255, 255, 0); 
+  background-color: rgba(255, 255, 255, 0);
   border: 1.5px solid rgba(255, 255, 255, 0.094);
   border-radius: 12px;
   padding: 12px;
-  font-family: 'Lucida Sans', sans-serif;
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
-  backdrop-filter: blur(10px); 
+  backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   z-index: 100;
-}
 
-.inventory-bar h3 {
-  font-size: 15px;
-  margin-bottom: 12px;
-  text-align: center;
-  font-weight: bold;
-  color: #fff; 
-  text-shadow: 0 0 2px #000;
-}
-
-.inventory-bar ul {
-  list-style-type: none;
-  padding-left: 0;
-  margin: 0;
-}
-
-.inventory-item {
-  display: flex;
-  align-items: center;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
   gap: 10px;
-  margin-bottom: 10px;
-  color: #fff;
-  text-shadow: 0 0 2px #000;
 }
 
-.inventory-item img {
-  width: 24px;
-  height: 24px;
+.inventory-bar img {
+  width: 32px;
+  height: 32px;
   object-fit: contain;
   border-radius: 4px;
 }

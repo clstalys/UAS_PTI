@@ -6,7 +6,7 @@ import "../styles/gameover.css";
 import gameover from "../components/background/gameover.png";
 
 const GameOverPage = () => {
-  const { status, changeStatus } = useGameStatus(); // ✅ tambahkan status
+  const { status, changeStatus } = useGameStatus();
   const navigate = useNavigate();
 
   useEffect(() => {

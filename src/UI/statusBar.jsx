@@ -1,6 +1,37 @@
 import React from "react";
 import { useGameStatus } from "../utils/GameStatusProvider";
 import "../styles/styleLayout.css";
+import bento from "../components/item/bento.png";
+import book from "../components/item/book.png";
+import bracelet from "../components/item/bracelet.png";
+import camera from "../components/item/camera.png";
+import cosmetics from "../components/item/cosmetics.png";
+import hotel_ticket from "../components/item/hotel_ticket.png";
+import magnifier from "../components/item/magnifier.png";
+import pencil from "../components/item/pencil.png";
+import picture from "../components/item/picture.png";
+import rose from "../components/item/rose.png";
+import sandcastle from "../components/item/sandcastle.png";
+import semanggi from "../components/item/semanggi.png";
+import swimsuit from "../components/item/swimsuit.png";
+import toothbrush from "../components/item/toothbrush.png";
+
+const itemImages = {
+  bento,
+  book,
+  bracelet,
+  camera,
+  cosmetics,
+  hotel_ticket,
+  magnifier,
+  pencil,
+  picture,
+  rose,
+  sandcastle,
+  semanggi,
+  swimsuit,
+  toothbrush,
+};
 
 const getGreeting = (timeStr) => {
   const [hours] = timeStr.split(":").map(Number);
@@ -11,9 +42,11 @@ const getGreeting = (timeStr) => {
 };
 
 const StatusBar = () => {
-  const { status } = useGameStatus();
+  const { status, inventory } = useGameStatus();
   const playerName = localStorage.getItem("playerName") || "Player";
   const greeting = getGreeting(status.time);
+
+const ownedItems = Object.entries(inventory || {}).filter(([_, count]) => count > 0);
 
   return (
     <>
@@ -59,6 +92,17 @@ const StatusBar = () => {
             Uang: Rp{status.money.toLocaleString()},-
           </span>
         </div>
+      </div>
+
+      <div className="inventory-bar">
+        {ownedItems.map(([itemName], index) => (
+          <img
+            key={index}
+            src={itemImages[itemName]}
+            alt={itemName}
+            title={itemName}
+          />
+        ))}
       </div>
     </>
   );
