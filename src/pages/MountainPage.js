@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useRef } from "react";
 import StatusBar from "../UI/statusBar";
 import { useGameStatus } from "../utils/GameStatusProvider";
 import { getGameActivities } from "../utils/script";
@@ -53,6 +53,9 @@ const MountainPage = () => {
     useItem,
     inventory
   );
+  const pendakianRef = useRef(null);
+  const puncakRef = useRef(null);
+  const avatarRef = useRef(null);
 
   // State untuk menyimpan data player
   const [playerData, setPlayerData] = useState({
@@ -84,6 +87,8 @@ const MountainPage = () => {
   const navigate = useNavigate();
 
   const [position, setPosition] = useState({ top: 50, left: 50 });
+  const [showPendakian, setShowPendakian] = useState(false);
+  const [showPuncak, setShowPuncak] = useState(false);
 
   const moveAvatar = (direction) => {
     const moveAmount = 0.5;
@@ -133,6 +138,23 @@ const MountainPage = () => {
   }, []);
 
   useEffect(() => {
+    const avatarRect = avatarRef.current?.getBoundingClientRect();
+    if (!avatarRect) return;
+
+    const checkNear = (targetRef) => {
+      const targetRect = targetRef.current?.getBoundingClientRect();
+      if (!targetRect) return false;
+      return (
+        Math.abs(avatarRect.left - targetRect.left) < 80 &&
+        Math.abs(avatarRect.top - targetRect.top) < 80
+      );
+    };
+
+    setShowPendakian(checkNear(pendakianRef));
+    setShowPuncak(checkNear(puncakRef));
+  }, [position]);
+
+  useEffect(() => {
     const { hunger, happiness, energy, hygiene } = status;
     if (hunger <= 0 || happiness <= 0 || energy <= 0 || hygiene <= 0) {
       alert("Karakter kamu telah mati!");
@@ -176,6 +198,7 @@ const MountainPage = () => {
         >
           <div id="player-name">{playerData.name}</div>
           <img
+            ref={avatarRef}
             id="player-avatar"
             src={avatarImages[playerData.character] || avatarImages.dudu}
             alt="Avatar"
@@ -251,24 +274,32 @@ const MountainPage = () => {
       </div>
 
       <div className="container">
-        <div className="area" id="pendakian">
-          <h3>Pendakian</h3>
-          <button onClick={activities.camping}>Camping</button>
-          <button onClick={activities.climbMountain}>Panjat Gunung</button>
-          <button onClick={activities.collectFlora}>Kumpul Flora</button>
+        <div className="area" id="pendakian" ref={pendakianRef}>
+          {showPendakian && (
+            <>
+              <h3>Pendakian</h3>
+              <button onClick={activities.camping}>Camping</button>
+              <button onClick={activities.climbMountain}>Panjat Gunung</button>
+              <button onClick={activities.collectFlora}>Kumpul Flora</button>
+            </>
+          )}
         </div>
 
-        <div className="area" id="puncak">
-          <h3>Puncak</h3>
-          <button onClick={activities.enjoyNature}>Menikmati Alam</button>
-          <button onClick={activities.meditate}>Meditasi</button>
+        <div className="area" id="puncak" ref={puncakRef}>
+          {showPuncak && (
+            <>
+              <h3>Puncak</h3>
+              <button onClick={activities.enjoyNature}>Menikmati Alam</button>
+              <button onClick={activities.meditate}>Meditasi</button>
+            </>
+          )}
         </div>
-      </div>
 
       <div className="nav-buttons" id="back">
         <button onClick={() => navigate("/LayoutGame")}>Keluar</button>
       </div>
     </div>
+  </div>
   );
 };
 

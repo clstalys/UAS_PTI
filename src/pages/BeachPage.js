@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useRef } from "react";
 import StatusBar from "../UI/statusBar";
 import { useGameStatus } from "../utils/GameStatusProvider";
 import { getGameActivities } from "../utils/script";
@@ -54,6 +54,12 @@ const BeachPage = () => {
     inventory
   );
 
+  const pasirRef = useRef(null);
+  const lautRef = useRef(null);
+  const vendingRef = useRef(null);
+  const hotelRef = useRef(null);
+  const avatarRef = useRef(null);
+
   const navigate = useNavigate();
 
   const [playerData, setPlayerData] = useState({
@@ -76,6 +82,10 @@ const BeachPage = () => {
   };
 
   const [position, setPosition] = useState({ top: 50, left: 50 });
+  const [showPasir, setShowPasir] = useState(false);
+  const [showLaut, setShowLaut] = useState(false);
+  const [showVending, setShowVending] = useState(false);
+  const [showHotel, setShowHotel] = useState(false);
 
   const moveAvatar = (direction) => {
     const moveAmount = 0.5;
@@ -125,6 +135,25 @@ const BeachPage = () => {
   }, []);
 
   useEffect(() => {
+    const avatarRect = avatarRef.current?.getBoundingClientRect();
+    if (!avatarRect) return;
+
+    const checkNear = (targetRef) => {
+      const targetRect = targetRef.current?.getBoundingClientRect();
+      if (!targetRect) return false;
+      return (
+        Math.abs(avatarRect.left - targetRect.left) < 80 &&
+        Math.abs(avatarRect.top - targetRect.top) < 80
+      );
+    };
+
+    setShowPasir(checkNear(pasirRef));
+    setShowLaut(checkNear(lautRef));
+    setShowVending(checkNear(vendingRef));
+    setShowHotel(checkNear(hotelRef));
+  }, [position]);
+
+  useEffect(() => {
     const { hunger, happiness, energy, hygiene } = status;
     if (hunger <= 0 || happiness <= 0 || energy <= 0 || hygiene <= 0) {
       alert("Karakter kamu telah mati!");
@@ -168,6 +197,7 @@ const BeachPage = () => {
         >
           <div id="player-name">{playerData.name}</div>
           <img
+            ref={avatarRef}
             id="player-avatar"
             src={avatarImages[playerData.character] || ""}
             alt="Avatar"
@@ -237,29 +267,45 @@ const BeachPage = () => {
       </div>
 
       <div className="container">
-        <div className="area" id="pasir">
+        <div className="area" id="pasir" ref={pasirRef}>
+          {showPasir && (
+            <>
           <h3>Area Pasir</h3>
           <button onClick={activities.playSand}>Bermain Pasir</button>
           <button onClick={activities.sunbathe}>Berjemur</button>
           <button onClick={activities.sightseeing}>Berwisata</button>
+          </>
+          )}
         </div>
 
-        <div className="area" id="vending-machine">
+        <div className="area" id="vending-machine" ref={vendingRef}>
+          {showVending && (
+            <>
           <h3>Vending Machine</h3>
           <button onClick={activities.buyDrink}>Beli Minuman</button>
           <button onClick={activities.buyFood}>Beli Makanan</button>
+          </>
+          )}
         </div>
 
-        <div className="area" id="laut">
+        <div className="area" id="laut" ref={lautRef}>
+          {showLaut && (
+            <>
           <h3>Area Laut</h3>
           <button onClick={activities.swim}>Berenang</button>
+          </>
+          )}
         </div>
 
-        <div className="area" id="hotel">
+        <div className="area" id="hotel" ref={hotelRef}>
+          {showHotel && (
+            <>
           <h3>Hotel</h3>
           <button onClick={activities.buyTicket}>Beli Tiket Hotel</button>
           <button onClick={activities.sleepHotel}>Tidur</button>
           <button onClick={activities.bathHotel}>Mandi</button>
+          </>
+          )}
         </div>
       </div>
 

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useRef} from "react";
 import StatusBar from "../UI/statusBar";
 import { useGameStatus } from "../utils/GameStatusProvider";
 import { getGameActivities } from "../utils/script";
@@ -55,6 +55,11 @@ const HomePage = () => {
     inventory
   );
 
+  const tidurRef = useRef(null);
+  const mandiRef = useRef(null);
+  const dapurRef = useRef(null);
+  const tamuRef = useRef(null);
+  const avatarRef = useRef(null);
   const navigate = useNavigate();
 
   // ✅ Pindahkan pengambilan data ke dalam state React
@@ -79,6 +84,10 @@ const HomePage = () => {
   };
 
   const [position, setPosition] = useState({ top: 50, left: 50 });
+  const [showTidur, setShowTidur] = useState(false);
+  const [showMandi, setShowMandi] = useState(false);
+  const [showTamu, setShowTamu] = useState(false);
+  const [showDapur, setShowDapur] = useState(false);
 
   const moveAvatar = (direction) => {
     const moveAmount = 0.5;
@@ -127,6 +136,26 @@ const HomePage = () => {
     });
   }, []);
 
+
+  useEffect(() => {
+      const avatarRect = avatarRef.current?.getBoundingClientRect();
+      if (!avatarRect) return;
+  
+      const checkNear = (targetRef) => {
+        const targetRect = targetRef.current?.getBoundingClientRect();
+        if (!targetRect) return false;
+        return (
+          Math.abs(avatarRect.left - targetRect.left) < 80 &&
+          Math.abs(avatarRect.top - targetRect.top) < 80
+        );
+      };
+  
+      setShowTidur(checkNear(tidurRef));
+      setShowMandi(checkNear(mandiRef));
+      setShowDapur(checkNear(dapurRef));
+      setShowTamu(checkNear(tamuRef));
+  }, [position]);
+
   useEffect(() => {
     const { hunger, happiness, energy, hygiene } = status;
     if (hunger <= 0 || happiness <= 0 || energy <= 0 || hygiene <= 0) {
@@ -172,6 +201,7 @@ const HomePage = () => {
         >
           <div id="player-name">{playerData.name}</div>
           <img
+            ref={avatarRef}
             id="player-avatar"
             src={avatarImages[playerData.character] || ""}
             alt="Avatar"
@@ -240,38 +270,54 @@ const HomePage = () => {
       </div>
 
       <div className="container">
-        <div className="area" id="kamar">
-          <h3>Kamar Tidur</h3>
-          <button onClick={activities.sleep}>Tidur</button>
-          <button onClick={activities.meTime}>"Me Time"</button>
+        <div className="area" id="kamar" ref={tidurRef}>
+          {showTidur && (
+            <>
+              <h3>Kamar Tidur</h3>
+              <button onClick={activities.sleep}>Tidur</button>
+              <button onClick={activities.meTime}>"Me Time"</button>
+            </>
+          )}
         </div>
 
-        <div className="area" id="ruang-tamu">
-          <h3>Ruang Tamu</h3>
-          <button onClick={activities.watch}>Nonton</button>
-          <button onClick={activities.playGames}>Main Game</button>
-          <button onClick={activities.workOut}>Olahraga</button>
+        <div className="area" id="ruang-tamu" ref={tamuRef}>
+          {showTamu && (
+            <>
+              <h3>Ruang Tamu</h3>
+              <button onClick={activities.watch}>Nonton</button>
+              <button onClick={activities.playGames}>Main Game</button>
+              <button onClick={activities.workOut}>Olahraga</button>
+            </>
+          )}
         </div>
 
-        <div className="area" id="kamar-mandi">
-          <h3>Kamar Mandi</h3>
-          <button onClick={activities.bath}>Mandi</button>
-          <button onClick={activities.makeUp}>Dandan</button>
-          <button onClick={activities.brushTeeth}>Sikat Gigi</button>
+        <div className="area" id="kamar-mandi" ref={mandiRef}>
+          {showMandi && (
+            <>
+              <h3>Kamar Mandi</h3>
+              <button onClick={activities.bath}>Mandi</button>
+              <button onClick={activities.makeUp}>Dandan</button>
+              <button onClick={activities.brushTeeth}>Sikat Gigi</button>
+            </>
+          )}
         </div>
 
-        <div className="area" id="dapur">
-          <h3>Dapur</h3>
-          <button onClick={activities.cook}>Masak</button>
-          <button onClick={activities.eatBento}>Makan</button>
-          <button onClick={activities.cleanKitchen}>Bersih-bersih</button>
+        <div className="area" id="dapur" ref={dapurRef}>
+          {showDapur && (
+            <>
+              <h3>Dapur</h3>
+              <button onClick={activities.cook}>Masak</button>
+              <button onClick={activities.eatBento}>Makan</button>
+              <button onClick={activities.cleanKitchen}>Bersih-bersih</button>
+            </>
+          )}
         </div>
-      </div>
 
       <div className="nav-buttons" id="back">
         <button onClick={() => navigate("/LayoutGame")}>Keluar</button>
       </div>
     </div>
+  </div>
   );
 };
 

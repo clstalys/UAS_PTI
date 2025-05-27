@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useRef} from "react";
 import StatusBar from "../UI/statusBar";
 import { useGameStatus } from "../utils/GameStatusProvider";
 import { getGameActivities } from "../utils/script";
@@ -54,6 +54,11 @@ const LakePage = () => {
     inventory
   );
 
+  const tepiRef = useRef(null);
+  const dermagaRef = useRef(null);
+  const kabinRef = useRef(null);
+  const avatarRef = useRef(null);
+
   // State untuk menyimpan data player
   const [playerData, setPlayerData] = useState({
     name: "",
@@ -83,6 +88,9 @@ const LakePage = () => {
 
   const navigate = useNavigate();
   const [position, setPosition] = useState({ top: 50, left: 50 });
+  const [showTepi, setShowTepi] = useState(false);
+  const [showDermaga, setShowDermaga] = useState(false);
+  const [showKabin, setShowKabin] = useState(false);
 
   const moveAvatar = (direction) => {
     const moveAmount = 0.5;
@@ -132,6 +140,24 @@ const LakePage = () => {
   }, []);
 
   useEffect(() => {
+    const avatarRect = avatarRef.current?.getBoundingClientRect();
+    if (!avatarRect) return;
+
+    const checkNear = (targetRef) => {
+      const targetRect = targetRef.current?.getBoundingClientRect();
+      if (!targetRect) return false;
+      return (
+        Math.abs(avatarRect.left - targetRect.left) < 80 &&
+        Math.abs(avatarRect.top - targetRect.top) < 80
+      );
+    };
+
+    setShowTepi(checkNear(tepiRef));
+    setShowDermaga(checkNear(dermagaRef));
+    setShowKabin(checkNear(kabinRef));
+  }, [position]);
+
+  useEffect(() => {
     const { hunger, happiness, energy, hygiene } = status;
     if (hunger <= 0 || happiness <= 0 || energy <= 0 || hygiene <= 0) {
       alert("Karakter kamu telah mati!");
@@ -175,6 +201,7 @@ const LakePage = () => {
         >
           <div id="player-name">{playerData.name}</div>
           <img
+            ref={avatarRef}
             id="player-avatar"
             src={avatarImages[playerData.character] || avatarImages.dudu}
             alt="Avatar"
@@ -250,30 +277,42 @@ const LakePage = () => {
       </div>
 
       <div className="container">
-        <div className="area" id="tepi-danau">
-          <h3>Tepi Danau</h3>
-          <button onClick={activities.takePhoto}>Foto</button>
-          <button onClick={activities.picnic}>Piknik</button>
-          <button onClick={activities.collectFlora2}>Kumpul Flora</button>
+        <div className="area" id="tepi-danau" ref={tepiRef}>
+          {showTepi && (
+            <>
+              <h3>Tepi Danau</h3>
+              <button onClick={activities.takePhoto}>Foto</button>
+              <button onClick={activities.picnic}>Piknik</button>
+              <button onClick={activities.collectFlora2}>Kumpul Flora</button>
+            </>
+          )}
         </div>
 
-        <div className="area" id="dermaga">
-          <h3>Dermaga</h3>
-          <button onClick={activities.boatRide}>Naik Perahu</button>
-          <button onClick={activities.duckRide}>Main bersama Bebek</button>
+        <div className="area" id="dermaga" ref={dermagaRef}>
+          {showDermaga && (
+            <>
+              <h3>Dermaga</h3>
+              <button onClick={activities.boatRide}>Naik Perahu</button>
+              <button onClick={activities.duckRide}>Main bersama Bebek</button>
+            </>
+          )}
         </div>
 
-        <div className="area" id="kabin">
-          <h3>Kabin</h3>
-          <button onClick={activities.readBook}>Baca Buku</button>
-          <button onClick={activities.sleep}>Tidur</button>
+        <div className="area" id="kabin" ref={kabinRef}>
+          {showKabin && (
+            <>
+              <h3>Kabin</h3>
+              <button onClick={activities.readBook}>Baca Buku</button>
+              <button onClick={activities.sleep}>Tidur</button>
+            </>
+          )}
         </div>
-      </div>
 
       <div className="nav-buttons" id="back">
         <button onClick={() => navigate("/LayoutGame")}>Keluar</button>
       </div>
     </div>
+  </div>
   );
 };
 
