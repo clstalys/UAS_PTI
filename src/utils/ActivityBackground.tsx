@@ -13,7 +13,6 @@ const ActivityBackground: React.FC<{ children: React.ReactNode }> = ({
 
   const hideGif = ["/gameover", "/finalscore"].includes(location.pathname);
 
-  // Tentukan GIF aktivitas (jika sedang aktivitas dan bukan hujan)
   const activityGif =
     !hideGif &&
     activity !== "idle" &&
@@ -22,25 +21,22 @@ const ActivityBackground: React.FC<{ children: React.ReactNode }> = ({
       ? `/animation/${avatar}-${activity}.gif`
       : null;
 
-  // Tentukan GIF hujan
   const weatherGif =
     !hideGif && weather === "bad" && avatar
       ? `/animation/${avatar}-rain.gif`
       : null;
 
-  // Munculkan tombol Fast Forward setelah animasi dimulai
   useEffect(() => {
-    if (activity !== "idle" && avatar) {
+    if (activity !== "idle" && avatar && weather !== "bad") {
       const timeout = setTimeout(() => setShowFastForward(true), 500);
       return () => clearTimeout(timeout);
     } else {
       setShowFastForward(false);
     }
-  }, [activity, avatar]);
+  }, [activity, avatar, weather]);
 
   return (
     <div style={{ position: "relative", zIndex: 0 }}>
-      {/* GIF aktivitas */}
       {activityGif && (
         <img
           src={activityGif}
@@ -59,7 +55,6 @@ const ActivityBackground: React.FC<{ children: React.ReactNode }> = ({
         />
       )}
 
-      {/* GIF hujan */}
       {weatherGif && (
         <img
           src={weatherGif}
@@ -78,10 +73,8 @@ const ActivityBackground: React.FC<{ children: React.ReactNode }> = ({
         />
       )}
 
-      {/* Konten halaman */}
       <div style={{ position: "relative", zIndex: 1 }}>{children}</div>
 
-      {/* Tombol Fast Forward */}
       {showFastForward && (
         <button
           onClick={fastForwardActivity}

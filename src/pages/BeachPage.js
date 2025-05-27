@@ -161,6 +161,25 @@ const BeachPage = () => {
     }
   }, [status, navigate]);
 
+  useEffect(() => {
+    const isNearExit =
+      position.top >= 85 && position.left >= 40 && position.left <= 60;
+
+    if (isNearExit) {
+      navigate("/LayoutGame");
+    }
+  }, [position, navigate]);
+
+  const [canClickBack, setCanClickBack] = useState(false);
+
+  useEffect(() => {
+    const { top, left } = position;
+
+    const nearBack = Math.abs(top - 85) < 10 && Math.abs(left - 40) < 10;
+
+    setCanClickBack(nearBack);
+  }, [position]);
+
   return (
     <div
       className={getTimeClass(status.time)}
@@ -270,47 +289,52 @@ const BeachPage = () => {
         <div className="area" id="pasir" ref={pasirRef}>
           {showPasir && (
             <>
-          <h3>Area Pasir</h3>
-          <button onClick={activities.playSand}>Bermain Pasir</button>
-          <button onClick={activities.sunbathe}>Berjemur</button>
-          <button onClick={activities.sightseeing}>Berwisata</button>
-          </>
+              <h3>Area Pasir</h3>
+              <button onClick={activities.playSand}>Bermain Pasir</button>
+              <button onClick={activities.sunbathe}>Berjemur</button>
+              <button onClick={activities.sightseeing}>Berwisata</button>
+            </>
           )}
         </div>
 
         <div className="area" id="vending-machine" ref={vendingRef}>
           {showVending && (
             <>
-          <h3>Vending Machine</h3>
-          <button onClick={activities.buyDrink}>Beli Minuman</button>
-          <button onClick={activities.buyFood}>Beli Makanan</button>
-          </>
+              <h3>Vending Machine</h3>
+              <button onClick={activities.buyDrink}>Beli Minuman</button>
+              <button onClick={activities.buyFood}>Beli Makanan</button>
+            </>
           )}
         </div>
 
         <div className="area" id="laut" ref={lautRef}>
           {showLaut && (
             <>
-          <h3>Area Laut</h3>
-          <button onClick={activities.swim}>Berenang</button>
-          </>
+              <h3>Area Laut</h3>
+              <button onClick={activities.swim}>Berenang</button>
+            </>
           )}
         </div>
 
         <div className="area" id="hotel" ref={hotelRef}>
           {showHotel && (
             <>
-          <h3>Hotel</h3>
-          <button onClick={activities.buyTicket}>Beli Tiket Hotel</button>
-          <button onClick={activities.sleepHotel}>Tidur</button>
-          <button onClick={activities.bathHotel}>Mandi</button>
-          </>
+              <h3>Hotel</h3>
+              <button onClick={activities.buyTicket}>Beli Tiket Hotel</button>
+              <button onClick={activities.sleepHotel}>Tidur</button>
+              <button onClick={activities.bathHotel}>Mandi</button>
+            </>
           )}
         </div>
       </div>
 
       <div className="nav-buttons" id="back">
-        <button onClick={() => navigate("/LayoutGame")}>Keluar</button>
+        <button
+          onClick={() => navigate("/LayoutGame")}
+          disabled={!canClickBack}
+        >
+          Keluar
+        </button>
       </div>
     </div>
   );

@@ -15,7 +15,6 @@ export function getTimeClass(timeStr) {
 
 // Global variable to store active intervals for fast forward
 let activeIntervals = new Map();
-
 export function applyOverTime(
   changeStatus,
   totalChanges,
@@ -45,11 +44,23 @@ export function applyOverTime(
       clearInterval(intervalId);
       activeIntervals.delete(activityName);
       updateActivity("idle");
+
+      if (["sleep", "sleepHotel"].includes(activityName)) {
+        changeStatus((prev) => {
+          const timeStr = prev.time || "06:00";
+          const [hoursStr, minutesStr] = timeStr.split(":");
+          let hours = parseInt(hoursStr);
+          let minutes = parseInt(minutesStr);
+          hours = (hours + 2) % 24;
+          const newTime = `${hours.toString().padStart(2, "0")}:${minutesStr}`;
+          return { time: newTime };
+        });
+      }
+
       if (onFinish) onFinish();
     }
   }, interval);
 
-  // Store the interval data for potential fast forward
   activeIntervals.set(activityName, {
     intervalId,
     totalChanges,
@@ -251,7 +262,26 @@ export function getGameActivities(
         alert("Kamu belum punya tiket hotel!");
         return;
       }
-      applyOverTime(changeStatus, { energy: 20 }, 10, "sleep", updateActivity);
+      applyOverTime(
+        changeStatus,
+        { energy: 20 },
+        10,
+        "sleep",
+        updateActivity,
+        () => {
+          changeStatus((prev) => {
+            const timeStr = prev.time || "06:00";
+            const [hoursStr, minutesStr] = timeStr.split(":");
+            let hours = parseInt(hoursStr);
+            let minutes = parseInt(minutesStr);
+            hours = (hours + 2) % 24;
+            const newTime = `${hours
+              .toString()
+              .padStart(2, "0")}:${minutesStr}`;
+            return { time: newTime };
+          });
+        }
+      );
       changeStatus((prev) => {
         if ((prev.activitiesDone || []).includes("sleepHotel")) return prev;
         return {
@@ -411,7 +441,26 @@ export function getGameActivities(
       });
     },
     sleep: () => {
-      applyOverTime(changeStatus, { energy: 20 }, 10, "sleep", updateActivity);
+      applyOverTime(
+        changeStatus,
+        { energy: 20 },
+        10,
+        "sleep",
+        updateActivity,
+        () => {
+          changeStatus((prev) => {
+            const timeStr = prev.time || "06:00";
+            const [hoursStr, minutesStr] = timeStr.split(":");
+            let hours = parseInt(hoursStr);
+            let minutes = parseInt(minutesStr);
+            hours = (hours + 2) % 24;
+            const newTime = `${hours
+              .toString()
+              .padStart(2, "0")}:${minutesStr}`;
+            return { time: newTime };
+          });
+        }
+      );
       changeStatus((prev) => {
         if ((prev.activitiesDone || []).includes("sleep")) return prev;
         return {

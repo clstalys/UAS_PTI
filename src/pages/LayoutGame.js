@@ -168,6 +168,28 @@ const LayoutGame = () => {
     checkProximity();
   }, [position]);
 
+  const [canClickPantai, setCanClickPantai] = useState(false);
+  const [canClickGunung, setCanClickGunung] = useState(false);
+  const [canClickKuil, setCanClickKuil] = useState(false);
+  const [canClickRumah, setCanClickRumah] = useState(false);
+  const [canClickDanau, setCanClickDanau] = useState(false);
+
+  useEffect(() => {
+    const { top, left } = position;
+
+    const nearPantai = Math.abs(top - 18) < 10 && Math.abs(left - 24) < 10;
+    const nearGunung = Math.abs(top - 28) < 10 && Math.abs(left - 80) < 10;
+    const nearRumah = Math.abs(top - 75) < 10 && Math.abs(left - 18) < 10;
+    const nearDanau = Math.abs(top - 65) < 10 && Math.abs(left - 45) < 10;
+    const nearKuil = Math.abs(top - 80) < 10 && Math.abs(left - 75) < 10;
+
+    setCanClickPantai(nearPantai);
+    setCanClickGunung(nearGunung);
+    setCanClickRumah(nearRumah);
+    setCanClickDanau(nearDanau);
+    setCanClickKuil(nearKuil);
+  }, [position]);
+
   return (
     <div
       className={getTimeClass(status.time)}
@@ -276,34 +298,43 @@ const LayoutGame = () => {
           id="btn-home"
           ref={homeRef}
           onClick={() => navigate("/HomePage")}
+          disabled={!canClickRumah}
         >
           Rumah
         </button>
+
         <button
           id="btn-beach"
           ref={beachRef}
           onClick={() => navigate("/BeachPage")}
+          disabled={!canClickPantai}
         >
           Pantai
         </button>
+
         <button
           id="btn-mountain"
           ref={mountainRef}
           onClick={() => navigate("/MountainPage")}
+          disabled={!canClickGunung}
         >
           Gunung
         </button>
+
         <button
           id="btn-temple"
           ref={templeRef}
           onClick={() => navigate("/TemplePage")}
+          disabled={!canClickKuil}
         >
           Kuil
         </button>
+
         <button
           id="btn-lake"
           ref={lakeRef}
           onClick={() => navigate("/LakePage")}
+          disabled={!canClickDanau}
         >
           Danau
         </button>

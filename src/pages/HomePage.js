@@ -161,6 +161,25 @@ const HomePage = () => {
     }
   }, [status, navigate]);
 
+  useEffect(() => {
+    const isNearExit =
+      position.top >= 85 && position.left >= 40 && position.left <= 60;
+
+    if (isNearExit) {
+      navigate("/LayoutGame");
+    }
+  }, [position, navigate]);
+
+  const [canClickBack, setCanClickBack] = useState(false);
+
+  useEffect(() => {
+    const { top, left } = position;
+
+    const nearBack = Math.abs(top - 85) < 10 && Math.abs(left - 40) < 10;
+
+    setCanClickBack(nearBack);
+  }, [position]);
+
   return (
     <div
       className={getTimeClass(status.time)}
@@ -310,7 +329,7 @@ const HomePage = () => {
         </div>
 
         <div className="nav-buttons" id="back">
-          <button onClick={() => navigate("/LayoutGame")}>Keluar</button>
+          <button onClick={() => navigate("/LayoutGame")} disabled={!canClickBack}>Keluar</button>
         </div>
       </div>
     </div>
