@@ -50,13 +50,11 @@ const LayoutGame = () => {
   const { status, inventory } = useGameStatus();
   const navigate = useNavigate();
 
-  // ✅ Pindahkan pengambilan data ke dalam state React
   const [playerData, setPlayerData] = useState({
     name: "",
     character: "",
   });
 
-  // ✅ Ambil data player saat komponen mount
   useEffect(() => {
     const name = localStorage.getItem("playerName") || "";
     const character = localStorage.getItem("playerCharacter") || "";
@@ -159,7 +157,6 @@ const LayoutGame = () => {
           Math.abs(avatarRect.top - elRect.top) < 50;
 
         if (isNear) {
-          // Simulasikan animasi avatar masuk dulu baru navigate
           setTimeout(() => {
             navigate(loc.url);
           }, 200);
@@ -218,7 +215,6 @@ const LayoutGame = () => {
         )}
       </div>
 
-      {/* ✅ Gunakan state playerData yang sudah diperbaiki */}
       {playerData.name && playerData.character && (
         <div
           style={{

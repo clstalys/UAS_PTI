@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useRef} from "react";
+import React, { useEffect, useState, useRef } from "react";
 import StatusBar from "../UI/statusBar";
 import { useGameStatus } from "../utils/GameStatusProvider";
 import { getGameActivities } from "../utils/script";
@@ -59,22 +59,18 @@ const LakePage = () => {
   const kabinRef = useRef(null);
   const avatarRef = useRef(null);
 
-  // State untuk menyimpan data player
   const [playerData, setPlayerData] = useState({
     name: "",
     character: "",
   });
 
-  // Load player data saat component mount
   useEffect(() => {
     const name = localStorage.getItem("playerName");
     const character = localStorage.getItem("playerCharacter");
 
-    console.log("Loading player data:", { name, character }); // Debug log
-
     setPlayerData({
       name: name || "",
-      character: character || "dudu", // default fallback
+      character: character || "dudu",
     });
   }, []);
 
@@ -187,6 +183,10 @@ const LakePage = () => {
 
       <StatusBar />
 
+      <div className="nav-buttons" id="back">
+        <button onClick={() => navigate("/LayoutGame")}>Keluar</button>
+      </div>
+
       {playerData.name && playerData.character && (
         <div
           style={{
@@ -211,24 +211,25 @@ const LakePage = () => {
                 "Avatar loading error for character:",
                 playerData.character
               );
-              e.target.src = avatarImages.dudu; // Fallback ke dudu jika error
+              e.target.src = avatarImages.dudu;
             }}
           />
         </div>
       )}
-<div
-  id="joystick"
-  style={{
-    position: "absolute",
-    bottom: "50px",
-    right: "40px",
-    display: "flex",
-    flexDirection: "column",
-    alignItems: "center",
-    gap: "7px",
-    zIndex: 1000,
-  }}
->
+
+      <div
+        id="joystick"
+        style={{
+          position: "absolute",
+          bottom: "50px",
+          right: "40px",
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "center",
+          gap: "7px",
+          zIndex: 1000,
+        }}
+      >
         <div>
           <button onClick={() => moveAvatar("up")} className="arrow-btn">
             ▲
@@ -247,7 +248,7 @@ const LakePage = () => {
             ▼
           </button>
         </div>
-      </div>  
+      </div>
 
       <div className="inventory-bar">
         <h3>Inventory</h3>
@@ -307,12 +308,8 @@ const LakePage = () => {
             </>
           )}
         </div>
-
-      <div className="nav-buttons" id="back">
-        <button onClick={() => navigate("/LayoutGame")}>Keluar</button>
       </div>
     </div>
-  </div>
   );
 };
 

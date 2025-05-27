@@ -10,7 +10,7 @@ import LakePage from "./pages/LakePage";
 import MountainPage from "./pages/MountainPage";
 import TemplePage from "./pages/TemplePage";
 import GameoverPage from "./pages/GameoverPage";
-import ScorePage from "./pages/ScorePage"; // pastikan path benar
+import ScorePage from "./pages/ScorePage";
 
 function App() {
   return (

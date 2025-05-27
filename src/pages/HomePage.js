@@ -62,13 +62,11 @@ const HomePage = () => {
   const avatarRef = useRef(null);
   const navigate = useNavigate();
 
-  // ✅ Pindahkan pengambilan data ke dalam state React
   const [playerData, setPlayerData] = useState({
     name: "",
     character: "",
   });
 
-  // ✅ Ambil data player saat komponen mount
   useEffect(() => {
     const name = localStorage.getItem("playerName") || "";
     const character = localStorage.getItem("playerCharacter") || "";
@@ -185,7 +183,6 @@ const HomePage = () => {
 
       <StatusBar />
 
-      {/* ✅ Gunakan state playerData yang sudah diperbaiki */}
       {playerData.name && playerData.character && (
         <div
           style={{
