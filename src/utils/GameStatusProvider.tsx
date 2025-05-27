@@ -7,6 +7,7 @@ import React, {
 } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { applyOverTime } from "./script";
+import { fastForwardCurrentActivity } from "./script"; // Add this import
 
 type GameStatus = {
   hunger: number;
@@ -208,14 +209,11 @@ export const GameStatusProvider = ({ children }: Props) => {
   };
 
   const fastForwardActivity = () => {
-    const currentActivity = status.activity || "";
-    const effect = activityEffects[currentActivity];
-    if (effect) {
-      changeStatus(effect.status);
+    const success = fastForwardCurrentActivity(changeStatus);
+    if (success) {
+      setIsFastForwarded(true);
+      setLastActivityTime(Date.now());
     }
-    setIsFastForwarded(true);
-    setStatus((prev) => ({ ...prev, activity: "idle" }));
-    setLastActivityTime(Date.now());
   };
 
   const addItem = (itemName: string) => {

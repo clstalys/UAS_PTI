@@ -1,5 +1,8 @@
 import { useEffect, useState } from "react";
 
+// Note: Add this import to your GameStatusProvider.js:
+// import { fastForwardCurrentActivity } from "./script";
+
 export function getTimeClass(timeStr) {
   if (!timeStr || typeof timeStr !== "string") return "";
   const [hoursStr] = timeStr.split(":");
@@ -9,6 +12,9 @@ export function getTimeClass(timeStr) {
   if (hours >= 16 && hours < 18) return "evening";
   return "night";
 }
+
+// Global variable to store active intervals for fast forward
+let activeIntervals = new Map();
 
 export function applyOverTime(
   changeStatus,
@@ -37,10 +43,59 @@ export function applyOverTime(
     currentStep++;
     if (currentStep >= steps) {
       clearInterval(intervalId);
+      activeIntervals.delete(activityName);
       updateActivity("idle");
       if (onFinish) onFinish();
     }
   }, interval);
+
+  // Store the interval data for potential fast forward
+  activeIntervals.set(activityName, {
+    intervalId,
+    totalChanges,
+    currentStep,
+    steps,
+    perTickChanges,
+    onFinish,
+    updateActivity,
+  });
+}
+
+// New function to handle fast forward
+export function fastForwardCurrentActivity(changeStatus) {
+  const currentActivity = Array.from(activeIntervals.keys())[0];
+  if (!currentActivity) return false;
+
+  const intervalData = activeIntervals.get(currentActivity);
+  if (!intervalData) return false;
+
+  // Clear the current interval
+  clearInterval(intervalData.intervalId);
+
+  // Calculate remaining changes and apply them immediately
+  const remainingSteps = intervalData.steps - intervalData.currentStep;
+  const remainingChanges = {};
+
+  for (const key in intervalData.totalChanges) {
+    const total = intervalData.totalChanges[key];
+    if (typeof total === "number") {
+      remainingChanges[key] = intervalData.perTickChanges[key] * remainingSteps;
+    }
+  }
+
+  // Apply remaining changes immediately
+  changeStatus(remainingChanges);
+
+  // Clean up
+  activeIntervals.delete(currentActivity);
+  intervalData.updateActivity("idle");
+
+  // Call onFinish if it exists
+  if (intervalData.onFinish) {
+    intervalData.onFinish();
+  }
+
+  return true;
 }
 
 export function getGameActivities(
@@ -63,7 +118,9 @@ export function getGameActivities(
         }
         changeStatus({ money: -100000 });
         addItem("hotel_ticket");
-        alert("Tiket hotel dibeli seharga Rp100.000 dan ditambahkan ke item bar.");
+        alert(
+          "Tiket hotel dibeli seharga Rp100.000 dan ditambahkan ke item bar."
+        );
         return;
       }
 
@@ -191,9 +248,9 @@ export function getGameActivities(
 
     sleepHotel: () => {
       if (!useItem("hotel_ticket")) {
-          alert("Kamu belum punya tiket hotel!");
-          return;
-        }      
+        alert("Kamu belum punya tiket hotel!");
+        return;
+      }
       applyOverTime(changeStatus, { energy: 20 }, 10, "sleep", updateActivity);
       changeStatus((prev) => {
         if ((prev.activitiesDone || []).includes("sleepHotel")) return prev;
@@ -414,7 +471,9 @@ export function getGameActivities(
     },
     collectFlora: () => {
       if (status?.hasCollect) {
-        alert("Kamu sudah pernah mengumpulkan flora di gunung. Tidak bisa lagi.");
+        alert(
+          "Kamu sudah pernah mengumpulkan flora di gunung. Tidak bisa lagi."
+        );
         return;
       }
       if (!useItem("magnifier")) return;
@@ -638,7 +697,9 @@ export function getGameActivities(
     },
     collectFlora2: () => {
       if (status?.hasCollect2) {
-        alert("Kamu sudah pernah mengumpulkan flora di danau. Tidak bisa lagi.");
+        alert(
+          "Kamu sudah pernah mengumpulkan flora di danau. Tidak bisa lagi."
+        );
         return;
       }
       if (!useItem("magnifier")) return;
