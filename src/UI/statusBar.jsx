@@ -95,13 +95,11 @@ const ownedItems = Object.entries(inventory || {}).filter(([_, count]) => count 
       </div>
 
       <div className="inventory-bar">
-        {ownedItems.map(([itemName], index) => (
-          <img
-            key={index}
-            src={itemImages[itemName]}
-            alt={itemName}
-            title={itemName}
-          />
+        {Object.entries(inventory).map(([key, item], index) => (
+          <div key={index} className="inventory-item">
+            <img src={item.image} alt="" />
+            {item.count > 1 && <span className="item-count">x{item.count}</span>}
+          </div>
         ))}
       </div>
     </>

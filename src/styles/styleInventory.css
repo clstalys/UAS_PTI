@@ -2,8 +2,8 @@
   position: fixed;
   top: 80px;
   right: 20px;
-  width: 60px; /* sempit karena 1 kolom */
-  max-height: 260px;
+  width: 170px;
+  max-height: 300px;
   overflow-y: auto;
 
   background-color: rgba(255, 255, 255, 0.1);
@@ -20,11 +20,11 @@
 
 .inventory-item {
   position: relative;
-  width: 36px;
-  height: 36px;
+  width: 48px;
+  height: 48px;
   display: flex;
   align-items: center;
-  justify-content: flex-start; /* gambar rata kiri */
+  justify-content: flex-start;
 }
 
 .inventory-item img {
@@ -37,11 +37,19 @@
 .item-count {
   position: absolute;
   bottom: -6px;
-  right: -8px;
+  right: -6px;
+
+  font-size: 20px !important; 
+  font-family: Arial, sans-serif !important; 
+  font-weight: bold;
+  line-height: 1;
   background-color: black;
   color: white;
-  font-size: 10px;
   padding: 2px 5px;
   border-radius: 10px;
-  font-weight: bold;
+}
+
+.inventory-bar, .inventory-item, .item-count {
+  font-family: Arial, sans-serif !important;
+  font-size: 20px !important;
 }
