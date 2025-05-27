@@ -14,42 +14,37 @@
 
   display: flex;
   flex-direction: column;
-  gap: 10px;
   z-index: 100;
+}
+.inventory-bar h3 {
+  margin-bottom: 4px;
+  font-size: 16px;
+}
+
+.inventory-bar ul {
+  list-style: none;
+  padding-left: 0;
+  margin: 0;
 }
 
 .inventory-item {
-  position: relative;
-  width: 48px;
-  height: 48px;
   display: flex;
   align-items: center;
-  justify-content: flex-start;
+  gap: 4px;
+  padding: 2px;
+  background-color: rgba(255, 255, 255, 0.05);
+  /* border-radius: 6px; */
 }
 
 .inventory-item img {
-  width: 100%;
-  height: 100%;
+  width: 24px;
+  height: 24px;
   object-fit: contain;
   border-radius: 4px;
 }
 
-.item-count {
-  position: absolute;
-  bottom: -6px;
-  right: -6px;
-
-  font-size: 20px !important; 
-  font-family: Arial, sans-serif !important; 
-  font-weight: bold;
-  line-height: 1;
-  background-color: black;
-  color: white;
-  padding: 2px 5px;
-  border-radius: 10px;
-}
-
-.inventory-bar, .inventory-item, .item-count {
-  font-family: Arial, sans-serif !important;
-  font-size: 20px !important;
+.inventory-item span {
+  font-size: 14px;
+  font-family: Arial, sans-serif;
+  color: #000;
 }

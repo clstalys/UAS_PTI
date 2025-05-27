@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useRef} from "react";
+import React, { useEffect, useState, useRef } from "react";
 import StatusBar from "../UI/statusBar";
 import { useGameStatus } from "../utils/GameStatusProvider";
 import { getGameActivities } from "../utils/script";
@@ -136,24 +136,23 @@ const HomePage = () => {
     });
   }, []);
 
-
   useEffect(() => {
-      const avatarRect = avatarRef.current?.getBoundingClientRect();
-      if (!avatarRect) return;
-  
-      const checkNear = (targetRef) => {
-        const targetRect = targetRef.current?.getBoundingClientRect();
-        if (!targetRect) return false;
-        return (
-          Math.abs(avatarRect.left - targetRect.left) < 80 &&
-          Math.abs(avatarRect.top - targetRect.top) < 80
-        );
-      };
-  
-      setShowTidur(checkNear(tidurRef));
-      setShowMandi(checkNear(mandiRef));
-      setShowDapur(checkNear(dapurRef));
-      setShowTamu(checkNear(tamuRef));
+    const avatarRect = avatarRef.current?.getBoundingClientRect();
+    if (!avatarRect) return;
+
+    const checkNear = (targetRef) => {
+      const targetRect = targetRef.current?.getBoundingClientRect();
+      if (!targetRect) return false;
+      return (
+        Math.abs(avatarRect.left - targetRect.left) < 80 &&
+        Math.abs(avatarRect.top - targetRect.top) < 80
+      );
+    };
+
+    setShowTidur(checkNear(tidurRef));
+    setShowMandi(checkNear(mandiRef));
+    setShowDapur(checkNear(dapurRef));
+    setShowTamu(checkNear(tamuRef));
   }, [position]);
 
   useEffect(() => {
@@ -313,11 +312,11 @@ const HomePage = () => {
           )}
         </div>
 
-      <div className="nav-buttons" id="back">
-        <button onClick={() => navigate("/LayoutGame")}>Keluar</button>
+        <div className="nav-buttons" id="back">
+          <button onClick={() => navigate("/LayoutGame")}>Keluar</button>
+        </div>
       </div>
     </div>
-  </div>
   );
 };
 
