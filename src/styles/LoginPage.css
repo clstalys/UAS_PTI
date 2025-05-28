@@ -1,6 +1,6 @@
 .login-container {
   height: 100vh;
-  background-image: url("/assets/login-bg.png"); /* Pastikan file gambar ada di public/assets */
+  background-image: url("/assets/loginpage.png");
   background-size: cover;
   background-position: center;
   display: flex;
