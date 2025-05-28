@@ -4,7 +4,7 @@ import StatusBar from "../UI/statusBar";
 import { getTimeClass } from "../utils/script";
 import { useGameStatus } from "../utils/GameStatusProvider";
 import "../styles/styleLayout.css";
-import gamelayout from "../components/background/gamelayout.jpg";
+import gamelayout from "../components/background/layoutt.png";
 import dudu from "../components/avatar/duduu.png";
 import bubu from "../components/avatar/bubu.png";
 import quby from "../components/avatar/quby.png";

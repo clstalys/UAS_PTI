@@ -54,6 +54,7 @@ const LakePage = () => {
     visitPlace,
     collectItem,
   } = useGameStatus();
+
   const activities = getGameActivities(
     changeStatus,
     status,
