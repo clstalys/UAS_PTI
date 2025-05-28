@@ -11,6 +11,7 @@ import MountainPage from "./pages/MountainPage";
 import TemplePage from "./pages/TemplePage";
 import GameoverPage from "./pages/GameoverPage";
 import ScorePage from "./pages/ScorePage";
+import LoginPage from "./pages/LoginPage";
 
 function App() {
   return (
@@ -25,6 +26,7 @@ function App() {
       <Route path="/TemplePage" element={<TemplePage />} />
       <Route path="/gameover" element={<GameoverPage />} />
       <Route path="/score" element={<ScorePage />} />
+      <Route path="/login" element={<LoginPage />} />
     </Routes>
   );
 }
