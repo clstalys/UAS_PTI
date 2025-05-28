@@ -16,7 +16,8 @@ import LoginPage from "./pages/LoginPage";
 function App() {
   return (
     <Routes>
-      <Route path="/" element={<UcupMenjelajahNusantara />} />
+      <Route path="/" element={<LoginPage />} />
+      <Route path="/welcome" element={<UcupMenjelajahNusantara />} />
       <Route path="/AvatarSelection" element={<AvatarSelection />} />
       <Route path="/LayoutGame" element={<LayoutGame />} />
       <Route path="/HomePage" element={<HomePage />} />
