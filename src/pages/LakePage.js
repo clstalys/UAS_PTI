@@ -43,8 +43,17 @@ const itemImages = {
 };
 
 const LakePage = () => {
-  const { status, changeStatus, updateActivity, inventory, addItem, useItem } =
-    useGameStatus();
+  const {
+    status,
+    changeStatus,
+    updateActivity,
+    inventory,
+    addItem,
+    useItem,
+    recordActivity,
+    visitPlace,
+    collectItem,
+  } = useGameStatus();
   const activities = getGameActivities(
     changeStatus,
     status,
@@ -126,13 +135,7 @@ const LakePage = () => {
   }, []);
 
   useEffect(() => {
-    changeStatus((prev) => {
-      if ((prev.placesVisited || []).includes("lake")) return prev;
-      return {
-        ...prev,
-        placesVisited: [...(prev.placesVisited || []), "lake"],
-      };
-    });
+    visitPlace("lake");
   }, []);
 
   useEffect(() => {
@@ -203,7 +206,12 @@ const LakePage = () => {
       <StatusBar />
 
       <div className="nav-buttons" id="back">
-        <button onClick={() => navigate("/LayoutGame")} disabled={!canClickBack}>Keluar</button>
+        <button
+          onClick={() => navigate("/LayoutGame")}
+          disabled={!canClickBack}
+        >
+          Keluar
+        </button>
       </div>
 
       {playerData.name && playerData.character && (
@@ -301,9 +309,34 @@ const LakePage = () => {
           {showTepi && (
             <>
               <h3>Tepi Danau</h3>
-              <button onClick={activities.takePhoto}>Foto</button>
-              <button onClick={activities.picnic}>Piknik</button>
-              <button onClick={activities.collectFlora2}>Kumpul Flora</button>
+              <button
+                onClick={() => {
+                  activities.takePhoto();
+                  recordActivity("photo");
+                  collectItem("picture");
+                }}
+              >
+                Foto
+              </button>
+
+              <button
+                onClick={() => {
+                  activities.picnic();
+                  recordActivity("picnic");
+                }}
+              >
+                Piknik
+              </button>
+
+              <button
+                onClick={() => {
+                  activities.collectFlora2();
+                  recordActivity("flora2");
+                  collectItem("rose");
+                }}
+              >
+                Kumpul Flora
+              </button>
             </>
           )}
         </div>
@@ -312,8 +345,23 @@ const LakePage = () => {
           {showDermaga && (
             <>
               <h3>Dermaga</h3>
-              <button onClick={activities.boatRide}>Naik Perahu</button>
-              <button onClick={activities.duckRide}>Main bersama Bebek</button>
+              <button
+                onClick={() => {
+                  activities.boatRide();
+                  recordActivity("boat");
+                }}
+              >
+                Naik Perahu
+              </button>
+
+              <button
+                onClick={() => {
+                  activities.duckRide();
+                  recordActivity("duck");
+                }}
+              >
+                Main bersama Bebek
+              </button>
             </>
           )}
         </div>
@@ -322,8 +370,23 @@ const LakePage = () => {
           {showKabin && (
             <>
               <h3>Kabin</h3>
-              <button onClick={activities.readBook}>Baca Buku</button>
-              <button onClick={activities.sleep}>Tidur</button>
+              <button
+                onClick={() => {
+                  activities.readBook();
+                  recordActivity("book");
+                }}
+              >
+                Baca Buku
+              </button>
+
+              <button
+                onClick={() => {
+                  activities.sleep();
+                  recordActivity("sleep");
+                }}
+              >
+                Tidur
+              </button>
             </>
           )}
         </div>

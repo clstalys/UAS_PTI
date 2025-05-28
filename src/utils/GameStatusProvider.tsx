@@ -23,6 +23,7 @@ type GameStatus = {
   hasDrawn: boolean;
   activitiesDone?: string[];
   placesVisited?: string[];
+  itemsCollected?: string[];
 };
 
 type GameStatusContextType = {
@@ -41,6 +42,9 @@ type GameStatusContextType = {
   isScoreVisible: boolean;
   setIsScoreVisible: (value: boolean) => void;
   nextDay: () => void;
+  recordActivity: (activity: string) => void;
+  visitPlace: (place: string) => void;
+  collectItem: (itemName: string) => void;
 };
 
 const GameStatusContext = createContext<GameStatusContextType | undefined>(
@@ -151,6 +155,37 @@ export const GameStatusProvider = ({ children }: Props) => {
       return { ...prev, ...updated };
     });
     setLastActivityTime(Date.now());
+  };
+  const recordActivity = (activity: string) => {
+    setStatus((prev) => ({
+      ...prev,
+      activitiesDone: Array.from(
+        new Set([...(prev.activitiesDone || []), activity])
+      ),
+    }));
+  };
+
+  const visitPlace = (place: string) => {
+    setStatus((prev) => ({
+      ...prev,
+      placesVisited: Array.from(
+        new Set([...(prev.placesVisited || []), place])
+      ),
+    }));
+  };
+
+  const collectItem = (itemName: string) => {
+    setStatus((prev) => ({
+      ...prev,
+      itemsCollected: Array.from(
+        new Set([...(prev.itemsCollected || []), itemName])
+      ),
+    }));
+
+    setInventory((prev) => ({
+      ...prev,
+      [itemName]: (prev[itemName] || 0) + 1,
+    }));
   };
 
   const updateActivity = (activity: string) => {
@@ -315,7 +350,7 @@ export const GameStatusProvider = ({ children }: Props) => {
 
         return min;
       });
-    }, 1000);
+    }, 83);
     return () => clearInterval(interval);
   }, [isScoreVisible, gameHours, dayIndex]);
 
@@ -420,6 +455,9 @@ export const GameStatusProvider = ({ children }: Props) => {
         isScoreVisible,
         setIsScoreVisible,
         nextDay,
+        recordActivity, // 👈 Tambah ini
+        visitPlace, // 👈 Tambah ini
+        collectItem, // 👈 Tambah ini
       }}
     >
       {children}
