@@ -290,9 +290,13 @@ const BeachPage = () => {
           {showPasir && (
             <>
               <h3>Area Pasir</h3>
-              <button onClick={activities.playSand}>Bermain Pasir</button>
-              <button onClick={activities.sunbathe}>Berjemur</button>
-              <button onClick={activities.sightseeing}>Berwisata</button>
+              <div
+                style={{ display: "flex", flexDirection: "column", gap: "8px" }}
+              >
+                <button onClick={activities.playSand}>Bermain Pasir</button>
+                <button onClick={activities.sunbathe}>Berjemur</button>
+                <button onClick={activities.sightseeing}>Berwisata</button>
+              </div>
             </>
           )}
         </div>
@@ -300,9 +304,14 @@ const BeachPage = () => {
         <div className="area" id="vending-machine" ref={vendingRef}>
           {showVending && (
             <>
-              <h3>Vending Machine</h3>
-              <button onClick={activities.buyDrink}>Beli Minuman</button>
-              <button onClick={activities.buyFood}>Beli Makanan</button>
+              <h3>Vending</h3>
+              <h3>Machine</h3>
+              <div
+                style={{ display: "flex", flexDirection: "column", gap: "8px" }}
+              >
+                <button onClick={activities.buyDrink}>Beli Minuman</button>
+                <button onClick={activities.buyFood}>Beli Makanan</button>
+              </div>
             </>
           )}
         </div>
@@ -320,9 +329,13 @@ const BeachPage = () => {
           {showHotel && (
             <>
               <h3>Hotel</h3>
-              <button onClick={activities.buyTicket}>Beli Tiket Hotel</button>
-              <button onClick={activities.sleepHotel}>Tidur</button>
-              <button onClick={activities.bathHotel}>Mandi</button>
+              <div
+                style={{ display: "flex", flexDirection: "column", gap: "8px" }}
+              >
+                <button onClick={activities.buyTicket}>Beli Tiket Hotel</button>
+                <button onClick={activities.sleepHotel}>Tidur</button>
+                <button onClick={activities.bathHotel}>Mandi</button>
+              </div>
             </>
           )}
         </div>

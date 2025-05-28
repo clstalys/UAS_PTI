@@ -289,8 +289,12 @@ const HomePage = () => {
           {showTidur && (
             <>
               <h3>Kamar Tidur</h3>
-              <button onClick={activities.sleep}>Tidur</button>
-              <button onClick={activities.meTime}>"Me Time"</button>
+              <div
+                style={{ display: "flex", flexDirection: "column", gap: "8px" }}
+              >
+                <button onClick={activities.sleep}>Tidur</button>
+                <button onClick={activities.meTime}>"Me Time"</button>
+              </div>
             </>
           )}
         </div>
@@ -299,9 +303,13 @@ const HomePage = () => {
           {showTamu && (
             <>
               <h3>Ruang Tamu</h3>
-              <button onClick={activities.watch}>Nonton</button>
-              <button onClick={activities.playGames}>Main Game</button>
-              <button onClick={activities.workOut}>Olahraga</button>
+              <div
+                style={{ display: "flex", flexDirection: "column", gap: "8px" }}
+              >
+                <button onClick={activities.watch}>Nonton</button>
+                <button onClick={activities.playGames}>Main Game</button>
+                <button onClick={activities.workOut}>Olahraga</button>
+              </div>
             </>
           )}
         </div>
@@ -310,9 +318,13 @@ const HomePage = () => {
           {showMandi && (
             <>
               <h3>Kamar Mandi</h3>
-              <button onClick={activities.bath}>Mandi</button>
-              <button onClick={activities.makeUp}>Dandan</button>
-              <button onClick={activities.brushTeeth}>Sikat Gigi</button>
+              <div
+                style={{ display: "flex", flexDirection: "column", gap: "8px" }}
+              >
+                <button onClick={activities.bath}>Mandi</button>
+                <button onClick={activities.makeUp}>Dandan</button>
+                <button onClick={activities.brushTeeth}>Sikat Gigi</button>
+              </div>
             </>
           )}
         </div>
@@ -321,15 +333,24 @@ const HomePage = () => {
           {showDapur && (
             <>
               <h3>Dapur</h3>
-              <button onClick={activities.cook}>Masak</button>
-              <button onClick={activities.eatBento}>Makan</button>
-              <button onClick={activities.cleanKitchen}>Bersih-bersih</button>
+              <div
+                style={{ display: "flex", flexDirection: "column", gap: "8px" }}
+              >
+                <button onClick={activities.cook}>Masak</button>
+                <button onClick={activities.eatBento}>Makan</button>
+                <button onClick={activities.cleanKitchen}>Bersih-bersih</button>
+              </div>
             </>
           )}
         </div>
 
         <div className="nav-buttons" id="back">
-          <button onClick={() => navigate("/LayoutGame")} disabled={!canClickBack}>Keluar</button>
+          <button
+            onClick={() => navigate("/LayoutGame")}
+            disabled={!canClickBack}
+          >
+            Keluar
+          </button>
         </div>
       </div>
     </div>

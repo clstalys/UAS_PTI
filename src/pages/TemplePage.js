@@ -298,10 +298,14 @@ const TemplePage = () => {
           {showHalaman && (
             <>
               <h3>Halaman Depan</h3>
-              <button onClick={activities.cleanTemple}>
-                Membersihkan Kuil
-              </button>
-              <button onClick={activities.ringBell}>Membunyikan Bel</button>
+              <div
+                style={{ display: "flex", flexDirection: "column", gap: "8px" }}
+              >
+                <button onClick={activities.cleanTemple}>
+                  Membersihkan Kuil
+                </button>
+                <button onClick={activities.ringBell}>Membunyikan Bel</button>
+              </div>
             </>
           )}
         </div>
@@ -325,7 +329,12 @@ const TemplePage = () => {
         </div>
 
         <div className="nav-buttons" id="back">
-          <button onClick={() => navigate("/LayoutGame")} disabled={!canClickBack}>Keluar</button>
+          <button
+            onClick={() => navigate("/LayoutGame")}
+            disabled={!canClickBack}
+          >
+            Keluar
+          </button>
         </div>
       </div>
     </div>

@@ -295,9 +295,13 @@ const MountainPage = () => {
           {showPendakian && (
             <>
               <h3>Pendakian</h3>
-              <button onClick={activities.camping}>Camping</button>
-              <button onClick={activities.climbMountain}>Panjat Gunung</button>
-              <button onClick={activities.collectFlora}>Kumpul Flora</button>
+              <div
+                style={{ display: "flex", flexDirection: "column", gap: "8px" }}
+              >
+                <button onClick={activities.camping}>Camping</button>
+                <button onClick={activities.climbMountain}>Panjat Gunung</button>
+                <button onClick={activities.collectFlora}>Kumpul Flora</button>
+              </div>
             </>
           )}
         </div>
@@ -306,8 +310,12 @@ const MountainPage = () => {
           {showPuncak && (
             <>
               <h3>Puncak</h3>
-              <button onClick={activities.enjoyNature}>Menikmati Alam</button>
-              <button onClick={activities.meditate}>Meditasi</button>
+              <div
+                style={{ display: "flex", flexDirection: "column", gap: "8px" }}
+              >
+                <button onClick={activities.enjoyNature}>Menikmati Alam</button>
+                <button onClick={activities.meditate}>Meditasi</button>
+              </div>
             </>
           )}
         </div>

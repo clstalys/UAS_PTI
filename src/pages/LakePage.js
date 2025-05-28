@@ -310,34 +310,38 @@ const LakePage = () => {
           {showTepi && (
             <>
               <h3>Tepi Danau</h3>
-              <button
-                onClick={() => {
-                  activities.takePhoto();
-                  recordActivity("photo");
-                  collectItem("picture");
-                }}
+              <div
+                style={{ display: "flex", flexDirection: "column", gap: "8px" }}
               >
-                Foto
-              </button>
+                <button
+                  onClick={() => {
+                    activities.takePhoto();
+                    recordActivity("photo");
+                    collectItem("picture");
+                  }}
+                >
+                  Foto
+                </button>
 
-              <button
-                onClick={() => {
-                  activities.picnic();
-                  recordActivity("picnic");
-                }}
-              >
-                Piknik
-              </button>
+                <button
+                  onClick={() => {
+                    activities.picnic();
+                    recordActivity("picnic");
+                  }}
+                >
+                  Piknik
+                </button>
 
-              <button
-                onClick={() => {
-                  activities.collectFlora2();
-                  recordActivity("flora2");
-                  collectItem("rose");
-                }}
-              >
-                Kumpul Flora
-              </button>
+                <button
+                  onClick={() => {
+                    activities.collectFlora2();
+                    recordActivity("flora2");
+                    collectItem("rose");
+                  }}
+                >
+                  Kumpul Flora
+                </button>
+              </div>
             </>
           )}
         </div>
@@ -346,23 +350,27 @@ const LakePage = () => {
           {showDermaga && (
             <>
               <h3>Dermaga</h3>
-              <button
-                onClick={() => {
-                  activities.boatRide();
-                  recordActivity("boat");
-                }}
+              <div
+                style={{ display: "flex", flexDirection: "column", gap: "8px" }}
               >
-                Naik Perahu
-              </button>
+                <button
+                  onClick={() => {
+                    activities.boatRide();
+                    recordActivity("boat");
+                  }}
+                >
+                  Naik Perahu
+                </button>
 
-              <button
-                onClick={() => {
-                  activities.duckRide();
-                  recordActivity("duck");
-                }}
-              >
-                Main bersama Bebek
-              </button>
+                <button
+                  onClick={() => {
+                    activities.duckRide();
+                    recordActivity("duck");
+                  }}
+                >
+                  Main bersama Bebek
+                </button>
+              </div>
             </>
           )}
         </div>
@@ -371,23 +379,27 @@ const LakePage = () => {
           {showKabin && (
             <>
               <h3>Kabin</h3>
-              <button
-                onClick={() => {
-                  activities.readBook();
-                  recordActivity("book");
-                }}
+              <div
+                style={{ display: "flex", flexDirection: "column", gap: "8px" }}
               >
-                Baca Buku
-              </button>
+                <button
+                  onClick={() => {
+                    activities.readBook();
+                    recordActivity("book");
+                  }}
+                >
+                  Baca Buku
+                </button>
 
-              <button
-                onClick={() => {
-                  activities.sleep();
-                  recordActivity("sleep");
-                }}
-              >
-                Tidur
-              </button>
+                <button
+                  onClick={() => {
+                    activities.sleep();
+                    recordActivity("sleep");
+                  }}
+                >
+                  Tidur
+                </button>
+              </div>
             </>
           )}
         </div>
