@@ -9,13 +9,13 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  font-family: 'Courier New', monospace;
+  font-family: "Courier New", monospace;
   position: relative;
 }
 
 /* Scanline effect seperti CRT monitor */
 .login-container::before {
-  content: '';
+  content: "";
   position: absolute;
   top: 0;
   left: 0;
@@ -33,12 +33,15 @@
 }
 
 @keyframes scanlines {
-  0% { transform: translateY(0px); }
-  100% { transform: translateY(4px); }
+  0% {
+    transform: translateY(0px);
+  }
+  100% {
+    transform: translateY(4px);
+  }
 }
 
 .login-box {
-  /* Classic 16-bit game window */
   background: #d4d4d4;
   border: none;
   padding: 0;
@@ -46,21 +49,12 @@
   position: relative;
   z-index: 1;
   image-rendering: pixelated;
-  /* Hard pixel borders */
-  box-shadow: 
-    /* Outer dark border */
-    0 0 0 2px #000000,
-    /* Light highlight */
-    2px 2px 0 2px #ffffff,
-    /* Medium shadow */
-    4px 4px 0 2px #808080,
-    /* Dark shadow */
+  box-shadow: 0 0 0 2px #000000, 2px 2px 0 2px #ffffff, 4px 4px 0 2px #808080,
     6px 6px 0 2px #000000;
 }
 
-/* Window title bar */
 .login-box::before {
-  content: '● ● ●';
+  content: "● ● ●";
   position: absolute;
   top: 0;
   left: 0;
@@ -78,7 +72,7 @@
 
 /* Window close button */
 .login-box::after {
-  content: '✕';
+  content: "✕";
   position: absolute;
   top: 4px;
   right: 8px;
@@ -90,9 +84,7 @@
   line-height: 16px;
   text-align: center;
   border: 1px solid #808080;
-  box-shadow: 
-    inset 1px 1px 0 #ffffff,
-    inset -1px -1px 0 #404040;
+  box-shadow: inset 1px 1px 0 #ffffff, inset -1px -1px 0 #404040;
 }
 
 .login-box h2 {
@@ -116,7 +108,7 @@
 
 /* Labels yang terlihat retro */
 .login-box form::before {
-  content: 'ENTER CREDENTIALS:';
+  content: "ENTER CREDENTIALS:";
   font-size: 8px;
   color: #404040;
   letter-spacing: 1px;
@@ -129,27 +121,23 @@
   border: none;
   background: #ffffff;
   font-size: 11px;
-  font-family: 'Courier New', monospace;
+  font-family: "Courier New", monospace;
   color: #000;
   outline: none;
   /* Hard inset border */
-  box-shadow: 
-    inset 2px 2px 0 #808080,
-    inset -1px -1px 0 #ffffff,
-    inset 2px 2px 4px rgba(0,0,0,0.3);
+  box-shadow: inset 2px 2px 0 #808080, inset -1px -1px 0 #ffffff,
+    inset 2px 2px 4px rgba(0, 0, 0, 0.3);
 }
 
 .login-box input:focus {
   background: #ffffcc;
-  box-shadow: 
-    inset 2px 2px 0 #404040,
-    inset -1px -1px 0 #ffffff,
-    inset 2px 2px 4px rgba(0,0,0,0.4);
+  box-shadow: inset 2px 2px 0 #404040, inset -1px -1px 0 #ffffff,
+    inset 2px 2px 4px rgba(0, 0, 0, 0.4);
 }
 
 .login-box input::placeholder {
   color: #808080;
-  font-family: 'Courier New', monospace;
+  font-family: "Courier New", monospace;
   font-size: 10px;
 }
 
@@ -162,31 +150,25 @@
   font-weight: bold;
   font-size: 11px;
   cursor: pointer;
-  font-family: 'Courier New', monospace;
+  font-family: "Courier New", monospace;
   text-transform: uppercase;
   letter-spacing: 1px;
   margin-top: 8px;
   /* 3D button effect */
-  box-shadow: 
-    inset 2px 2px 0 #ffffff,
-    inset -2px -2px 0 #808080,
+  box-shadow: inset 2px 2px 0 #ffffff, inset -2px -2px 0 #808080,
     2px 2px 0 #404040;
   transition: none;
 }
 
 .login-box button:hover {
   background: #d0d0d0;
-  box-shadow: 
-    inset 2px 2px 0 #ffffff,
-    inset -2px -2px 0 #a0a0a0,
+  box-shadow: inset 2px 2px 0 #ffffff, inset -2px -2px 0 #a0a0a0,
     2px 2px 0 #404040;
 }
 
 .login-box button:active {
   /* Pressed button effect */
-  box-shadow: 
-    inset 2px 2px 0 #808080,
-    inset -1px -1px 0 #ffffff,
+  box-shadow: inset 2px 2px 0 #808080, inset -1px -1px 0 #ffffff,
     1px 1px 0 #404040;
   transform: translate(1px, 1px);
 }
@@ -198,39 +180,45 @@
   background: #ffcccc;
   padding: 8px;
   margin: 8px 20px 0 20px;
-  font-family: 'Courier New', monospace;
+  font-family: "Courier New", monospace;
   /* Alert box style */
   border: 2px solid #cc0000;
-  box-shadow: 
-    inset 1px 1px 0 #ffffff,
-    inset -1px -1px 0 #990000;
+  box-shadow: inset 1px 1px 0 #ffffff, inset -1px -1px 0 #990000;
   animation: pixelBlink 1s ease-in-out infinite;
 }
 
 @keyframes pixelBlink {
-  0%, 50% { opacity: 1; }
-  51%, 100% { opacity: 0.3; }
+  0%,
+  50% {
+    opacity: 1;
+  }
+  51%,
+  100% {
+    opacity: 0.3;
+  }
 }
 
 /* Pixel perfect grid overlay */
 .login-box {
-  background-image: 
-    linear-gradient(rgba(0,0,0,0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(0,0,0,0.05) 1px, transparent 1px);
+  background-image: linear-gradient(rgba(0, 0, 0, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.05) 1px, transparent 1px);
   background-size: 8px 8px;
 }
 
 /* Adding pixel noise texture */
 .login-container::after {
-  content: '';
+  content: "";
   position: absolute;
   top: 0;
   left: 0;
   right: 0;
   bottom: 0;
   opacity: 0.03;
-  background-image: 
-    radial-gradient(circle at 25% 25%, #000 1px, transparent 1px),
+  background-image: radial-gradient(
+      circle at 25% 25%,
+      #000 1px,
+      transparent 1px
+    ),
     radial-gradient(circle at 75% 75%, #fff 1px, transparent 1px);
   background-size: 4px 4px;
   animation: noise 0.2s linear infinite;
@@ -238,16 +226,26 @@
 }
 
 @keyframes noise {
-  0% { transform: translate(0, 0); }
-  25% { transform: translate(-1px, 1px); }
-  50% { transform: translate(1px, -1px); }
-  75% { transform: translate(-1px, -1px); }
-  100% { transform: translate(1px, 1px); }
+  0% {
+    transform: translate(0, 0);
+  }
+  25% {
+    transform: translate(-1px, 1px);
+  }
+  50% {
+    transform: translate(1px, -1px);
+  }
+  75% {
+    transform: translate(-1px, -1px);
+  }
+  100% {
+    transform: translate(1px, 1px);
+  }
 }
 
 /* Retro beep sound effect (visual) */
 .login-box button:active::before {
-  content: '♫';
+  content: "♫";
   position: absolute;
   top: -20px;
   right: 50%;
@@ -257,8 +255,14 @@
 }
 
 @keyframes beep {
-  0% { opacity: 1; transform: translateY(0) scale(1); }
-  100% { opacity: 0; transform: translateY(-10px) scale(1.5); }
+  0% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-10px) scale(1.5);
+  }
 }
 
 /* Responsive */
@@ -272,11 +276,11 @@
   .login-box {
     width: 240px;
   }
-  
+
   .login-box h2 {
     font-size: 12px;
   }
-  
+
   .login-box input,
   .login-box button {
     font-size: 9px;
