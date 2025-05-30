@@ -213,7 +213,7 @@ const LayoutGame = () => {
       <StatusBar />
 
       <div className="inventory-bar">
-        <h3>Inventory</h3>
+        <h3>Penyimpanan</h3>
         {Object.keys(inventory).length === 0 ? (
           <p>Kamu belum punya item</p>
         ) : (

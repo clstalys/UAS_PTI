@@ -258,7 +258,7 @@ const HomePage = () => {
       </div>
 
       <div className="inventory-bar">
-        <h3>Inventory</h3>
+        <h3>Penyimpanan</h3>
         {Object.entries(inventory).filter(
           ([item, count]) => count > 0 && item !== "already_drawn"
         ).length === 0 ? (

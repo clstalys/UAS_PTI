@@ -247,10 +247,12 @@ export function getGameActivities(
     },
 
     sleepHotel: () => {
-      if (!useItem("hotel_ticket")) {
+      const hasTicket = useItem("hotel_ticket");
+      if (!hasTicket) {
         alert("Kamu belum punya tiket hotel!");
         return;
       }
+
       applyOverTime(changeStatus, { energy: 20 }, 10, "sleep", updateActivity);
       changeStatus((prev) => {
         if ((prev.activitiesDone || []).includes("sleepHotel")) return prev;
@@ -261,10 +263,12 @@ export function getGameActivities(
       });
     },
     bathHotel: () => {
-      if (!useItem("hotel_ticket")) {
+      const hasTicket = useItem("hotel_ticket");
+      if (!hasTicket) {
         alert("Kamu belum punya tiket hotel!");
         return;
       }
+
       applyOverTime(changeStatus, { hygiene: 15 }, 5, "bath", updateActivity);
       changeStatus((prev) => {
         if ((prev.activitiesDone || []).includes("bathHotel")) return prev;
@@ -274,17 +278,27 @@ export function getGameActivities(
         };
       });
     },
+
     buyTicket: () => {
-      if (status.money >= 50000) {
-        changeStatus({ money: -50000 });
-        addItem("hotel_ticket");
-        alert("Tiket hotel dibeli seharga 50.000 dan ditambahkan ke item bar.");
-      } else {
-        alert("Uang kamu tidak cukup untuk membeli tiket hotel!");
+      const hasTicket = useItem("hotel_ticket");
+      if (hasTicket) {
+        alert("Kamu sudah membeli tiket hotel sebelumnya!");
         return;
       }
-    },
 
+      if (!hasTicket) {
+        if (status.money >= 50000) {
+          changeStatus({ money: -50000 });
+          addItem("hotel_ticket");
+          alert(
+            "Tiket hotel dibeli seharga 50.000 dan ditambahkan ke item bar."
+          );
+        } else {
+          alert("Uang kamu tidak cukup untuk membeli tiket hotel!");
+          return;
+        }
+      }
+    },
     // Aktivitas Rumah
     meTime: () => {
       applyOverTime(
