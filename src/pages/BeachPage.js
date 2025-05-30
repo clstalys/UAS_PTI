@@ -43,7 +43,7 @@ const itemImages = {
 };
 
 const BeachPage = () => {
-  const { status, changeStatus, updateActivity, inventory, addItem, useItem } =
+  const { status, changeStatus, updateActivity, inventory, addItem, useItem,   visitPlace, recordActivity, collectItem, } =
     useGameStatus();
   const activities = getGameActivities(
     changeStatus,
@@ -125,13 +125,7 @@ const BeachPage = () => {
   }, []);
 
   useEffect(() => {
-    changeStatus((prev) => {
-      if ((prev.placesVisited || []).includes("beach")) return prev;
-      return {
-        ...prev,
-        placesVisited: [...(prev.placesVisited || []), "beach"],
-      };
-    });
+    visitPlace("beach");
   }, []);
 
   useEffect(() => {
@@ -293,9 +287,33 @@ const BeachPage = () => {
               <div
                 style={{ display: "flex", flexDirection: "column", gap: "8px" }}
               >
-                <button onClick={activities.playSand}>Bermain Pasir</button>
-                <button onClick={activities.sunbathe}>Berjemur</button>
-                <button onClick={activities.sightseeing}>Berwisata</button>
+                <button
+                  onClick={() => {
+                    activities.playSand();
+                    recordActivity("playsand");
+                    collectItem("sandcastle");
+                  }}
+                >
+                  Bermain Pasir
+                </button>
+
+                <button
+                  onClick={() => {
+                    activities.sunbathe();
+                    recordActivity("sunbathe");
+                  }}
+                >
+                  Berjemur
+                </button>
+
+                <button
+                  onClick={() => {
+                    activities.sightseeing();
+                    recordActivity("sightseeing");
+                  }}
+                >
+                  Berwisata
+                </button>
               </div>
             </>
           )}
@@ -309,8 +327,24 @@ const BeachPage = () => {
               <div
                 style={{ display: "flex", flexDirection: "column", gap: "8px" }}
               >
-                <button onClick={activities.buyDrink}>Beli Minuman</button>
-                <button onClick={activities.buyFood}>Beli Makanan</button>
+                <button
+                  onClick={() => {
+                    activities.buyDrink();
+                    recordActivity("drink");
+                  }}
+                >
+                  Beli Minuman
+                </button>
+
+                <button
+                  onClick={() => {
+                    activities.buyFood();
+                    recordActivity("eat");
+                    collectItem("bento");
+                  }}
+                >
+                  Beli Makanan
+                </button>
               </div>
             </>
           )}
@@ -320,7 +354,14 @@ const BeachPage = () => {
           {showLaut && (
             <>
               <h3>Area Laut</h3>
-              <button onClick={activities.swim}>Berenang</button>
+                <button
+                  onClick={() => {
+                    activities.swim();
+                    recordActivity("swim");
+                  }}
+                >
+                  Berenang
+                </button>
             </>
           )}
         </div>
@@ -332,9 +373,33 @@ const BeachPage = () => {
               <div
                 style={{ display: "flex", flexDirection: "column", gap: "8px" }}
               >
-                <button onClick={activities.buyTicket}>Beli Tiket Hotel</button>
-                <button onClick={activities.sleepHotel}>Tidur</button>
-                <button onClick={activities.bathHotel}>Mandi</button>
+                <button
+                  onClick={() => {
+                    activities.buyTicket();
+                    recordActivity("buyticket");
+                    collectItem("hotel_ticket");
+                  }}
+                >
+                  Beli Tiket Hotel
+                </button>
+
+                <button
+                  onClick={() => {
+                    activities.sleepHotel();
+                    recordActivity("sleephotel");
+                  }}
+                >
+                  Tidur
+                </button>
+                
+                <button
+                  onClick={() => {
+                    activities.bathHotel();
+                    recordActivity("bathhotel");
+                  }}
+                >
+                  Mandi
+                </button>
               </div>
             </>
           )}

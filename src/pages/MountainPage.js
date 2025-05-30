@@ -43,7 +43,7 @@ const itemImages = {
 };
 
 const MountainPage = () => {
-  const { status, changeStatus, updateActivity, inventory, addItem, useItem } =
+  const { status, changeStatus, updateActivity, inventory, addItem, useItem,   visitPlace, recordActivity, collectItem, } =
     useGameStatus();
   const activities = getGameActivities(
     changeStatus,
@@ -126,13 +126,7 @@ const MountainPage = () => {
   }, []);
 
   useEffect(() => {
-    changeStatus((prev) => {
-      if ((prev.placesVisited || []).includes("mountain")) return prev;
-      return {
-        ...prev,
-        placesVisited: [...(prev.placesVisited || []), "mountain"],
-      };
-    });
+    visitPlace("mountain");
   }, []);
 
   useEffect(() => {
@@ -298,9 +292,33 @@ const MountainPage = () => {
               <div
                 style={{ display: "flex", flexDirection: "column", gap: "8px" }}
               >
-                <button onClick={activities.camping}>Camping</button>
-                <button onClick={activities.climbMountain}>Panjat Gunung</button>
-                <button onClick={activities.collectFlora}>Kumpul Flora</button>
+                <button
+                  onClick={() => {
+                    activities.camping();
+                    recordActivity("camping");
+                  }}
+                >
+                  Camping
+                </button>
+
+                <button
+                  onClick={() => {
+                    activities.climbMountain();
+                    recordActivity("climb");
+                  }}
+                >
+                  Panjat Gunung
+                </button>
+
+                <button
+                  onClick={() => {
+                    activities.collectFlora();
+                    recordActivity("flora1");
+                    collectItem("semanggi");
+                  }}
+                >
+                  Kumpul Flora
+                </button>
               </div>
             </>
           )}
@@ -313,8 +331,24 @@ const MountainPage = () => {
               <div
                 style={{ display: "flex", flexDirection: "column", gap: "8px" }}
               >
-                <button onClick={activities.enjoyNature}>Menikmati Alam</button>
-                <button onClick={activities.meditate}>Meditasi</button>
+                <button
+                  onClick={() => {
+                    activities.enjoyNature();
+                    recordActivity("nature");
+                  }}
+                >
+                  Menikmati Alam
+                </button>
+
+                <button
+                  onClick={() => {
+                    activities.meditate();
+                    recordActivity("meditate");
+                  }}
+                >
+                  Meditasi
+                </button>
+
               </div>
             </>
           )}

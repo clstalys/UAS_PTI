@@ -43,7 +43,7 @@ const itemImages = {
 };
 
 const TemplePage = () => {
-  const { status, changeStatus, updateActivity, inventory, addItem, useItem } =
+  const { status, changeStatus, updateActivity, inventory, addItem, useItem,   visitPlace, recordActivity, collectItem, } =
     useGameStatus();
   const activities = getGameActivities(
     changeStatus,
@@ -128,13 +128,7 @@ const TemplePage = () => {
   }, []);
 
   useEffect(() => {
-    changeStatus((prev) => {
-      if ((prev.placesVisited || []).includes("temple")) return prev;
-      return {
-        ...prev,
-        placesVisited: [...(prev.placesVisited || []), "temple"],
-      };
-    });
+    visitPlace("temple");
   }, []);
 
   useEffect(() => {
@@ -301,10 +295,24 @@ const TemplePage = () => {
               <div
                 style={{ display: "flex", flexDirection: "column", gap: "8px" }}
               >
-                <button onClick={activities.cleanTemple}>
+                <button
+                  onClick={() => {
+                    activities.cleanTemple();
+                    recordActivity("cleanTemple");
+                  }}
+                >
                   Membersihkan Kuil
                 </button>
-                <button onClick={activities.ringBell}>Membunyikan Bel</button>
+
+                <button
+                  onClick={() => {
+                    activities.ringBell();
+                    recordActivity("bel");
+                  }}
+                >
+                  Membunyikan Bel
+                </button>
+
               </div>
             </>
           )}
@@ -314,7 +322,14 @@ const TemplePage = () => {
           {showRuang && (
             <>
               <h3>Ruang Utama</h3>
-              <button onClick={activities.pray}>Berdoa</button>
+                <button
+                  onClick={() => {
+                    activities.pray();
+                    recordActivity("pray");
+                  }}
+                >
+                  Berdoa
+                </button>
             </>
           )}
         </div>
@@ -323,7 +338,17 @@ const TemplePage = () => {
           {showTaman && (
             <>
               <h3>Taman</h3>
-              <button onClick={activities.draw}>Gambar Pemandangan</button>
+                <button
+                  onClick={() => {
+                    if (useItem("pencil")) {
+                      activities.draw();
+                      recordActivity("draw");
+                      collectItem("picture");
+                    }
+                  }}
+                >
+                  Gambar Pemandangan
+                </button>
             </>
           )}
         </div>

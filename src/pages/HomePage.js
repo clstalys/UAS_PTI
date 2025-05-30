@@ -44,7 +44,7 @@ const itemImages = {
 };
 
 const HomePage = () => {
-  const { status, changeStatus, updateActivity, inventory, addItem, useItem } =
+  const { status, changeStatus, updateActivity, inventory, addItem, useItem,   visitPlace, recordActivity, collectItem, } =
     useGameStatus();
   const activities = getGameActivities(
     changeStatus,
@@ -125,13 +125,7 @@ const HomePage = () => {
   }, []);
 
   useEffect(() => {
-    changeStatus((prev) => {
-      if ((prev.placesVisited || []).includes("home")) return prev;
-      return {
-        ...prev,
-        placesVisited: [...(prev.placesVisited || []), "home"],
-      };
-    });
+    visitPlace("home");
   }, []);
 
   useEffect(() => {
@@ -292,8 +286,23 @@ const HomePage = () => {
               <div
                 style={{ display: "flex", flexDirection: "column", gap: "8px" }}
               >
-                <button onClick={activities.sleep}>Tidur</button>
-                <button onClick={activities.meTime}>"Me Time"</button>
+                <button
+                  onClick={() => {
+                    activities.sleep();
+                    recordActivity("sleep");
+                  }}
+                >
+                  Tidur
+                </button>
+
+                <button
+                  onClick={() => {
+                    activities.meTime();
+                    recordActivity("metime");
+                  }}
+                >
+                  "Me Time"
+                </button>
               </div>
             </>
           )}
@@ -306,9 +315,32 @@ const HomePage = () => {
               <div
                 style={{ display: "flex", flexDirection: "column", gap: "8px" }}
               >
-                <button onClick={activities.watch}>Nonton</button>
-                <button onClick={activities.playGames}>Main Game</button>
-                <button onClick={activities.workOut}>Olahraga</button>
+                <button
+                  onClick={() => {
+                    activities.watch();
+                    recordActivity("watch");
+                  }}
+                >
+                  Nonton
+                </button>
+
+                <button
+                  onClick={() => {
+                    activities.playGames();
+                    recordActivity("playGame");
+                  }}
+                >
+                  Main Game
+                </button>
+
+                <button
+                  onClick={() => {
+                    activities.workOut();
+                    recordActivity("workout");
+                  }}
+                >
+                  Olahraga
+                </button>
               </div>
             </>
           )}
@@ -321,9 +353,32 @@ const HomePage = () => {
               <div
                 style={{ display: "flex", flexDirection: "column", gap: "8px" }}
               >
-                <button onClick={activities.bath}>Mandi</button>
-                <button onClick={activities.makeUp}>Dandan</button>
-                <button onClick={activities.brushTeeth}>Sikat Gigi</button>
+                <button
+                  onClick={() => {
+                    activities.bath();
+                    recordActivity("bath");
+                  }}
+                >
+                  Mandi
+                </button>
+
+                <button
+                  onClick={() => {
+                    activities.makeUp();
+                    recordActivity("makeup");
+                  }}
+                >
+                  Dandan
+                </button>
+
+                <button
+                  onClick={() => {
+                    activities.brushTeeth();
+                    recordActivity("brushteeth");
+                  }}
+                >
+                  Sikat Gigi
+                </button>
               </div>
             </>
           )}
@@ -336,9 +391,33 @@ const HomePage = () => {
               <div
                 style={{ display: "flex", flexDirection: "column", gap: "8px" }}
               >
-                <button onClick={activities.cook}>Masak</button>
-                <button onClick={activities.eatBento}>Makan</button>
-                <button onClick={activities.cleanKitchen}>Bersih-bersih</button>
+                <button
+                  onClick={() => {
+                    activities.cook();
+                    recordActivity("cook");
+                  }}
+                >
+                  Masak
+                </button>
+
+                <button
+                  onClick={() => {
+                    activities.eatBento();
+                    recordActivity("bento");
+                    collectItem("bento");
+                  }}
+                >
+                  Makan
+                </button>
+                
+                <button
+                  onClick={() => {
+                    activities.cleanKitchen();
+                    recordActivity("clean");
+                  }}
+                >
+                  Bersih-bersih
+                </button>
               </div>
             </>
           )}
