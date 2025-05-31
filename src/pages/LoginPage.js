@@ -8,7 +8,7 @@ import { useNavigate } from "react-router-dom";
 import "../styles/LoginPage.css";
 
 const LoginPage = () => {
-  const [mode, setMode] = useState("login"); // "login" atau "register"
+  const [mode, setMode] = useState("login");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
@@ -25,7 +25,7 @@ const LoginPage = () => {
     setError("");
     try {
       await signInWithEmailAndPassword(auth, email, password);
-      navigate("/AvatarSelection");
+      navigate("/welcome");
     } catch (err) {
       setError("Login gagal. Cek email dan password.");
     }
