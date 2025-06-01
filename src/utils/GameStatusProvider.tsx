@@ -45,6 +45,8 @@ type GameStatusContextType = {
   recordActivity: (activity: string) => void;
   visitPlace: (place: string) => void;
   collectItem: (itemName: string) => void;
+  totalScore: number;
+  addDailyScore: (dailyScore: number) => void;
 };
 
 const GameStatusContext = createContext<GameStatusContextType | undefined>(
@@ -118,6 +120,19 @@ export const GameStatusProvider = ({ children }: Props) => {
     placesVisited: [],
   });
 
+const [totalScore, setTotalScore] = useState(() => {
+  const saved = localStorage.getItem("totalScore");
+  return saved ? parseInt(saved, 10) : 0;
+});
+
+const addDailyScore = (dailyScore: number) => {
+  setTotalScore((prev) => {
+    const newTotal = prev + dailyScore;
+    localStorage.setItem("totalScore", newTotal.toString());
+    return newTotal;
+  });
+};
+  
   const [isFastForwarded, setIsFastForwarded] = useState(false);
   const [position, setPosition] = useState({ top: 10, left: 10 });
   const days = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
@@ -458,6 +473,8 @@ export const GameStatusProvider = ({ children }: Props) => {
         recordActivity, // 👈 Tambah ini
         visitPlace, // 👈 Tambah ini
         collectItem, // 👈 Tambah ini
+        totalScore,      // Tambah ini
+      addDailyScore,   // Tambah ini
       }}
     >
       {children}
