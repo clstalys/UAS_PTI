@@ -109,31 +109,6 @@ export function getGameActivities(
 ) {
   return {
     // Aktivitas Pantai
-    visitHotel: () => {
-      const hasTicket = useItem("hotel_ticket");
-      if (!hasTicket) {
-        if (status.money < 100000) {
-          alert("Uang kamu tidak cukup untuk membeli tiket hotel!");
-          return;
-        }
-        changeStatus({ money: -100000 });
-        addItem("hotel_ticket");
-        alert(
-          "Tiket hotel dibeli seharga Rp100.000 dan ditambahkan ke item bar."
-        );
-        return;
-      }
-
-      navigate("/beach");
-
-      changeStatus((prev) => {
-        if ((prev.activitiesDone || []).includes("visitHotel")) return prev;
-        return {
-          ...prev,
-          activitiesDone: [...(prev.activitiesDone || []), "visitHotel"],
-        };
-      });
-    },
 
     playSand: () => {
       applyOverTime(

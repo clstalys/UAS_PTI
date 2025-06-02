@@ -43,8 +43,17 @@ const itemImages = {
 };
 
 const BeachPage = () => {
-  const { status, changeStatus, updateActivity, inventory, addItem, useItem,   visitPlace, recordActivity, collectItem, } =
-    useGameStatus();
+  const {
+    status,
+    changeStatus,
+    updateActivity,
+    inventory,
+    addItem,
+    useItem,
+    visitPlace,
+    recordActivity,
+    collectItem,
+  } = useGameStatus();
   const activities = getGameActivities(
     changeStatus,
     status,
@@ -354,14 +363,14 @@ const BeachPage = () => {
           {showLaut && (
             <>
               <h3>Area Laut</h3>
-                <button
-                  onClick={() => {
-                    activities.swim();
-                    recordActivity("swim");
-                  }}
-                >
-                  Berenang
-                </button>
+              <button
+                onClick={() => {
+                  activities.swim();
+                  recordActivity("swim");
+                }}
+              >
+                Berenang
+              </button>
             </>
           )}
         </div>
@@ -391,7 +400,7 @@ const BeachPage = () => {
                 >
                   Tidur
                 </button>
-                
+
                 <button
                   onClick={() => {
                     activities.bathHotel();
