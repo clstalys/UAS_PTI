@@ -27,15 +27,15 @@ Gameplay Rules:
   7.  Permainan ini mensimulasikan waktu dunia nyata yang dipercepat, yakni 1 detik dalam kehidupan nyata = 1 menit dalam game. Waktu game dimulai adalah jam 06:00 pagi pada hari Senin.
   8.  Item adalah barang yang dapat dikumpulkan dan disimpan oleh pemain lewat aktivitas seperti membeli tiket, mengumpulkan flora, dan menggambar. 
   9.	Setiap harinya, akan ada evaluasi untuk final score yang dihitung berdasarkan :
-    o	Status bar 
-    o	Banyaknya item yang dikoleksi (total ada ..)
-    o	Banyaknya tempat yang dijelajahi (total ada ..)
-    o	Banyaknya aktivitas yang dijalankan (total ada ..)
+      o	Status bar 
+      o	Banyaknya item yang dikoleksi (total ada ..)
+      o	Banyaknya tempat yang dijelajahi (total ada ..)
+      o	Banyaknya aktivitas yang dijalankan (total ada ..)
     Pada hari tersebut. Halaman final score akan muncul selama 30 detik saat pergantian hari/pukul 00.00. Perhitungan final score berdasarkan total 100 poin (100 poin-> 30 poin item, 20 tempat, 20 poin aktivitas, 30 poin status bar) dengan rincian: 
-    	Status Bar:
-    	Item: 
-    	Tempat:
-    	Aktivitas:
+      	Status Bar:
+      	Item: 
+      	Tempat:
+      	Aktivitas:
 
 
 ♡ Status Pemain
@@ -120,17 +120,17 @@ Gameplay Rules:
 ♡ Sistem Status & Uang
 
    1. Setiap status dapat berkurang secara default dengan rincian:
-o	Kenyang: Berkurang 1 poin setiap 5 menit waktu game (5 detik di dunia nyata).
-o	Energi: Berkurang 1 poin setiap 15 menit waktu game (15 detik di dunia nyata).
-o	Kebersihan: Berkurang 1 poin setiap 30 menit waktu game (30 detik di dunia nyata). 
-o	Bahagia: Berkurang 1 poin jika status lain (kenyang, energi dan kebersihan) rendah/kurang dari 20%.
+  o	Kenyang: Berkurang 1 poin setiap 5 menit waktu game (5 detik di dunia nyata).
+  o	Energi: Berkurang 1 poin setiap 15 menit waktu game (15 detik di dunia nyata).
+  o	Kebersihan: Berkurang 1 poin setiap 30 menit waktu game (30 detik di dunia nyata). 
+  o	Bahagia: Berkurang 1 poin jika status lain (kenyang, energi dan kebersihan) rendah/kurang dari 20%.
     2. Uang diperlukan untuk membeli makanan dan barang. Bisa diperoleh dari aktivitas seperti membantu membersihkan kuil. Jika uang habis, pemain harus bekerja sebelum bisa melakukan aktivitas berbayar.
-  3. Item yang sudah sejak awal dimiliki karakter dapat langsung digunakan untuk melakukan berbagai aktivitas yang tersedia. Namun jika tidak, karakter perlu melakukan beberapa aktivitas terlebih dahulu untuk mendapat item sehingga bisa melakukan aktivitas lainnya. Beberapa aktivitas dengan item sebagai syarat adalah :
-	Berenang 	: Item Baju Renang (Harga Rp15.000,-)
-	Hotel		: Agar bisa masuk hotel, perlu tiket seharga Rp50.000 (cukup dibeli sekali)
+    3. Item yang sudah sejak awal dimiliki karakter dapat langsung digunakan untuk melakukan berbagai aktivitas yang tersedia. Namun jika tidak, karakter perlu melakukan beberapa aktivitas terlebih dahulu untuk mendapat item sehingga bisa melakukan aktivitas lainnya. Beberapa aktivitas dengan item sebagai syarat adalah :
+  	Berenang 	: Item Baju Renang (Harga Rp15.000,-)
+  	Hotel		: Agar bisa masuk hotel, perlu tiket seharga Rp50.000 (cukup dibeli sekali)
 
 Selain itu, terdapat aktivitas yang bertujuan untuk mengumpulkan item yaitu aktivitas mengumpulkan flora yang hanya bisa diklaim sekali di area yang tersedia selama permainan, aktivitas memasak yang menghasilkan item Bento dan aktivitas menggambar pemandangan yang juga hanya bisa dilakukan sekali untuk menghasilkan item lukisan.  
-4. Rincian hubungan aktivitas dan status bar, uang dan item dapat dilihat di tabel di Lokasi dan Aktivitas.
+    4. Rincian hubungan aktivitas dan status bar, uang dan item dapat dilihat di tabel di Lokasi dan Aktivitas.
 
 
 
