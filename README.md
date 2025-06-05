@@ -125,12 +125,21 @@ Gameplay Rules:
         o	Kebersihan: Berkurang 1 poin setiap 30 menit waktu game (30 detik di dunia nyata). 
         o	Bahagia: Berkurang 1 poin jika status lain (kenyang, energi dan kebersihan) rendah/kurang dari 20%.
     2. Uang diperlukan untuk membeli makanan dan barang. Bisa diperoleh dari aktivitas seperti membantu membersihkan kuil. Jika uang habis, pemain harus bekerja sebelum bisa melakukan aktivitas berbayar.
-    3. Item yang sudah sejak awal dimiliki karakter dapat langsung digunakan untuk melakukan berbagai aktivitas yang tersedia. Namun jika tidak, karakter perlu melakukan beberapa aktivitas terlebih dahulu untuk mendapat item sehingga bisa melakukan aktivitas lainnya. Beberapa aktivitas dengan item sebagai syarat adalah :
-        	Berenang 	: Item Baju Renang (Harga Rp15.000,-)
-        	Hotel		: Agar bisa masuk hotel, perlu tiket seharga Rp50.000 (cukup dibeli sekali)
+    3. Rincian hubungan aktivitas dan status bar, uang dan item dapat dilihat di bagian Rincian Lokasi & Aktivitas.
 
-    Selain itu, terdapat aktivitas yang bertujuan untuk mengumpulkan item yaitu aktivitas mengumpulkan flora yang hanya bisa diklaim sekali di area yang tersedia selama permainan, aktivitas memasak yang menghasilkan item Bento dan aktivitas menggambar pemandangan yang juga hanya bisa dilakukan sekali untuk menghasilkan item lukisan.  
-    4. Rincian hubungan aktivitas dan status bar, uang dan item dapat dilihat di bagian Rincian Lokasi & Aktivitas.
+♡ Sistem Item/Penyimpanan
 
-
+  1. Item yang sudah sejak awal dimiliki karakter dapat langsung digunakan untuk melakukan berbagai aktivitas yang tersedia. Item yang sudah dimiliki oleh karakter sejak awal adalah:
+    - Pensil, digunakan untuk aktivitas Menggambar Pemandangan di Taman Kuil
+    - Buku, digunakan untuk aktivitas Membaca di Kabin Danau
+    - Kosmetik, digunakan untuk aktivitas Dandan di Kamar Mandi Rumah
+    - Bracelet, digunakan untuk aktivitas Berdoa di Ruang Utama Kuil
+    - Kamera, digunakan untuk aktivitas Foto di Tepi Danau
+    - Kaca Pembesar, digunakan untuk aktivitas Mengumpulkan Flora di Tepi Danau dan di Area Pendakian Gunung
+    - Pasta Gigi, digunakan untuk aktivitas Sikat Gigi di Kamar Mandi Rumah 
+  3. Namun jika ada item belum dimiliki oleh karakter, karakter perlu melakukan beberapa aktivitas terlebih dahulu untuk mendapat item tersebut. Barulah kemudian karakter bisa melakukan aktivitas lainnya. Beberapa aktivitas dengan item sebagai syarat adalah :
+  v  Berenang     	: Item Baju Renang (Harga Rp15.000,-)
+  v  Hotel             	: Agar bisa masuk hotel, perlu tiket seharga Rp50.000 (cukup dibeli sekali)
+  terdapat aktivitas yang bertujuan untuk mengumpulkan item yaitu aktivitas mengumpulkan flora yang hanya bisa diklaim sekali di area yang tersedia selama permainan, aktivitas memasak yang menghasilkan item Bento dan aktivitas menggambar pemandangan yang juga hanya bisa dilakukan sekali untuk menghasilkan item lukisan.
+  
 
