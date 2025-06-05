@@ -28,19 +28,20 @@ const ScorePage = () => {
     changeStatus,
     setIsScoreVisible,
     nextDay,
-    totalScore,
-    addDailyScore,
+    dailyScores,
+    setDailyScores,
   } = useGameStatus();
 
   const [scoreData, setScoreData] = useState(null);
   const navigate = useNavigate();
 
+  // Tampilkan score screen
   useEffect(() => {
     setIsScoreVisible(true);
-
     return () => setIsScoreVisible(false);
   }, []);
 
+  // Hitung skor hari ini
   useEffect(() => {
     changeStatus({ weather: "clear", activity: "idle" });
 
@@ -57,7 +58,7 @@ const ScorePage = () => {
     let itemScore = 0;
     collected.forEach((item) => {
       if (item === specialItem) {
-        itemScore += 3;
+        itemScore += 4;
       } else if (allItems.includes(item)) {
         itemScore += 2;
       }
@@ -74,11 +75,20 @@ const ScorePage = () => {
 
     setScoreData(result);
 
-    addDailyScore(result.score);
-
     const timer = setTimeout(() => navigate("/LayoutGame"), 30000);
     return () => clearTimeout(timer);
   }, []);
+
+  // Tambahkan ke daftar skor harian jika belum ada
+  useEffect(() => {
+    if (scoreData) {
+      setDailyScores((prev) => {
+        const alreadyIncluded = prev.includes(scoreData.score);
+        if (!alreadyIncluded) return [...prev, scoreData.score];
+        return prev;
+      });
+    }
+  }, [scoreData]);
 
   if (!scoreData) return null;
 
@@ -95,14 +105,24 @@ const ScorePage = () => {
       </h2>
 
       <div className="score-summary">
-        <ScoreRow label="Status Bar" value={statusScore} max={40} />
-        <ScoreRow label="Item Didapat" value={itemScore} max={30} />
-        <ScoreRow label="Tempat Dijelajahi" value={placeScore} max={20} />
-        <ScoreRow label="Aktivitas" value={activityScore} max={20} />
+        <ScoreRow label="Status Bar" value={statusScore.toFixed(2)} max={30} />
+        <ScoreRow label="Item Didapat" value={itemScore.toFixed(2)} max={30} />
+        <ScoreRow
+          label="Tempat Dijelajahi"
+          value={placeScore.toFixed(2)}
+          max={20}
+        />
+        <ScoreRow label="Aktivitas" value={activityScore.toFixed(2)} max={20} />
         <div className="score-total">Total: {todayScore} / 100</div>
+        <div className="daily-scores-list">
+          <h3>Riwayat Skor Harian:</h3>
+          {dailyScores.map((score, index) => (
+            <p key={index}>
+              Hari {index + 1}: {score} / 100
+            </p>
+          ))}
+        </div>
       </div>
-
-      <h3>Total Skor Kumulatif: {totalScore}</h3>
 
       <button
         className="next-button"

@@ -1,31 +1,43 @@
 export function calculateDailyScore({ status, inventory, places, activities }) {
   let score = 0;
+  const details = {};
 
-  // 1. Status bar score (30)
-  const averageStatus = (status.hunger + status.happiness + status.energy + status.hygiene) / 4;
-  const statusScore = averageStatus >= 20 ? 30 * (averageStatus / 100) : 0;
+  // === STATUS SCORE ===
+  let statusScore = 30;
+  if (status.hunger < 20) statusScore -= 1;
+  if (status.happiness < 20) statusScore -= 1;
+  if (status.energy < 20) statusScore -= 1;
+  if (status.hygiene < 20) statusScore -= 1;
+  details.statusScore = statusScore;
   score += statusScore;
 
-  // 2. Items collected score (30)
-  const itemCount = Object.keys(inventory).length;
-  const itemScore = Math.min(itemCount, 30); // assuming 1 point per item
+  // === ITEMS SCORE ===
+  const specialItem = "hotel_ticket";
+  let itemScore = 0;
+  const collected = status.itemsCollected || [];
+  collected.forEach((item) => {
+    if (item === specialItem) itemScore += 3;
+    else if (inventory[item] > 0) itemScore += 2;
+  });
+  itemScore = Math.min(itemScore, 30);
+  details.itemScore = itemScore;
   score += itemScore;
 
-  // 3. Places explored score (20)
-  const placeScore = Math.min(places.size, 20); // assuming Set or array of unique places
+  // === PLACE SCORE ===
+  const placeScore = Math.min((status.placesVisited || []).length * 4, 20);
+  details.placeScore = placeScore;
   score += placeScore;
 
-  // 4. Activities done score (20)
-  const activityScore = Math.min(activities.length, 20);
+  // === ACTIVITY SCORE ===
+  const activityScore = Math.min(
+    (status.activitiesDone || []).length * 0.5 + 2,
+    20
+  );
+  details.activityScore = activityScore;
   score += activityScore;
 
   return {
     score,
-    details: {
-      statusScore,
-      itemScore,
-      placeScore,
-      activityScore,
-    },
+    details,
   };
 }

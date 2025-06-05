@@ -47,6 +47,8 @@ type GameStatusContextType = {
   collectItem: (itemName: string) => void;
   totalScore: number;
   addDailyScore: (dailyScore: number) => void;
+  dailyScores: number[];
+  setDailyScores: React.Dispatch<React.SetStateAction<number[]>>;
 };
 
 const GameStatusContext = createContext<GameStatusContextType | undefined>(
@@ -104,6 +106,7 @@ type Props = { children: ReactNode };
 export const GameStatusProvider = ({ children }: Props) => {
   const location = useLocation();
   const navigate = useNavigate();
+  const [dailyScores, setDailyScores] = useState<number[]>([]);
   const [status, setStatus] = useState<GameStatus>({
     hunger: 50,
     happiness: 50,
@@ -360,7 +363,7 @@ export const GameStatusProvider = ({ children }: Props) => {
 
         return min;
       });
-    }, 1000);
+    }, 10);
     return () => clearInterval(interval);
   }, [isScoreVisible, gameHours, dayIndex]);
 
@@ -470,6 +473,8 @@ export const GameStatusProvider = ({ children }: Props) => {
         collectItem, // 👈 Tambah ini
         totalScore, // Tambah ini
         addDailyScore, // Tambah ini
+        dailyScores,
+        setDailyScores,
       }}
     >
       {children}
