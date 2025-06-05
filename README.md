@@ -24,9 +24,9 @@ Gameplay Rules:
         o	Uang
         o	Item/Penyimpanan 
     Pemain harus mampu mengatur Kenyang, Energi, Kebersihan, Bahagia dan Uang selama perjalanan dan mengumpulkan atau menggunakan item yang ada.
-  6.  Permainan ini mensimulasikan waktu dunia nyata yang dipercepat, yakni 1 detik dalam kehidupan nyata = 1 menit dalam game. Waktu game dimulai adalah jam 06:00 pagi pada hari Senin.
-  7.  Item adalah barang yang dapat dikumpulkan dan disimpan oleh pemain lewat aktivitas seperti membeli tiket, mengumpulkan flora, dan menggambar. 
-  8.	Setiap harinya, akan ada evaluasi untuk final score yang dihitung berdasarkan :
+  7.  Permainan ini mensimulasikan waktu dunia nyata yang dipercepat, yakni 1 detik dalam kehidupan nyata = 1 menit dalam game. Waktu game dimulai adalah jam 06:00 pagi pada hari Senin.
+  8.  Item adalah barang yang dapat dikumpulkan dan disimpan oleh pemain lewat aktivitas seperti membeli tiket, mengumpulkan flora, dan menggambar. 
+  9.	Setiap harinya, akan ada evaluasi untuk final score yang dihitung berdasarkan :
     o	Status bar 
     o	Banyaknya item yang dikoleksi (total ada ..)
     o	Banyaknya tempat yang dijelajahi (total ada ..)
