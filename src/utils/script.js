@@ -1,8 +1,3 @@
-import { useEffect, useState } from "react";
-
-// Note: Add this import to your GameStatusProvider.js:
-// import { fastForwardCurrentActivity } from "./script";
-
 export function getTimeClass(timeStr) {
   if (!timeStr || typeof timeStr !== "string") return "";
   const [hoursStr] = timeStr.split(":");
@@ -13,7 +8,6 @@ export function getTimeClass(timeStr) {
   return "night";
 }
 
-// Global variable to store active intervals for fast forward
 let activeIntervals = new Map();
 
 export function applyOverTime(
@@ -49,7 +43,6 @@ export function applyOverTime(
     }
   }, interval);
 
-  // Store the interval data for potential fast forward
   activeIntervals.set(activityName, {
     intervalId,
     totalChanges,
@@ -61,7 +54,6 @@ export function applyOverTime(
   });
 }
 
-// New function to handle fast forward
 export function fastForwardCurrentActivity(changeStatus) {
   const currentActivity = Array.from(activeIntervals.keys())[0];
   if (!currentActivity) return false;
@@ -69,10 +61,8 @@ export function fastForwardCurrentActivity(changeStatus) {
   const intervalData = activeIntervals.get(currentActivity);
   if (!intervalData) return false;
 
-  // Clear the current interval
   clearInterval(intervalData.intervalId);
 
-  // Calculate remaining changes and apply them immediately
   const remainingSteps = intervalData.steps - intervalData.currentStep;
   const remainingChanges = {};
 
@@ -83,14 +73,11 @@ export function fastForwardCurrentActivity(changeStatus) {
     }
   }
 
-  // Apply remaining changes immediately
   changeStatus(remainingChanges);
 
-  // Clean up
   activeIntervals.delete(currentActivity);
   intervalData.updateActivity("idle");
 
-  // Call onFinish if it exists
   if (intervalData.onFinish) {
     intervalData.onFinish();
   }
@@ -109,7 +96,6 @@ export function getGameActivities(
 ) {
   return {
     // Aktivitas Pantai
-
     playSand: () => {
       applyOverTime(
         changeStatus,
@@ -274,6 +260,7 @@ export function getGameActivities(
         }
       }
     },
+
     // Aktivitas Rumah
     meTime: () => {
       applyOverTime(
@@ -521,9 +508,10 @@ export function getGameActivities(
 
     //Aktivitas Kuil
     cleanTemple: () => {
+      changeStatus({ money: 10000 });
       applyOverTime(
         changeStatus,
-        { hygiene: 10, money: 10000, energy: -10 },
+        { hygiene: 10, energy: -10 },
         5,
         "cleanTemple",
         updateActivity

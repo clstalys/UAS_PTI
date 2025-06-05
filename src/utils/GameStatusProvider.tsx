@@ -7,7 +7,7 @@ import React, {
 } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { applyOverTime } from "./script";
-import { fastForwardCurrentActivity } from "./script"; // Add this import
+import { fastForwardCurrentActivity } from "./script";
 
 type GameStatus = {
   hunger: number;
