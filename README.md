@@ -137,9 +137,9 @@ Gameplay Rules:
     - Kamera, digunakan untuk aktivitas Foto di Tepi Danau
     - Kaca Pembesar, digunakan untuk aktivitas Mengumpulkan Flora di Tepi Danau dan di Area Pendakian Gunung
     - Pasta Gigi, digunakan untuk aktivitas Sikat Gigi di Kamar Mandi Rumah 
-  3. Namun jika ada item belum dimiliki oleh karakter, karakter perlu melakukan beberapa aktivitas terlebih dahulu untuk mendapat item tersebut. Barulah kemudian karakter bisa melakukan aktivitas lainnya. Beberapa aktivitas dengan item sebagai syarat adalah :
+  2. Namun jika ada item belum dimiliki oleh karakter, karakter perlu melakukan beberapa aktivitas terlebih dahulu untuk mendapat item tersebut. Barulah kemudian karakter bisa melakukan aktivitas lainnya. Beberapa aktivitas dengan item sebagai syarat adalah :
   v  Berenang     	: Item Baju Renang (Harga Rp15.000,-)
   v  Hotel             	: Agar bisa masuk hotel, perlu tiket seharga Rp50.000 (cukup dibeli sekali)
-  terdapat aktivitas yang bertujuan untuk mengumpulkan item yaitu aktivitas mengumpulkan flora yang hanya bisa diklaim sekali di area yang tersedia selama permainan, aktivitas memasak yang menghasilkan item Bento dan aktivitas menggambar pemandangan yang juga hanya bisa dilakukan sekali untuk menghasilkan item lukisan.
+  3. terdapat aktivitas yang bertujuan untuk mengumpulkan item yaitu aktivitas mengumpulkan flora yang hanya bisa diklaim sekali di area yang tersedia selama permainan, aktivitas memasak yang menghasilkan item Bento dan aktivitas menggambar pemandangan yang juga hanya bisa dilakukan sekali untuk menghasilkan item lukisan.
   
 
