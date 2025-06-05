@@ -363,7 +363,7 @@ export const GameStatusProvider = ({ children }: Props) => {
 
         return min;
       });
-    }, 10);
+    }, 50);
     return () => clearInterval(interval);
   }, [isScoreVisible, gameHours, dayIndex]);
 

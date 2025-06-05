@@ -104,36 +104,50 @@ const ScorePage = () => {
         {status.day}, {status.time}
       </h2>
 
-      <div className="score-summary">
-        <ScoreRow label="Status Bar" value={statusScore.toFixed(2)} max={30} />
-        <ScoreRow label="Item Didapat" value={itemScore.toFixed(2)} max={30} />
-        <ScoreRow
-          label="Tempat Dijelajahi"
-          value={placeScore.toFixed(2)}
-          max={20}
-        />
-        <ScoreRow label="Aktivitas" value={activityScore.toFixed(2)} max={20} />
-        <div className="score-total">Total: {todayScore} / 100</div>
-        <div className="daily-scores-list">
-          <h3>Riwayat Skor Harian:</h3>
-          {dailyScores.map((score, index) => (
-            <p key={index}>
-              Hari {index + 1}: {score} / 100
-            </p>
-          ))}
+      <div className="score-container">
+        <div className="score-summary">
+          <ScoreRow
+            label="Status Bar"
+            value={statusScore.toFixed(2)}
+            max={30}
+          />
+          <ScoreRow
+            label="Item Didapat"
+            value={itemScore.toFixed(2)}
+            max={30}
+          />
+          <ScoreRow
+            label="Tempat Dijelajahi"
+            value={placeScore.toFixed(2)}
+            max={20}
+          />
+          <ScoreRow
+            label="Aktivitas"
+            value={activityScore.toFixed(2)}
+            max={20}
+          />
+          <div className="score-total">Total: {todayScore} / 100</div>
+          <div className="daily-scores-list">
+            <h3>Riwayat Skor Harian:</h3>
+            {dailyScores.map((score, index) => (
+              <p key={index}>
+                Hari {index + 1}: {score} / 100
+              </p>
+            ))}
+          </div>
         </div>
-      </div>
 
-      <button
-        className="next-button"
-        onClick={() => {
-          nextDay();
-          setIsScoreVisible(false);
-          navigate("/LayoutGame");
-        }}
-      >
-        Lanjut Hari Berikutnya
-      </button>
+        <button
+          className="next-button"
+          onClick={() => {
+            nextDay();
+            setIsScoreVisible(false);
+            navigate("/LayoutGame");
+          }}
+        >
+          Lanjut Hari Berikutnya
+        </button>
+      </div>
     </div>
   );
 };

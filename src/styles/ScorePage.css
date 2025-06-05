@@ -3,17 +3,27 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start; /* ✅ Ubah dari center */
   min-height: 100vh;
-  background: linear-gradient(
-    to bottom right,
-    #f2e7dd,
-    #ca8e82
-  ); /* Vanilla to Pink */
+  max-height: 100vh;
+  overflow-y: auto; /* ✅ Tambah biar bisa discroll */
+  background: linear-gradient(to bottom right, #f2e7dd, #ca8e82);
   font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
   padding: 30px;
-  color: #292421; /* Black */
+  color: #292421;
   padding-bottom: 100px;
+}
+
+.score-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 640px;
+  max-height: 80vh;
+  overflow-y: auto;
+  padding-bottom: 20px;
+  gap: 20px;
 }
 
 /* Title and subtitle */
@@ -107,7 +117,7 @@
 
 /* Next button */
 .next-button {
-  opacity: 1; /* ✅ Tambahkan ini */
+  opacity: 1;
   margin-top: 30px;
   padding: 12px 28px;
   font-size: 1rem;
@@ -117,12 +127,18 @@
   border-radius: 12px;
   cursor: pointer;
   transition: all 0.2s ease;
-  animation: fade-in 1.4s ease forwards;
+  animation: none; /* ✅ hilangkan animasi delay */
 }
 
 .next-button:hover {
   background-color: #aee0d3;
   transform: translateY(-2px);
+}
+
+.daily-scores-list {
+  max-height: 200px;
+  overflow-y: auto;
+  margin-top: 16px;
 }
 
 /* Fade-in animations */
@@ -143,5 +159,12 @@
   to {
     transform: translateY(0);
     opacity: 1;
+  }
+}
+
+@media (max-height: 700px) {
+  .score-page {
+    justify-content: flex-start;
+    overflow-y: auto;
   }
 }
