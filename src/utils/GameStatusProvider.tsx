@@ -17,6 +17,7 @@ type GameStatus = {
   money: number;
   time: string;
   day: string;
+  dayNumber: number;
   activity: string;
   avatar: string;
   weather: string;
@@ -115,6 +116,7 @@ export const GameStatusProvider = ({ children }: Props) => {
     money: 150000,
     time: "06:00",
     day: "Senin",
+    dayNumber: 1,
     activity: "idle",
     avatar: localStorage.getItem("playerCharacter") || "bubu",
     weather: "clear",
@@ -138,10 +140,18 @@ export const GameStatusProvider = ({ children }: Props) => {
 
   const [isFastForwarded, setIsFastForwarded] = useState(false);
   const [position, setPosition] = useState({ top: 10, left: 10 });
-  const days = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
+  const dayNames = [
+    "Senin",
+    "Selasa",
+    "Rabu",
+    "Kamis",
+    "Jumat",
+    "Sabtu",
+    "Minggu",
+  ];
   const [gameMinutes, setGameMinutes] = useState(0);
   const [gameHours, setGameHours] = useState(6);
-  const [dayIndex, setDayIndex] = useState(1);
+  const [dayIndex, setDayIndex] = useState(0);
   const [lastActivityTime, setLastActivityTime] = useState(Date.now());
   const [isScoreVisible, setIsScoreVisible] = useState(false);
   const [inventory, setInventory] = useState<{ [key: string]: number }>({
@@ -219,12 +229,14 @@ export const GameStatusProvider = ({ children }: Props) => {
       money: 150000,
       time: "06:00",
       day: "Senin",
+      dayNumber: 1,
       activity: "idle",
       avatar: localStorage.getItem("playerCharacter") || "bubu",
       weather: "clear",
       hasDrawn: false,
       activitiesDone: [],
       placesVisited: [],
+      itemsCollected: [],
     });
 
     setInventory({
@@ -239,20 +251,38 @@ export const GameStatusProvider = ({ children }: Props) => {
 
     setGameMinutes(0);
     setGameHours(6);
-    setDayIndex(1);
+    setDayIndex(0);
     setLastActivityTime(Date.now());
     setPosition({ top: 10, left: 10 });
   };
 
   const nextDay = () => {
-    const nextIndex = (dayIndex + 1) % 7;
+    const dayNames = [
+      "Senin",
+      "Selasa",
+      "Rabu",
+      "Kamis",
+      "Jumat",
+      "Sabtu",
+      "Minggu",
+    ];
+    const currentIndex = dayNames.indexOf(status.day);
+    const nextIndex = (currentIndex + 1) % 7;
+
     setGameMinutes(0);
     setGameHours(0);
     setDayIndex(nextIndex);
+
     setStatus((prev) => ({
       ...prev,
-      time: "00:00",
-      day: days[nextIndex],
+      time: "06:00",
+      day: dayNames[nextIndex],
+      dayNumber: (prev.dayNumber || 1) + 1,
+      activity: "idle",
+      activitiesDone: [],
+      placesVisited: [],
+      itemsCollected: [],
+      hasDrawn: false,
     }));
   };
 
@@ -359,7 +389,11 @@ export const GameStatusProvider = ({ children }: Props) => {
         const timeStr = `${hour.toString().padStart(2, "0")}:${min
           .toString()
           .padStart(2, "0")}`;
-        setStatus((prev) => ({ ...prev, time: timeStr, day: days[newDayIdx] }));
+        setStatus((prev) => ({
+          ...prev,
+          time: timeStr,
+          day: dayNames[newDayIdx],
+        }));
 
         return min;
       });

@@ -79,12 +79,12 @@ const ScorePage = () => {
     return () => clearTimeout(timer);
   }, []);
 
-  // Tambahkan ke daftar skor harian jika belum ada
   useEffect(() => {
     if (scoreData) {
       setDailyScores((prev) => {
-        const alreadyIncluded = prev.includes(scoreData.score);
-        if (!alreadyIncluded) return [...prev, scoreData.score];
+        if (prev.length < parseInt(status.dayNumber || "1")) {
+          return [...prev, scoreData.score];
+        }
         return prev;
       });
     }
@@ -100,9 +100,6 @@ const ScorePage = () => {
   return (
     <div className="score-page">
       <h1>Skor Hari Ini</h1>
-      <h2>
-        {status.day}, {status.time}
-      </h2>
 
       <div className="score-container">
         <div className="score-summary">
@@ -131,7 +128,18 @@ const ScorePage = () => {
             <h3>Riwayat Skor Harian:</h3>
             {dailyScores.map((score, index) => (
               <p key={index}>
-                Hari {index + 1}: {score} / 100
+                {
+                  [
+                    "Senin",
+                    "Selasa",
+                    "Rabu",
+                    "Kamis",
+                    "Jumat",
+                    "Sabtu",
+                    "Minggu",
+                  ][index % 7]
+                }{" "}
+                (Hari ke-{index + 1}): {score} / 100
               </p>
             ))}
           </div>
