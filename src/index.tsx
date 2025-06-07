@@ -6,6 +6,7 @@ import ActivityBackground from "./utils/ActivityBackground";
 import { BrowserRouter } from "react-router-dom";
 
 const rootElement = document.getElementById("root");
+//tes nanti hapus
 if (rootElement) {
   const root = ReactDOM.createRoot(rootElement);
   root.render(
