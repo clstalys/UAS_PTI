@@ -14,7 +14,7 @@ export function calculateDailyScore({ status, inventory, places, activities }) {
   let itemScore = 0;
   const collected = status.itemsCollected || [];
   collected.forEach((item) => {
-    if (item === specialItem) itemScore += 3;
+    if (item === specialItem) itemScore += 4;
     else if (inventory[item] > 0) itemScore += 2;
   });
   itemScore = Math.min(itemScore, 30);
