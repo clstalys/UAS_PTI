@@ -13,7 +13,6 @@
   position: relative;
 }
 
-/* Scanline effect seperti CRT monitor */
 .login-container::before {
   content: "";
   position: absolute;
@@ -70,7 +69,6 @@
   letter-spacing: 2px;
 }
 
-/* Window close button */
 .login-box::after {
   content: "✕";
   position: absolute;
@@ -95,7 +93,6 @@
   text-transform: uppercase;
   letter-spacing: 1px;
   font-weight: bold;
-  /* Pixel text shadow */
   text-shadow: 1px 1px 0px #808080;
 }
 
@@ -106,7 +103,6 @@
   padding: 0 20px 24px 20px;
 }
 
-/* Labels yang terlihat retro */
 .login-box form::before {
   content: "ENTER CREDENTIALS:";
   font-size: 8px;
@@ -117,14 +113,12 @@
 
 .login-box input {
   padding: 8px;
-  /* Classic inset input */
   border: none;
   background: #ffffff;
   font-size: 11px;
   font-family: "Courier New", monospace;
   color: #000;
   outline: none;
-  /* Hard inset border */
   box-shadow: inset 2px 2px 0 #808080, inset -1px -1px 0 #ffffff,
     inset 2px 2px 4px rgba(0, 0, 0, 0.3);
 }
@@ -143,7 +137,6 @@
 
 .login-box button {
   padding: 10px 16px;
-  /* Classic 3D button */
   background: #c0c0c0;
   color: #000;
   border: none;
@@ -154,7 +147,6 @@
   text-transform: uppercase;
   letter-spacing: 1px;
   margin-top: 8px;
-  /* 3D button effect */
   box-shadow: inset 2px 2px 0 #ffffff, inset -2px -2px 0 #808080,
     2px 2px 0 #404040;
   transition: none;
@@ -167,7 +159,6 @@
 }
 
 .login-box button:active {
-  /* Pressed button effect */
   box-shadow: inset 2px 2px 0 #808080, inset -1px -1px 0 #ffffff,
     1px 1px 0 #404040;
   transform: translate(1px, 1px);
@@ -181,7 +172,6 @@
   padding: 8px;
   margin: 8px 20px 0 20px;
   font-family: "Courier New", monospace;
-  /* Alert box style */
   border: 2px solid #cc0000;
   box-shadow: inset 1px 1px 0 #ffffff, inset -1px -1px 0 #990000;
   animation: pixelBlink 1s ease-in-out infinite;
@@ -198,14 +188,12 @@
   }
 }
 
-/* Pixel perfect grid overlay */
 .login-box {
   background-image: linear-gradient(rgba(0, 0, 0, 0.05) 1px, transparent 1px),
     linear-gradient(90deg, rgba(0, 0, 0, 0.05) 1px, transparent 1px);
   background-size: 8px 8px;
 }
 
-/* Adding pixel noise texture */
 .login-container::after {
   content: "";
   position: absolute;
@@ -243,7 +231,6 @@
   }
 }
 
-/* Retro beep sound effect (visual) */
 .login-box button:active::before {
   content: "♫";
   position: absolute;
@@ -265,7 +252,6 @@
   }
 }
 
-/* Responsive */
 @media (max-width: 768px) {
   .login-box {
     width: 280px;

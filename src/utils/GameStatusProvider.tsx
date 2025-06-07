@@ -502,11 +502,11 @@ export const GameStatusProvider = ({ children }: Props) => {
         isScoreVisible,
         setIsScoreVisible,
         nextDay,
-        recordActivity, // 👈 Tambah ini
-        visitPlace, // 👈 Tambah ini
-        collectItem, // 👈 Tambah ini
-        totalScore, // Tambah ini
-        addDailyScore, // Tambah ini
+        recordActivity,
+        visitPlace,
+        collectItem, 
+        totalScore, 
+        addDailyScore, 
         dailyScores,
         setDailyScores,
       }}

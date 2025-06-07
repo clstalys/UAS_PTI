@@ -1,12 +1,11 @@
-/* Root wrapper */
 .score-page {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: flex-start; /* ✅ Ubah dari center */
+  justify-content: flex-start;
   min-height: 100vh;
   max-height: 100vh;
-  overflow-y: auto; /* ✅ Tambah biar bisa discroll */
+  overflow-y: auto;
   background: url("../components/background/loginpage.png");
   font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
   padding: 30px;
@@ -39,13 +38,12 @@
 .score-page h2 {
   font-size: 1.2rem;
   margin-bottom: 24px;
-  color: #7a958f; /* Green */
+  color: #7a958f;
   font-weight: 400;
   animation: fade-in 0.8s ease forwards;
   animation-delay: 0.2s;
 }
 
-/* Score summary card */
 .score-summary {
   background: #ffffff;
   border-radius: 12px;
@@ -53,19 +51,18 @@
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
   width: 100%;
   max-width: 600px;
-  border: 1px solid #f2d6ce; /* Blush */
+  border: 1px solid #f2d6ce;
   animation: fade-in-up 0.8s ease forwards;
   animation-delay: 0.4s;
 }
 
-/* Score rows */
 .score-row {
   display: flex;
   justify-content: space-between;
   margin: 14px 0;
   font-size: 1rem;
   padding-bottom: 10px;
-  border-bottom: 1px dashed #d9b99f; /* Tan */
+  border-bottom: 1px dashed #d9b99f;
   opacity: 0;
   animation: fade-in-up 0.5s ease forwards;
 }
@@ -83,32 +80,29 @@
   animation-delay: 0.8s;
 }
 
-/* Labels and values */
 .score-label {
-  color: #a75f37; /* Copper */
+  color: #a75f37;
   font-weight: 500;
 }
 
 .score-value {
-  background-color: #f2d6ce; /* Blush */
-  color: #292421; /* Black */
+  background-color: #f2d6ce;
+  color: #292421;
   padding: 4px 12px;
   border-radius: 8px;
   font-weight: 600;
 }
 
-/* Total score */
 .score-total {
   margin-top: 28px;
   text-align: center;
   font-size: 1.6rem;
-  color: #7a958f; /* Green */
+  color: #7a958f;
   font-weight: bold;
   animation: fade-in 1s ease forwards;
   animation-delay: 1s;
 }
 
-/* Total cumulative score */
 .score-page h3 {
   margin-top: 20px;
   color: #292421;
@@ -116,7 +110,6 @@
   animation: fade-in 1.2s ease forwards;
 }
 
-/* Next button */
 .next-button {
   opacity: 1;
   margin-top: 30px;
@@ -143,7 +136,6 @@
   margin-top: 16px;
 }
 
-/* Fade-in animations */
 @keyframes fade-in {
   from {
     opacity: 0;

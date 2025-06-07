@@ -2,7 +2,6 @@ export function calculateDailyScore({ status, inventory, places, activities }) {
   let score = 0;
   const details = {};
 
-  // === STATUS SCORE ===
   let statusScore = 30;
   if (status.hunger < 20) statusScore -= 1;
   if (status.happiness < 20) statusScore -= 1;
@@ -11,7 +10,6 @@ export function calculateDailyScore({ status, inventory, places, activities }) {
   details.statusScore = statusScore;
   score += statusScore;
 
-  // === ITEMS SCORE ===
   const specialItem = "hotel_ticket";
   let itemScore = 0;
   const collected = status.itemsCollected || [];
@@ -23,12 +21,10 @@ export function calculateDailyScore({ status, inventory, places, activities }) {
   details.itemScore = itemScore;
   score += itemScore;
 
-  // === PLACE SCORE ===
   const placeScore = Math.min((status.placesVisited || []).length * 4, 20);
   details.placeScore = placeScore;
   score += placeScore;
 
-  // === ACTIVITY SCORE ===
   const activityScore = Math.min(
     (status.activitiesDone || []).length * 0.5 + 2,
     20
