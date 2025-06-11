@@ -35,13 +35,11 @@ const ScorePage = () => {
   const [scoreData, setScoreData] = useState(null);
   const navigate = useNavigate();
 
-  // Tampilkan score screen
   useEffect(() => {
     setIsScoreVisible(true);
     return () => setIsScoreVisible(false);
   }, []);
 
-  // Hitung skor hari ini
   useEffect(() => {
     changeStatus({ weather: "clear", activity: "idle" });
 

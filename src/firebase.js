@@ -1,7 +1,6 @@
 import { initializeApp } from "firebase/app";
 import { getAuth } from "firebase/auth";
 
-// Ganti dengan konfigurasi dari Firebase Console
 const firebaseConfig = {
   apiKey: "AIzaSyCmTS4qFNmjojVGT9JiVe3QRm9XZYqvFLI",
   authDomain: "uas-pti-f3a58.firebaseapp.com",
