@@ -47,6 +47,8 @@ type GameStatusContextType = {
   collectItem: (itemName: string) => void;
   totalScore: number;
   addDailyScore: (dailyScore: number) => void;
+  dailyScores: number[];
+  setDailyScores: React.Dispatch<React.SetStateAction<number[]>>;
 };
 
 const GameStatusContext = createContext<GameStatusContextType | undefined>(
@@ -133,6 +135,7 @@ export const GameStatusProvider = ({ children }: Props) => {
     });
   };
 
+  const [dailyScores, setDailyScores] = useState<number[]>([]);
   const [isFastForwarded, setIsFastForwarded] = useState(false);
   const [position, setPosition] = useState({ top: 10, left: 10 });
   const days = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
@@ -465,11 +468,13 @@ export const GameStatusProvider = ({ children }: Props) => {
         isScoreVisible,
         setIsScoreVisible,
         nextDay,
-        recordActivity, 
-        visitPlace, 
-        collectItem, 
+        recordActivity,
+        visitPlace,
+        collectItem,
         totalScore,
-        addDailyScore, 
+        addDailyScore,
+        dailyScores,
+        setDailyScores,
       }}
     >
       {children}
