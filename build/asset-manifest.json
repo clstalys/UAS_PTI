@@ -1,0 +1,38 @@
+{
+  "files": {
+    "main.css": "/static/css/main.dc7e5a42.css",
+    "main.js": "/static/js/main.c57c60fe.js",
+    "static/media/layoutt.png": "/static/media/layoutt.d34a777af730dc42b45e.png",
+    "static/media/gunung.png": "/static/media/gunung.7c7317180dfd123c5566.png",
+    "static/media/loginpage.png": "/static/media/loginpage.93c4dd7bde3dd2b5ec65.png",
+    "static/media/gameover.png": "/static/media/gameover.436ece7e5d8579c68c76.png",
+    "static/media/lake.jpeg": "/static/media/lake.8e0986a9ccee2ff9451d.jpeg",
+    "static/media/start.jpeg": "/static/media/start.1fabe67ffe21231a56bc.jpeg",
+    "static/media/beach.jpeg": "/static/media/beach.81cab2572266792add70.jpeg",
+    "static/media/home.jpeg": "/static/media/home.b9c6a757af3281950b55.jpeg",
+    "static/media/bento.png": "/static/media/bento.5d23141c5f1bb19bd16b.png",
+    "static/media/duduu.png": "/static/media/duduu.87133e23119174dde7dd.png",
+    "static/media/bubu.png": "/static/media/bubu.03de948ae2a66a5a0d80.png",
+    "static/media/quby.png": "/static/media/quby.7592608a20347ffb8d4d.png",
+    "static/media/kuil.jpg": "/static/media/kuil.133f537fea8262d94bc5.jpg",
+    "static/media/semanggi.png": "/static/media/semanggi.b524171366c6b9f8ff95.png",
+    "static/media/book.png": "/static/media/book.af7d62fe4f3b98296793.png",
+    "static/media/rose.png": "/static/media/rose.f82d9dfc0e5bc7cec68a.png",
+    "static/media/cosmetics.png": "/static/media/cosmetics.81e75f3fd40c4dadd5a0.png",
+    "static/media/hotel_ticket.png": "/static/media/hotel_ticket.7d971bb12b8fbc37107c.png",
+    "static/media/sandcastle.png": "/static/media/sandcastle.2fe770149adda1f935f1.png",
+    "static/media/camera.png": "/static/media/camera.af43d5d8c96c2063122e.png",
+    "static/media/magnifier.png": "/static/media/magnifier.3a608aca6f4d314714c4.png",
+    "static/media/swimsuit.png": "/static/media/swimsuit.e27960e92ca51205c017.png",
+    "static/media/toothbrush.png": "/static/media/toothbrush.180156e6906905608b15.png",
+    "static/media/picture.png": "/static/media/picture.1ec67499eab0610fa818.png",
+    "static/media/pencil.png": "/static/media/pencil.b0c1b178d2619e565968.png",
+    "index.html": "/index.html",
+    "main.dc7e5a42.css.map": "/static/css/main.dc7e5a42.css.map",
+    "main.c57c60fe.js.map": "/static/js/main.c57c60fe.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.dc7e5a42.css",
+    "static/js/main.c57c60fe.js"
+  ]
+}
